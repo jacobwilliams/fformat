@@ -39,6 +39,44 @@ jobs:
     - name: Check the formatting of this repository
       run: pixi run format-check
 
+  # the same with Intel's ifx on Windows, which uses the Microsoft C runtime: fformat without
+  # MinGW, where src/ffmt_fs.F90 lists directories with the Windows API
+  Windows-ifx:
+    runs-on: windows-latest
+
+    steps:
+    - name: Keep line endings
+      run: git config --global core.autocrlf false
+
+    - name: Checkout code
+      uses: actions/checkout@v7.0.1
+
+    # installs ifx, with the Microsoft linker it uses, and sets FC and FPM_FC
+    - name: Setup ifx
+      uses: fortran-lang/setup-fortran@v1.11.2
+      with:
+        compiler: intel
+        version: '2026.1'
+
+    - name: Setup fpm
+      uses: fortran-lang/setup-fpm@v12
+      with:
+        fpm-version: v0.13.0   # as in pixi.toml
+
+    # setup-fortran hides Git's coreutils `link` from ifx by moving it to $RUNNER_TEMP, and setup-fpm
+    # installs fpm there and puts that first in PATH, where ifx then finds that `link` instead of
+    # Microsoft's linker
+    - name: Remove the coreutils link
+      shell: bash
+      run: rm -f "$RUNNER_TEMP/link" "$RUNNER_TEMP/link.exe"
+
+    - name: Run tests
+      run: fpm test --compiler ifx
+
+    # also lists the directories of the repository, with the Windows API
+    - name: Check the formatting of this repository
+      run: fpm run fformat --compiler ifx --profile release -- --check .
+
   # the API documentation (FORD), published to GitHub Pages from master
   Documentation:
     runs-on: ubuntu-latest

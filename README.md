@@ -3,6 +3,8 @@
 [![Language](https://img.shields.io/badge/-Fortran-734f96?logo=fortran&logoColor=white)](https://github.com/topics/fortran)
 [![Build Status](https://github.com/jacobwilliams/fformat/actions/workflows/CI.yml/badge.svg)](https://github.com/jacobwilliams/fformat/actions)
 [![Docs](https://img.shields.io/badge/docs-API-blue)](https://jacobwilliams.github.io/fformat/)
+[![Conda (channel only)](https://img.shields.io/conda/vn/conda-forge/fformat)](https://anaconda.org/channels/conda-forge/packages/fformat/overview)
+
 
 A formatter for free-form Fortran, written in modern Fortran.
 
@@ -298,7 +300,8 @@ call format_text(source, opts, out, stat, errmsg)
 
 ## Building
 
-Requires [fpm](https://fpm.fortran-lang.org) and a Fortran 2018 compiler (tested with gfortran 15).
+Requires [fpm](https://fpm.fortran-lang.org) and a Fortran 2018 compiler (tested with gfortran 15,
+and with Intel's ifx on Windows).
 The repository includes a [pixi](https://pixi.sh) environment with everything needed, on Linux,
 macOS and Windows:
 
@@ -312,7 +315,8 @@ pixi run docs                             # API documentation with FORD, in doc/
 
 Dependencies: [toml-f](https://github.com/toml-f/toml-f) for configuration files, and the regular
 expression library [fregex](https://github.com/jacobwilliams/fregex). Directory listing uses
-`opendir`/`readdir`/`closedir` from the C library through Fortran interfaces, with no C code.
+`opendir`/`readdir`/`closedir` from the C library through Fortran interfaces, with no C code, and on
+Windows the Windows API (`FindFirstFileA` and the like), so no MinGW is needed there.
 
 ## Other Fortran formatters
 
