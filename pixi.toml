@@ -16,7 +16,7 @@ corpus = { cmd = "python bench/corpus.py", description = "Check fformat on other
 
 [dependencies]
 gfortran = "15.*"
-fpm = ">=0.13.0,<0.14"
+fpm = ">=0.14.0,<0.15"
 python = "3.13.*"
 ford = ">=7.0"
 graphviz = ">=14.1.2,<15"
