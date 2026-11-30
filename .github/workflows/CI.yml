@@ -63,6 +63,13 @@ jobs:
       with:
         fpm-version: v0.13.0   # as in pixi.toml
 
+    # setup-fortran hides Git's coreutils `link` from ifx by moving it to $RUNNER_TEMP, and setup-fpm
+    # installs fpm there and puts that first in PATH, where ifx then finds that `link` instead of
+    # Microsoft's linker
+    - name: Remove the coreutils link
+      shell: bash
+      run: rm -f "$RUNNER_TEMP/link" "$RUNNER_TEMP/link.exe"
+
     - name: Run tests
       run: fpm test --compiler ifx
 
