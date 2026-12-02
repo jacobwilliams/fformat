@@ -473,7 +473,7 @@ subroutine emit_comment_line(w, src, tokens, s, ind, opts)
                 ! comments directly after a statement and indented deeper than it (such as FORD
                 ! `!!` documentation) keep their extra indentation
                 if (w%stmt_in >= 0) col = max(ind, w%stmt_out + input_column(src, tokens%tok(j)) - w%stmt_in)
-                col = comment_column(w, src, tokens, j, col)
+                col = comment_column(w, src, tokens, j, col, fallback=ind)
             end if
             call put(w, repeat(' ', col))
             call put(w, trim_blanks(token_text(src, tokens%tok(j))))
@@ -481,20 +481,30 @@ subroutine emit_comment_line(w, src, tokens, s, ind, opts)
     end do
 end subroutine emit_comment_line
 
-integer function comment_column(w, src, tokens, j, default) result(col)
+integer function comment_column(w, src, tokens, j, default, fallback) result(col)
     !! Output column for the comment-only line with comment token `j`: lined up with the comment on
-    !! the line above if it was lined up with it in the input, otherwise `default`. Records the
-    !! comment for the next line.
+    !! the line above if it was lined up with it in the input, otherwise `default`. If the line is
+    !! too long there, the column it had, or `fallback` first if that column is left of it. Records
+    !! the comment for the next line.
+    !!
+    !! `fallback` is the least column that `default` can be, the indentation of the code around the
+    !! comment. A comment that kept a column left of it would get `fallback` or more when the result
+    !! is formatted again, and that may fit, so it gets `fallback` now.
     type(writer_t), intent(inout) :: w         !! the output and the alignment state
     character(len=*), intent(in) :: src        !! the source text
     type(token_list_t), intent(in) :: tokens   !! its tokens
     integer, intent(in) :: j                   !! the comment token
     integer, intent(in) :: default             !! column to use if it is not lined up with the comment above
-    integer :: in_col
+    integer, intent(in), optional :: fallback  !! column to try if the line is too long there (default: `default`)
+    integer :: in_col, second
     in_col = input_column(src, tokens%tok(j))
     col = default
     if (w%comment_in >= 0 .and. in_col == w%comment_in) col = w%comment_out
-    col = fitting_column(w, src, tokens, j, j, [col, default, in_col], always_original=.true.)
+    second = default
+    if (present(fallback)) then
+        if (in_col < fallback) second = fallback
+    end if
+    col = fitting_column(w, src, tokens, j, j, [col, default, second, in_col], always_original=.true.)
     w%comment_in = in_col
     w%comment_out = col
 end function comment_column

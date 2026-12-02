@@ -333,6 +333,20 @@ subroutine test_idempotence(error)
     call format_text(src, opts, once, stat, errmsg)
     call format_text(once, opts, twice, stat, errmsg)
     call check(error, twice == once .and. len(twice) == len(once), 'second pass changed:'//NL//once//NL//twice)
+    if (allocated(error)) return
+    ! a comment under a statement, indented more than it, that does not fit with its extra
+    ! indentation: at the indentation of the code, where it fits, not at its input column (which
+    ! changes in the next pass)
+    opts%line_length = 40
+    src = lines([character(len=50) :: 'subroutine a()', 'contains', 'subroutine s()', &
+                 '      !! 0123456789 0123456789 0123456', 'end subroutine s', 'end subroutine a'])
+    call expect(error, src, lines([character(len=50) :: 'subroutine a()', 'contains', '    subroutine s()', &
+                                   '        !! 0123456789 0123456789 0123456', '    end subroutine s', &
+                                   'end subroutine a']), opts)
+    if (allocated(error)) return
+    call format_text(src, opts, once, stat, errmsg)
+    call format_text(once, opts, twice, stat, errmsg)
+    call check(error, twice == once .and. len(twice) == len(once), 'second pass changed:'//NL//once//NL//twice)
 end subroutine test_idempotence
 
 subroutine test_same_code(error)
