@@ -10,6 +10,7 @@ module ffmt_settings
 !! | `line-length` | 0 (no limit) to 100000 |
 !! | `relational` | `symbols`, `letters`, `keep` |
 !! | `comment-spacing` | 0 to 64, or `keep` |
+!! | `procedure-spacing` | 0 to 10, or `keep` |
 !! | `spaces.RULE` (or `spaces.all`) | `add`, `remove`, `keep` |
 !! | `case.WHAT`: `keywords`, `operators`, `procedures`, `constants`, `types` or `all` | `lower`, `upper`, `keep` |
 use ffmt_options
@@ -74,6 +75,13 @@ subroutine apply_setting(opts, key, value, stat, errmsg)
         else
             call read_count(64, opts%comment_spacing)
             if (stat /= 0) errmsg = 'expected a number from 0 to 64 or keep for "'//key//'", not "'//value//'"'
+        end if
+    case ('procedure-spacing')
+        if (value == 'keep') then
+            opts%procedure_spacing = -1
+        else
+            call read_count(10, opts%procedure_spacing)
+            if (stat /= 0) errmsg = 'expected a number from 0 to 10 or keep for "'//key//'", not "'//value//'"'
         end if
     case ('continuation')
         select case (value)

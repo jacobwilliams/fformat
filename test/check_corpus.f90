@@ -57,6 +57,7 @@ styles(3)%spaces = whitespace_options_t(WS_REMOVE, WS_REMOVE, WS_REMOVE, WS_REMO
 styles(4)%line_length = 80
 styles(4)%letter_case = case_options_t(CASE_UPPER, CASE_UPPER, CASE_UPPER, CASE_UPPER, CASE_UPPER)
 styles(4)%comment_spacing = 1
+styles(4)%procedure_spacing = 1
 styles(4)%indent_fypp = .true.
 styles(4)%spaces%defined_operators = WS_ADD
 call system_clock(t0, rate)

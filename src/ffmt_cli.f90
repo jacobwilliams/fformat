@@ -69,7 +69,9 @@ function usage() result(text)
            '      --keep-column1-comments leave comment lines that start in column 1 there'//nl// &
            '      --comment-spacing N     blanks before a comment at the end of a line, unless it is'//nl// &
            '                              aligned with the comment on the line before or after'//nl// &
-           '  -l, --line-length N         maximum line length (default 132, 0 for no limit): longer code'//nl// &
+           '      --procedure-spacing N   blank lines between procedures: right after each "end", so'//nl// &
+           '                              comments before a procedure stay with it (default: keep)'//nl// &
+           '  -l, --line-length N        maximum line length (default 132, 0 for no limit): longer code'//nl// &
            '                              lines are split, and alignment uses less indentation'//nl// &
            '                              rather than exceed it'//nl// &
            '      --no-split              do not split long lines'//nl// &
@@ -205,7 +207,8 @@ contains
         character(len=*), intent(in) :: opt   !! the argument to test
         select case (opt)
         case ('-i', '--indent', '--base-indent', '--continuation', '--continuation-indent', '-l', '--line-length', '--relational', &
-              '--spaces', '--case', '--set', '--config', '--exclude', '--extensions', '--comment-spacing')
+              '--spaces', '--case', '--set', '--config', '--exclude', '--extensions', '--comment-spacing', &
+              '--procedure-spacing')
             takes_value = .true.
         case default
             takes_value = .false.
@@ -227,6 +230,8 @@ contains
             call add('continuation-indent', value)
         case ('--comment-spacing')
             call add('comment-spacing', value)
+        case ('--procedure-spacing')
+            call add('procedure-spacing', value)
         case ('-l', '--line-length')
             call add('line-length', value)
         case ('--relational')

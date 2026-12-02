@@ -31,6 +31,7 @@ subroutine collect_layout(testsuite)
         new_unittest("idempotence", test_idempotence), &
         new_unittest("same_code", test_same_code), &
         new_unittest("comment spacing", test_comment_spacing), &
+        new_unittest("procedure spacing", test_procedure_spacing), &
         new_unittest("fypp blocks", test_fypp_blocks) &
         ]
 end subroutine collect_layout
@@ -374,6 +375,62 @@ subroutine test_comment_spacing(error)
     call expect(error, lines([character(len=40) :: 'x=1     ! a', 'yy = 2  ! b']), &
                 lines([character(len=40) :: 'x = 1 ! a', 'yy = 2 ! b']), opts)
 end subroutine test_comment_spacing
+
+subroutine test_procedure_spacing(error)
+    type(error_type), allocatable, intent(out) :: error
+    type(format_options_t) :: opts
+    character, parameter :: CR = achar(13)
+    opts%procedure_spacing = 1
+    ! added between module procedures and internal procedures; more blank lines become one
+    call expect(error, lines([character(len=40) :: 'module m', 'contains', 'subroutine a()', 'contains', &
+                              'subroutine a1()', 'end subroutine a1', 'subroutine a2()', 'end subroutine a2', &
+                              'end subroutine a', '', '', '', 'function b()', 'end function', 'end module m']), &
+                lines([character(len=40) :: 'module m', 'contains', 'subroutine a()', 'contains', &
+                       '    subroutine a1()', '    end subroutine a1', '', '    subroutine a2()', &
+                       '    end subroutine a2', 'end subroutine a', '', 'function b()', 'end function', &
+                       'end module m']), opts)
+    if (allocated(error)) return
+    ! right after the `end`: the comment before a procedure stays with it, and other blank lines stay
+    call expect(error, lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '! about b', 'subroutine b()', &
+                              'end subroutine b', '! section', '', '! about c', 'subroutine c()', 'end']), &
+                lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '', '! about b', 'subroutine b()', &
+                       'end subroutine b', '', '! section', '', '! about c', 'subroutine c()', 'end']), opts)
+    if (allocated(error)) return
+    ! not between interface bodies, across a preprocessor line, or after an `end` with a statement
+    ! after it on the line
+    call expect(error, lines([character(len=40) :: 'subroutine a()', 'interface', 'subroutine i1()', &
+                              'end subroutine i1', 'subroutine i2()', 'end subroutine i2', 'end interface', &
+                              'end subroutine a', '#endif', 'subroutine b()', 'end subroutine b; subroutine c()', &
+                              'end subroutine c']), &
+                lines([character(len=40) :: 'subroutine a()', '    interface', '        subroutine i1()', &
+                       '        end subroutine i1', '        subroutine i2()', '        end subroutine i2', &
+                       '    end interface', 'end subroutine a', '#endif', 'subroutine b()', &
+                       'end subroutine b; subroutine c()', 'end subroutine c']), opts)
+    if (allocated(error)) return
+    ! or where a formatter directive protects the lines
+    call expect(error, lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '!&<', 'subroutine b()', &
+                              '!&>', 'end subroutine b']), &
+                lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '!&<', 'subroutine b()', &
+                       '!&>', 'end subroutine b']), opts)
+    if (allocated(error)) return
+    ! with the line break of the file
+    call expect(error, 'subroutine a()'//CR//NL//'end subroutine a'//CR//NL//'subroutine b()'//CR//NL// &
+                'end subroutine b'//CR//NL, &
+                'subroutine a()'//CR//NL//'end subroutine a'//CR//NL//CR//NL//'subroutine b()'//CR//NL// &
+                'end subroutine b'//CR//NL, opts)
+    if (allocated(error)) return
+    ! none, and two
+    opts%procedure_spacing = 0
+    call expect(error, lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '', '', '! about b', &
+                              'subroutine b()', 'end']), &
+                lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '! about b', 'subroutine b()', &
+                       'end']), opts)
+    if (allocated(error)) return
+    opts%procedure_spacing = 2
+    call expect(error, lines([character(len=40) :: 'subroutine a()', 'end subroutine a', 'subroutine b()', 'end']), &
+                lines([character(len=40) :: 'subroutine a()', 'end subroutine a', '', '', 'subroutine b()', 'end']), &
+                opts)
+end subroutine test_procedure_spacing
 
 subroutine test_fypp_blocks(error)
     type(error_type), allocatable, intent(out) :: error

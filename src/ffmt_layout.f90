@@ -78,15 +78,26 @@ function layout(source, st, gap, cases, opts, long_lines) result(out)
     character(len=:), allocatable :: out
 
     type(writer_t) :: w
-    integer :: k, level, ind
+    integer, allocatable :: insert(:), newline(:)
+    logical, allocatable :: drop(:)
+    integer :: k, j, level, ind
 
     w%line_length = opts%line_length
     w%keep_original = .not. opts%split_lines
     w%gap = gap
     w%cases = cases
     allocate (w%long_lines(0))
+    call procedure_spacing(source, st, opts%procedure_spacing, insert, drop, newline)
     associate (src => source%text, tokens => source%tokens)
         do k = 1, source%stmts%n
+            if (drop(k)) cycle
+            if (insert(k) > 0) then
+                do j = 1, insert(k)
+                    call put(w, token_text(src, tokens%tok(newline(k))))
+                end do
+                w%comment_in = -1
+                w%stmt_in = -1
+            end if
             level = st%depth(k)
             if (.not. opts%indent_units) level = level - st%units(k)
             if (.not. opts%indent_procedures) level = level - st%procedures(k)
@@ -122,6 +133,49 @@ function layout(source, st, gap, cases, opts, long_lines) result(out)
     out = w%buf%get()
     if (present(long_lines)) long_lines = w%long_lines
 end function layout
+
+subroutine procedure_spacing(source, st, n, insert, drop, newline)
+    !! Where blank lines are added or left out, so that `n` of them separate consecutive procedure
+    !! definitions (nothing changes if `n` is negative). Only the blank lines right after the `end` of
+    !! a procedure count, so the comment lines before the next one stay with it; other blank lines
+    !! between them are kept. Procedures with a preprocessor line between them, or that a formatter
+    !! directive protects, and an `end` with another statement after it on its line, are left as
+    !! they are.
+    type(source_t), intent(in) :: source            !! the source
+    type(structure_t), intent(in) :: st             !! its block structure
+    integer, intent(in) :: n                        !! blank lines wanted between procedures, or -1
+    integer, allocatable, intent(out) :: insert(:)  !! blank lines to write before each item
+    logical, allocatable, intent(out) :: drop(:)    !! blank line items to leave out
+    integer, allocatable, intent(out) :: newline(:) !! where `insert` is positive: the line break token to
+                                                    !! write, that of the `end` statement
+    integer :: k, m, run
+
+    associate (stmts => source%stmts, tokens => source%tokens)
+        allocate (insert(stmts%n), newline(stmts%n), source=0)
+        allocate (drop(stmts%n), source=.false.)
+        if (n < 0) return
+        do k = 1, stmts%n
+            if (.not. st%proc_end(k)) cycle
+            if (tokens%tok(stmts%s(k)%last)%kind /= TK_NEWLINE) cycle
+            ! the next code statement, with only blank and comment lines before it
+            m = k + 1
+            do while (m <= stmts%n)
+                if (stmts%s(m)%kind /= SK_BLANK .and. stmts%s(m)%kind /= SK_COMMENT) exit
+                m = m + 1
+            end do
+            if (m > stmts%n) cycle
+            if (stmts%s(m)%kind /= SK_CODE .or. .not. st%proc_start(m)) cycle
+            if (any(source%keep(k:m))) cycle
+            run = 0                                     ! blank lines right after the `end`
+            do while (stmts%s(k + 1 + run)%kind == SK_BLANK)
+                run = run + 1
+            end do
+            drop(k + 1 + n:k + run) = .true.
+            insert(k + 1 + run) = max(0, n - run)
+            newline(k + 1 + run) = stmts%s(k)%last
+        end do
+    end associate
+end subroutine procedure_spacing
 
 integer function fitting_column(w, src, tokens, f, lend, candidates, from, prefix, always_original) result(col)
     !! The first of the `candidates` columns at which the output line fits within the line length, or

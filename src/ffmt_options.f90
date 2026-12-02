@@ -84,6 +84,9 @@ type, public :: format_options_t
     logical :: sort_use_only = .false.      !! sort the names in `only:` lists
     integer :: comment_spacing = -1         !! blanks before a trailing comment, or -1 to keep them; comments
                                             !! aligned with one on the line before or after are kept
+    integer :: procedure_spacing = -1       !! blank lines between consecutive procedure definitions, or -1 to keep
+                                            !! them; they go right after the `end`, so the comments before a
+                                            !! procedure stay with it
     type(whitespace_options_t) :: spaces    !! whitespace rules within lines
     type(case_options_t) :: letter_case     !! letter case of keywords and operators
 end type format_options_t

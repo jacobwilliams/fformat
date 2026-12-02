@@ -125,6 +125,7 @@ CRLF) are kept. Problems such as an `end do` without a `do` are reported as warn
 | `--no-indent-comments` | leave the indentation of comment lines unchanged |
 | `--keep-column1-comments` | leave comment lines that start in column 1 there |
 | `--comment-spacing N` | blanks before a comment at the end of a line (default: keep), unless it is aligned with the one above or below |
+| `--procedure-spacing N` | blank lines between procedures (default: keep), right after each `end` (see below) |
 | `-l, --line-length N` | maximum line length (default 132, 0 for no limit) |
 | `--no-split` | do not split long lines |
 | `--sort-use` | sort each group of `use` statements by module name |
@@ -157,6 +158,7 @@ indent-procedures = true
 indent-fypp = false
 column1-comments = "indent"     # or "keep"
 comment-spacing = "keep"        # or a number of blanks
+procedure-spacing = "keep"      # or a number of blank lines
 continuation = "align"
 line-length = 100
 split = true
@@ -256,6 +258,25 @@ characters or statements longer than 1,000,000 characters (the Fortran 2023 limi
 With `--comment-spacing N`, a comment at the end of a line gets `N` blanks before it. Comments
 lined up in a column with one on the line before or after keep their position, and a comment line
 that continues a trailing comment moves with it.
+
+### Blank lines between procedures
+
+With `--procedure-spacing N`, consecutive procedures (subroutines, functions and separate module
+procedures, internal ones too) are separated by exactly `N` blank lines. The blank lines that count
+are those right after the `end` of a procedure, so the comment lines before the next one stay with it,
+and blank lines further on, such as between those comments, are kept:
+
+```fortran
+end function mean
+
+! write a report
+subroutine report(name)
+```
+
+Comment lines that follow an `end`, such as a separator line under each procedure, are taken to
+belong to the next procedure, so the blank lines go before them. Interface bodies are declarations,
+not procedures, and are not spaced. Procedures with a preprocessor line between them, an `end` with
+another statement after it on its line, and lines protected by a directive are left as they are.
 
 ### Sorting `use` statements
 

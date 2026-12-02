@@ -30,6 +30,8 @@ type, public :: structure_t
                                                 !! interface bodies)
     integer, allocatable :: fypp(:)             !! fypp blocks (`#:if`, `#:for`, `#:def`, ...) around each
                                                 !! item; a directive line is outside its own block
+    logical, allocatable :: proc_start(:)       !! the item opens a procedure definition (not an interface body)
+    logical, allocatable :: proc_end(:)         !! the item closes one (also a bare `end`)
 end type structure_t
 
 type :: scope_t
@@ -89,11 +91,13 @@ subroutine analyze_structure(source, views, st, diags)
     type(saved_stack_t), allocatable :: saved(:)
     type(stmt_info_t), allocatable :: info(:)
     integer, allocatable :: depth(:), nunits(:), nprocs(:)
-    integer :: k, line, nsaved
+    logical, allocatable :: proc_start(:), proc_end(:)
+    integer :: k, line, nsaved, closed
     logical :: in_interface
 
     associate (n => source%stmts%n)
         allocate (info(n), depth(n), nunits(n), nprocs(n), diags(0), saved(0))
+        allocate (proc_start(n), proc_end(n), source=.false.)
     end associate
     nsaved = 0
     do k = 1, source%stmts%n
@@ -110,6 +114,7 @@ subroutine analyze_structure(source, views, st, diags)
 
         select case (info(k)%role)
         case (ROLE_OPEN)
+            proc_start(k) = is_procedure(info(k)%construct) .and. .not. in_interface
             call stack%push(scope_t(info(k)%construct, info(k)%do_label, line))
         case (ROLE_MIDDLE)
             if (stack%top == 0 .and. info(k)%construct == C_CONTAINS) then
@@ -124,8 +129,13 @@ subroutine analyze_structure(source, views, st, diags)
                 depth(k) = stack%top - 1
             end if
         case (ROLE_CLOSE)
-            call close_scope(info(k)%construct, line)
+            call close_scope(info(k)%construct, line, closed)
             depth(k) = stack%top
+            ! the end of a procedure definition: not of an interface body
+            if (is_procedure(closed)) then
+                proc_end(k) = .true.
+                if (stack%top > 0) proc_end(k) = stack%s(stack%top)%construct /= C_INTERFACE
+            end if
         end select
         call count_units(k)
 
@@ -145,9 +155,17 @@ subroutine analyze_structure(source, views, st, diags)
     call move_alloc(depth, st%depth)
     call move_alloc(nunits, st%units)
     call move_alloc(nprocs, st%procedures)
+    call move_alloc(proc_start, st%proc_start)
+    call move_alloc(proc_end, st%proc_end)
     st%fypp = fypp_depths(source)
 
 contains
+
+    pure logical function is_procedure(construct)
+        !! True if `construct` is a subroutine, function or separate module procedure.
+        integer, intent(in) :: construct   !! one of the `C_*` constants
+        is_procedure = construct == C_SUBROUTINE .or. construct == C_FUNCTION .or. construct == C_PROCEDURE
+    end function is_procedure
 
     subroutine count_units(k)
         !! Record how many of the scopes enclosing item `k` are program units, and procedures.
@@ -199,13 +217,15 @@ contains
         end do
     end subroutine preprocessor
 
-    subroutine close_scope(construct, line)
+    subroutine close_scope(construct, line, closed)
         !! Pop the construct closed by an `end` statement, with a diagnostic if it does not match
         !! the innermost open construct. If an outer one matches, everything down to it is closed.
         integer, intent(in) :: construct   !! construct named by the `end` (`C_ANY` for a bare `end`)
         integer, intent(in) :: line        !! source line of the `end` statement
+        integer, intent(out) :: closed     !! the construct closed when it is the innermost open one, else `C_NONE`
         integer :: j
 
+        closed = C_NONE
         if (stack%top == 0) then
             ! `end` or `end program` may close a main program without a `program` statement
             if (construct /= C_ANY .and. construct /= C_PROGRAM) &
@@ -213,6 +233,7 @@ contains
             return
         end if
         if (closes(construct, stack%s(stack%top)%construct)) then
+            closed = stack%s(stack%top)%construct
             stack%top = stack%top - 1
             return
         end if
