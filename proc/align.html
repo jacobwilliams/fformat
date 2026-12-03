@@ -1,0 +1,988 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="A formatter for modern Fortran source code">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>align &ndash; fformat</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fformat </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>align
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 3.7% of total for procedures.">222 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ffmt_layout.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/ffmt_layout.f90.html'>ffmt_layout.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/ffmt_layout.html'>ffmt_layout</a></li>
+            <li class="breadcrumb-item active" aria-current="page">align</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/align.html#src">align</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private  subroutine align(w, source, st, opts)  
+</h2>
+    
+
+    <p>Set the gaps that line up, on runs of consecutive lines (with nothing between them): with
+<code>align_declarations</code>, the <code>::</code> of declarations; with <code>align_assignments</code>, the <code>=</code> or <code>=&gt;</code> of
+assignments; with <code>align_comments</code>, the comments at the end of the lines. Each line of a run
+holds one statement (or its first line, for <code>::</code> and <code>=</code>), without a label.</p>
+<p>The <code>::</code> or <code>=</code> of each line is moved to one blank after the longest code before it. A run that
+would then have a line longer than the line length is left as it is. A comment at the end of a
+line that moves keeps its column where there is room for it. Comments are lined up one blank
+after the longest code (or <code>comment_spacing</code> blanks).</p>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~12"></span>
+              type(<a href='../type/writer_t.html'>writer_t</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>w</strong></td>
+            <td>
+                <p>the output state, whose gaps are set</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-source~16"></span>
+              type(<a href='../type/source_t.html'>source_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>source</strong></td>
+            <td>
+                <p>the source</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-st~5"></span>
+              type(<a href='../type/structure_t.html'>structure_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>st</strong></td>
+            <td>
+                <p>its block structure</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-opts~10"></span>
+              type(<a href='../type/format_options_t.html'>format_options_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>opts</strong></td>
+            <td>
+                <p>the formatting options</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~align~~CallsGraph Pages: 1 -->
+<svg id="procalignCallsGraph" width="297pt" height="179pt"
+ viewBox="0.00 0.00 297.00 179.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~align~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 175.46)">
+<title>proc~~align~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-175.46 292.54,-175.46 292.54,4 -4,4"/>
+<!-- proc~align -->
+<g id="proc~~align~~CallsGraph_node1" class="node">
+<title>proc~align</title>
+<polygon fill="none" stroke="black" points="54,-87.46 0,-87.46 0,-63.19 54,-63.19 54,-87.46"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-71.73" font-family="Helvetica,sans-Serif" font-size="10.50">align</text>
+</g>
+<!-- proc~first_non_blank -->
+<g id="proc~~align~~CallsGraph_node2" class="node">
+<title>proc~first_non_blank</title>
+<g id="a_proc~~align~~CallsGraph_node2"><a xlink:href="../proc/first_non_blank.html" xlink:title="first_non_blank">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="181.77,-171.46 90,-171.46 90,-147.19 181.77,-147.19 181.77,-171.46"/>
+<text xml:space="preserve" text-anchor="middle" x="135.88" y="-155.73" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">first_non_blank</text>
+</a>
+</g>
+</g>
+<!-- proc~align&#45;&gt;proc~first_non_blank -->
+<g id="proc~~align~~CallsGraph_edge1" class="edge">
+<title>proc~align&#45;&gt;proc~first_non_blank</title>
+<path fill="none" stroke="#000000" d="M37.89,-87.76C49.31,-101.5 69.2,-123.62 90,-138.33 91.36,-139.29 92.77,-140.23 94.22,-141.14"/>
+<polygon fill="#000000" stroke="#000000" points="92.38,-144.12 102.81,-145.99 95.82,-138.02 92.38,-144.12"/>
+</g>
+<!-- proc~item_indent -->
+<g id="proc~~align~~CallsGraph_node3" class="node">
+<title>proc~item_indent</title>
+<g id="a_proc~~align~~CallsGraph_node3"><a xlink:href="../proc/item_indent.html" xlink:title="item_indent">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="173.14,-129.46 98.62,-129.46 98.62,-105.19 173.14,-105.19 173.14,-129.46"/>
+<text xml:space="preserve" text-anchor="middle" x="135.88" y="-113.73" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">item_indent</text>
+</a>
+</g>
+</g>
+<!-- proc~align&#45;&gt;proc~item_indent -->
+<g id="proc~~align~~CallsGraph_edge2" class="edge">
+<title>proc~align&#45;&gt;proc~item_indent</title>
+<path fill="none" stroke="#000000" d="M54.42,-85.71C65.92,-90.23 79.67,-95.63 92.53,-100.69"/>
+<polygon fill="#000000" stroke="#000000" points="91.06,-103.87 101.65,-104.27 93.62,-97.35 91.06,-103.87"/>
+</g>
+<!-- proc~line_width -->
+<g id="proc~~align~~CallsGraph_node4" class="node">
+<title>proc~line_width</title>
+<g id="a_proc~~align~~CallsGraph_node4"><a xlink:href="../proc/line_width.html" xlink:title="line_width">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="168.27,-87.46 103.5,-87.46 103.5,-63.19 168.27,-63.19 168.27,-87.46"/>
+<text xml:space="preserve" text-anchor="middle" x="135.88" y="-71.73" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">line_width</text>
+</a>
+</g>
+</g>
+<!-- proc~align&#45;&gt;proc~line_width -->
+<g id="proc~~align~~CallsGraph_edge3" class="edge">
+<title>proc~align&#45;&gt;proc~line_width</title>
+<path fill="none" stroke="#000000" d="M54.42,-75.33C65.69,-75.33 79.12,-75.33 91.76,-75.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.54,-78.83 101.54,-75.33 91.54,-71.83 91.54,-78.83"/>
+</g>
+<!-- proc~token_text -->
+<g id="proc~~align~~CallsGraph_node5" class="node">
+<title>proc~token_text</title>
+<g id="a_proc~~align~~CallsGraph_node5"><a xlink:href="../proc/token_text.html" xlink:title="token_text">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="169.02,-45.46 102.75,-45.46 102.75,-21.19 169.02,-21.19 169.02,-45.46"/>
+<text xml:space="preserve" text-anchor="middle" x="135.88" y="-29.73" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">token_text</text>
+</a>
+</g>
+</g>
+<!-- proc~align&#45;&gt;proc~token_text -->
+<g id="proc~~align~~CallsGraph_edge4" class="edge">
+<title>proc~align&#45;&gt;proc~token_text</title>
+<path fill="none" stroke="#000000" d="M54.42,-64.95C65.92,-60.43 79.67,-55.02 92.53,-49.97"/>
+<polygon fill="#000000" stroke="#000000" points="93.62,-53.3 101.65,-46.39 91.06,-46.79 93.62,-53.3"/>
+</g>
+<!-- proc~utf8_width -->
+<g id="proc~~align~~CallsGraph_node6" class="node">
+<title>proc~utf8_width</title>
+<g id="a_proc~~align~~CallsGraph_node6"><a xlink:href="../proc/utf8_width.html" xlink:title="utf8_width">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="286.29,-25.46 220.02,-25.46 220.02,-1.19 286.29,-1.19 286.29,-25.46"/>
+<text xml:space="preserve" text-anchor="middle" x="253.15" y="-9.73" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">utf8_width</text>
+</a>
+</g>
+</g>
+<!-- proc~align&#45;&gt;proc~utf8_width -->
+<g id="proc~~align~~CallsGraph_edge5" class="edge">
+<title>proc~align&#45;&gt;proc~utf8_width</title>
+<path fill="none" stroke="#000000" d="M35.78,-62.72C46.04,-47.46 65.66,-22.53 90,-12.33 127.63,3.43 174.62,1.03 208.31,-4.02"/>
+<polygon fill="#000000" stroke="#000000" points="207.71,-7.47 218.14,-5.65 208.85,-0.56 207.71,-7.47"/>
+</g>
+<!-- proc~line_width&#45;&gt;proc~utf8_width -->
+<g id="proc~~align~~CallsGraph_edge7" class="edge">
+<title>proc~line_width&#45;&gt;proc~utf8_width</title>
+<path fill="none" stroke="#000000" d="M164.61,-62.83C170.33,-60.12 176.28,-57.2 181.77,-54.33 195.18,-47.3 209.68,-38.99 222.01,-31.69"/>
+<polygon fill="#000000" stroke="#000000" points="223.7,-34.75 230.49,-26.62 220.11,-28.74 223.7,-34.75"/>
+</g>
+<!-- proc~line_pieces -->
+<g id="proc~~align~~CallsGraph_node7" class="node">
+<title>proc~line_pieces</title>
+<g id="a_proc~~align~~CallsGraph_node7"><a xlink:href="../proc/line_pieces.html" xlink:title="line_pieces">
+<polygon fill="#d9534f" stroke="#d9534f" points="288.54,-87.46 217.77,-87.46 217.77,-63.19 288.54,-63.19 288.54,-87.46"/>
+<text xml:space="preserve" text-anchor="middle" x="253.15" y="-71.73" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">line_pieces</text>
+</a>
+</g>
+</g>
+<!-- proc~line_width&#45;&gt;proc~line_pieces -->
+<g id="proc~~align~~CallsGraph_edge6" class="edge">
+<title>proc~line_width&#45;&gt;proc~line_pieces</title>
+<path fill="none" stroke="#000000" d="M168.69,-75.33C180.32,-75.33 193.72,-75.33 206.34,-75.33"/>
+<polygon fill="#000000" stroke="#000000" points="206.11,-78.83 216.11,-75.33 206.11,-71.83 206.11,-78.83"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~align~~CalledByGraph Pages: 1 -->
+<svg id="procalignCalledByGraph" width="641pt" height="61pt"
+ viewBox="0.00 0.00 641.00 61.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~align~~CalledByGraph" class="graph" transform="scale(0.815937 0.815937) rotate(0) translate(4 70.27)">
+<title>proc~~align~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-70.27 781.6,-70.27 781.6,4 -4,4"/>
+<!-- proc~align -->
+<g id="proc~~align~~CalledByGraph_node1" class="node">
+<title>proc~align</title>
+<polygon fill="none" stroke="black" points="777.6,-45.27 723.6,-45.27 723.6,-21 777.6,-21 777.6,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="750.6" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50">align</text>
+</g>
+<!-- proc~layout -->
+<g id="proc~~align~~CalledByGraph_node2" class="node">
+<title>proc~layout</title>
+<g id="a_proc~~align~~CalledByGraph_node2"><a xlink:href="../proc/layout.html" xlink:title="layout">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="687.6,-45.27 633.6,-45.27 633.6,-21 687.6,-21 687.6,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="660.6" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">layout</text>
+</a>
+</g>
+</g>
+<!-- proc~layout&#45;&gt;proc~align -->
+<g id="proc~~align~~CalledByGraph_edge1" class="edge">
+<title>proc~layout&#45;&gt;proc~align</title>
+<path fill="none" stroke="#000000" d="M688,-33.13C695.49,-33.13 703.78,-33.13 711.8,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="711.7,-36.64 721.7,-33.14 711.7,-29.64 711.7,-36.64"/>
+</g>
+<!-- proc~format_pass -->
+<g id="proc~~align~~CalledByGraph_node3" class="node">
+<title>proc~format_pass</title>
+<g id="a_proc~~align~~CalledByGraph_node3"><a xlink:href="../proc/format_pass.html" xlink:title="format_pass">
+<polygon fill="#d9534f" stroke="#d9534f" points="597.6,-45.27 520.83,-45.27 520.83,-21 597.6,-21 597.6,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="559.21" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">format_pass</text>
+</a>
+</g>
+</g>
+<!-- proc~format_pass&#45;&gt;proc~layout -->
+<g id="proc~~align~~CalledByGraph_edge2" class="edge">
+<title>proc~format_pass&#45;&gt;proc~layout</title>
+<path fill="none" stroke="#000000" d="M598.07,-33.13C605.87,-33.13 614.08,-33.13 621.87,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="621.75,-36.64 631.75,-33.14 621.75,-29.64 621.75,-36.64"/>
+</g>
+<!-- proc~format_text -->
+<g id="proc~~align~~CalledByGraph_node4" class="node">
+<title>proc~format_text</title>
+<g id="a_proc~~align~~CalledByGraph_node4"><a xlink:href="../proc/format_text.html" xlink:title="format_text">
+<polygon fill="#d9534f" stroke="#d9534f" points="393.81,-45.27 321.54,-45.27 321.54,-21 393.81,-21 393.81,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="357.67" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">format_text</text>
+</a>
+</g>
+</g>
+<!-- proc~format_text&#45;&gt;proc~format_pass -->
+<g id="proc~~align~~CalledByGraph_edge3" class="edge">
+<title>proc~format_text&#45;&gt;proc~format_pass</title>
+<path fill="none" stroke="#000000" d="M394.13,-33.73C405.53,-33.9 418.2,-34.05 429.81,-34.13 454.26,-34.31 460.38,-34.3 484.83,-34.13 492.71,-34.08 501.07,-34 509.21,-33.9"/>
+<polygon fill="#000000" stroke="#000000" points="509.04,-37.4 518.99,-33.77 508.95,-30.4 509.04,-37.4"/>
+</g>
+<!-- proc~relayout -->
+<g id="proc~~align~~CalledByGraph_node5" class="node">
+<title>proc~relayout</title>
+<g id="a_proc~~align~~CalledByGraph_node5"><a xlink:href="../proc/relayout.html" xlink:title="relayout">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="484.83,-25.27 429.81,-25.27 429.81,-1 484.83,-1 484.83,-25.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.32" y="-9.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">relayout</text>
+</a>
+</g>
+</g>
+<!-- proc~format_text&#45;&gt;proc~relayout -->
+<g id="proc~~align~~CalledByGraph_edge6" class="edge">
+<title>proc~format_text&#45;&gt;proc~relayout</title>
+<path fill="none" stroke="#000000" d="M394.2,-25.86C402.04,-24.25 410.38,-22.54 418.31,-20.92"/>
+<polygon fill="#000000" stroke="#000000" points="418.97,-24.36 428.06,-18.92 417.56,-17.5 418.97,-24.36"/>
+</g>
+<!-- proc~relayout&#45;&gt;proc~format_pass -->
+<g id="proc~~align~~CalledByGraph_edge4" class="edge">
+<title>proc~relayout&#45;&gt;proc~format_pass</title>
+<path fill="none" stroke="#000000" d="M485.09,-18.49C492.56,-19.99 500.92,-21.66 509.24,-23.33"/>
+<polygon fill="#000000" stroke="#000000" points="508.5,-26.75 519,-25.28 509.88,-19.89 508.5,-26.75"/>
+</g>
+<!-- proc~process_text -->
+<g id="proc~~align~~CalledByGraph_node6" class="node">
+<title>proc~process_text</title>
+<g id="a_proc~~align~~CalledByGraph_node6"><a xlink:href="../proc/process_text.html" xlink:title="process_text">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="285.54,-45.27 208.77,-45.27 208.77,-21 285.54,-21 285.54,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="247.15" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">process_text</text>
+</a>
+</g>
+</g>
+<!-- proc~process_text&#45;&gt;proc~format_text -->
+<g id="proc~~align~~CalledByGraph_edge5" class="edge">
+<title>proc~process_text&#45;&gt;proc~format_text</title>
+<path fill="none" stroke="#000000" d="M285.81,-33.13C293.54,-33.13 301.77,-33.13 309.78,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="309.77,-36.64 319.77,-33.14 309.77,-29.64 309.77,-36.64"/>
+</g>
+<!-- proc~process_file -->
+<g id="proc~~align~~CalledByGraph_node7" class="node">
+<title>proc~process_file</title>
+<g id="a_proc~~align~~CalledByGraph_node7"><a xlink:href="../proc/process_file.html" xlink:title="process_file">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="168.27,-66.27 94.5,-66.27 94.5,-42 168.27,-42 168.27,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="131.38" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">process_file</text>
+</a>
+</g>
+</g>
+<!-- proc~process_file&#45;&gt;proc~process_text -->
+<g id="proc~~align~~CalledByGraph_edge7" class="edge">
+<title>proc~process_file&#45;&gt;proc~process_text</title>
+<path fill="none" stroke="#000000" d="M168.7,-47.43C177.86,-45.74 187.84,-43.9 197.5,-42.12"/>
+<polygon fill="#000000" stroke="#000000" points="197.94,-45.59 207.14,-40.34 196.67,-38.71 197.94,-45.59"/>
+</g>
+<!-- proc~process_stdin -->
+<g id="proc~~align~~CalledByGraph_node8" class="node">
+<title>proc~process_stdin</title>
+<g id="a_proc~~align~~CalledByGraph_node8"><a xlink:href="../proc/process_stdin.html" xlink:title="process_stdin">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="172.77,-24.27 90,-24.27 90,0 172.77,0 172.77,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="131.38" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">process_stdin</text>
+</a>
+</g>
+</g>
+<!-- proc~process_stdin&#45;&gt;proc~process_text -->
+<g id="proc~~align~~CalledByGraph_edge8" class="edge">
+<title>proc~process_stdin&#45;&gt;proc~process_text</title>
+<path fill="none" stroke="#000000" d="M173.14,-19.66C180.94,-21.1 189.18,-22.62 197.21,-24.1"/>
+<polygon fill="#000000" stroke="#000000" points="196.39,-27.51 206.85,-25.88 197.66,-20.62 196.39,-27.51"/>
+</g>
+<!-- proc~run -->
+<g id="proc~~align~~CalledByGraph_node9" class="node">
+<title>proc~run</title>
+<g id="a_proc~~align~~CalledByGraph_node9"><a xlink:href="../proc/run.html" xlink:title="run">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="54,-45.27 0,-45.27 0,-21 54,-21 54,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">run</text>
+</a>
+</g>
+</g>
+<!-- proc~run&#45;&gt;proc~process_file -->
+<g id="proc~~align~~CalledByGraph_edge9" class="edge">
+<title>proc~run&#45;&gt;proc~process_file</title>
+<path fill="none" stroke="#000000" d="M54.37,-38.54C63.15,-40.34 73.22,-42.41 83.09,-44.43"/>
+<polygon fill="#000000" stroke="#000000" points="82.09,-47.8 92.59,-46.38 83.5,-40.95 82.09,-47.8"/>
+</g>
+<!-- proc~run&#45;&gt;proc~process_stdin -->
+<g id="proc~~align~~CalledByGraph_edge10" class="edge">
+<title>proc~run&#45;&gt;proc~process_stdin</title>
+<path fill="none" stroke="#000000" d="M54.37,-27.73C61.86,-26.19 70.3,-24.46 78.75,-22.73"/>
+<polygon fill="#000000" stroke="#000000" points="79.22,-26.2 88.31,-20.76 77.81,-19.35 79.22,-26.2"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocalignCalledByGraph = svgPanZoom('#procalignCalledByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">subroutine </span><span class="n">align</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">st</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="c">!! Set the gaps that line up, on runs of consecutive lines (with nothing between them): with</span>
+<span class="w">    </span><span class="c">!! `align_declarations`, the `::` of declarations; with `align_assignments`, the `=` or `=&gt;` of</span>
+<span class="w">    </span><span class="c">!! assignments; with `align_comments`, the comments at the end of the lines. Each line of a run</span>
+<span class="w">    </span><span class="c">!! holds one statement (or its first line, for `::` and `=`), without a label.</span>
+<span class="w">    </span><span class="c">!!</span>
+<span class="w">    </span><span class="c">!! The `::` or `=` of each line is moved to one blank after the longest code before it. A run that</span>
+<span class="w">    </span><span class="c">!! would then have a line longer than the line length is left as it is. A comment at the end of a</span>
+<span class="w">    </span><span class="c">!! line that moves keeps its column where there is room for it. Comments are lined up one blank</span>
+<span class="w">    </span><span class="c">!! after the longest code (or `comment_spacing` blanks).</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">writer_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">w</span><span class="w">            </span><span class="c">!! the output state, whose gaps are set</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">source_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">source</span><span class="w">          </span><span class="c">!! the source</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">structure_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">st</span><span class="w">           </span><span class="c">!! its block structure</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">format_options_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">opts</span><span class="w">    </span><span class="c">!! the formatting options</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">op</span><span class="p">(:)</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="p">))</span><span class="w"></span>
+<span class="w">    </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">src</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">stmts</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">align_declarations</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="w"></span>
+<span class="w">                </span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">declaration_colons</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">            call </span><span class="n">align_runs</span><span class="p">(.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end if</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">align_assignments</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="w"></span>
+<span class="w">                </span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">assignment_operator</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">            call </span><span class="n">align_runs</span><span class="p">(.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end if</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">align_comments</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="w"></span>
+<span class="w">                </span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">trailing_comment</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">            call </span><span class="n">align_runs</span><span class="p">(.</span><span class="n">false</span><span class="p">.)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end if</span>
+<span class="k">    end associate</span>
+
+<span class="k">contains</span>
+
+<span class="k">    subroutine </span><span class="n">align_runs</span><span class="p">(</span><span class="n">code</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Line up the tokens `op` on each run of consecutive items that have one: an operator in the</span>
+<span class="w">        </span><span class="c">!! code (`code`), or a trailing comment.</span>
+<span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">code</span><span class="w">    </span><span class="c">!! `op` are operators, not comments</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="k">target</span><span class="p">,</span><span class="w"> </span><span class="nb">spacing</span>
+<span class="nb">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">before</span><span class="p">(:),</span><span class="w"> </span><span class="n">after</span><span class="p">(:)</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">before</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">after</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="p">))</span><span class="w"></span>
+<span class="w">        </span><span class="nb">spacing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="nb">spacing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p">%</span><span class="n">comment_spacing</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">                </span><span class="k">cycle</span>
+<span class="k">            end if</span>
+<span class="k">            </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"></span>
+<span class="w">            </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">                </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">                </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"></span>
+<span class="w">                    </span><span class="k">call </span><span class="n">measure</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">before</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">after</span><span class="p">(</span><span class="n">j</span><span class="p">))</span><span class="w"></span>
+<span class="w">                    </span><span class="k">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="k">target</span><span class="p">,</span><span class="w"> </span><span class="n">before</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">spacing</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">end do</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">w</span><span class="p">%</span><span class="n">line_length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    if</span><span class="w"> </span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="k">target</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">after</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">w</span><span class="p">%</span><span class="n">line_length</span><span class="p">))</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="k">target</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"></span>
+<span class="w">                        </span><span class="k">call </span><span class="n">set_gap</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="k">target</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">before</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"></span>
+<span class="w">                    </span><span class="k">end do</span>
+<span class="k">                end if</span>
+<span class="k">            end if</span>
+<span class="k">            </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">        </span><span class="k">end do</span>
+<span class="k">    end subroutine </span><span class="n">align_runs</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">measure</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">before</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The columns of item `k`&#39;s first line taken by the code before `op(k)` (with the</span>
+<span class="w">        </span><span class="c">!! indentation), and from `op(k)` on (for a comment, 0).</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">            </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">code</span><span class="w">         </span><span class="c">!! `op(k)` is an operator</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">before</span><span class="p">,</span><span class="w"> </span><span class="n">after</span><span class="w"></span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="w"></span>
+<span class="w">        </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">lend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_end_token</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_non_blank</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item_indent</span><span class="p">(</span><span class="n">st</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">after</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">code</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">line_width</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">after</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_width</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">lend</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span>
+<span class="k">                </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">line_width</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+<span class="k">        end associate</span>
+<span class="k">    end subroutine </span><span class="n">measure</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">set_gap</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">gap</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Put `gap` blanks before `op(k)`. For an operator, a trailing comment on the line keeps its</span>
+<span class="w">        </span><span class="c">!! column if there is room.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">        </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">gap</span><span class="w">      </span><span class="c">!! blanks wanted</span>
+<span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">code</span><span class="w">     </span><span class="c">!! `op(k)` is an operator</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">delta</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="w"></span>
+<span class="w">        </span><span class="n">delta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gap</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">written_gap</span><span class="p">(</span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">        </span><span class="n">w</span><span class="p">%</span><span class="n">gap</span><span class="p">(</span><span class="n">op</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gap</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">delta</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">trailing_comment</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">w</span><span class="p">%</span><span class="n">gap</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">                       </span><span class="c">! set by the comment spacing</span>
+<span class="w">        </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">written_gap</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">now</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">w</span><span class="p">%</span><span class="n">gap</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">delta</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">set_gap</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">written_gap</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The blanks written before token `t` with the gaps as they are.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="w">   </span><span class="c">!! index into the token list</span>
+<span class="w">        </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_SPACE</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">w</span><span class="p">%</span><span class="n">gap</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utf8_width</span><span class="p">(</span><span class="n">token_text</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span><span class="w"></span>
+<span class="w">            </span><span class="k">else</span>
+<span class="k">                </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">w</span><span class="p">%</span><span class="n">gap</span><span class="p">(</span><span class="n">t</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">w</span><span class="p">%</span><span class="n">gap</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">GAP_MIN1</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+<span class="k">        end associate</span>
+<span class="k">    end function </span><span class="n">written_gap</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">logical </span><span class="k">function </span><span class="n">alignable</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! True if item `k` is a code statement that starts a line, is not protected and has no label.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">   </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span><span class="w"></span>
+<span class="w">        </span><span class="n">alignable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">        </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">tokens</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">SK_CODE</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">keep</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="p">%</span><span class="n">info</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">label</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">first</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_NEWLINE</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_BOM</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            end if</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">f</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_BOM</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first_non_blank</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">last</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">last</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_code_kind</span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">f</span><span class="p">)%</span><span class="nb">kind</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"></span>
+<span class="w">            </span><span class="c">! the statement ends its line: no other statement after it on the line</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">s</span><span class="p">%</span><span class="n">last</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_NEWLINE</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">last</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">tokens</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        end associate</span>
+<span class="k">        </span><span class="n">alignable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">    </span><span class="k">end function </span><span class="n">alignable</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">line_end_token</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The last token of the first line of item `k`: its line break, or the last token.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">   </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">first</span><span class="w"></span>
+<span class="w">            </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">last</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_NEWLINE</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">                </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">        end associate</span>
+<span class="k">    end function </span><span class="n">line_end_token</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">declaration_colons</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The `::` of item `k` if it is a declaration with one on its first line, at the top level, else 0.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">   </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">depth</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="w"></span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span><span class="w"></span>
+<span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">alignable</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="p">%</span><span class="n">info</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">role</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">ROLE_NONE</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">       </span><span class="c">! `type :: t` opens a type</span>
+<span class="w">        </span><span class="n">lend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_end_token</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">        </span><span class="k">do </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_OP</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">            </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">token_text</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;(&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;[&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;)&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;]&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;::&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">depth</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">exit</span>
+<span class="k">            end select</span>
+<span class="k">        end do</span>
+<span class="k">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">    </span><span class="k">end function </span><span class="n">declaration_colons</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">assignment_operator</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The `=` or `=&gt;` of item `k` if it is an assignment (a variable, possibly with subscripts and</span>
+<span class="w">        </span><span class="c">!! components, then `=` or `=&gt;`) with it on its first line, else 0.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">   </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">depth</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="w"></span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span><span class="w"></span>
+<span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">want_name</span><span class="w"></span>
+<span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">alignable</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="p">%</span><span class="n">info</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">role</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">ROLE_NONE</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        </span><span class="n">lend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_end_token</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">        </span><span class="n">want_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">        </span><span class="k">do </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">lend</span><span class="w"></span>
+<span class="w">            </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">tk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">))</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_code_kind</span><span class="p">(</span><span class="n">tk</span><span class="p">%</span><span class="nb">kind</span><span class="p">))</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">depth</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    if</span><span class="w"> </span><span class="p">(</span><span class="n">tk</span><span class="p">%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_OP</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">token_text</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tk</span><span class="p">)</span><span class="w"></span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;(&#39;</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;[&#39;</span><span class="p">)</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;)&#39;</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;]&#39;</span><span class="p">)</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">depth</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">                    </span><span class="k">end if</span>
+<span class="k">                    cycle</span>
+<span class="k">                end if</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">want_name</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    if</span><span class="w"> </span><span class="p">(</span><span class="n">tk</span><span class="p">%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_NAME</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">                    </span><span class="n">want_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">                    </span><span class="k">cycle</span>
+<span class="k">                end if</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">tk</span><span class="p">%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_OP</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">                </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">token_text</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tk</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">select case</span><span class="w"> </span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;(&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;[&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                    </span><span class="n">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;%&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                    </span><span class="n">want_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;=&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&gt;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">                    </span><span class="k">return</span>
+<span class="k">                case </span><span class="n">default</span><span class="w"></span>
+<span class="w">                    </span><span class="k">exit</span>
+<span class="k">                end select</span>
+<span class="k">            end associate</span>
+<span class="k">        end do</span>
+<span class="k">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">    </span><span class="k">end function </span><span class="n">assignment_operator</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">integer </span><span class="k">function </span><span class="n">trailing_comment</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The comment at the end of item `k` if it is a statement on one line, else 0.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">   </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lend</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="w"></span>
+<span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">alignable</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        </span><span class="n">lend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_end_token</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lend</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">last</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">       </span><span class="c">! more than one line</span>
+<span class="w">        </span><span class="k">do </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lend</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">u</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_COMMENT</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">u</span><span class="p">)%</span><span class="n">sub</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CM_PLAIN</span><span class="p">)</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="w">     </span><span class="c">! not a directive (`!$omp`)</span>
+<span class="w">                </span><span class="k">return</span>
+<span class="k">            end if</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">is_code_kind</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">u</span><span class="p">)%</span><span class="nb">kind</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        end do</span>
+<span class="k">    end function </span><span class="n">trailing_comment</span><span class="w"></span>
+
+<span class="k">end subroutine </span><span class="n">align</span><span class="w"></span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fformat
+ was developed by Jacob Williams<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

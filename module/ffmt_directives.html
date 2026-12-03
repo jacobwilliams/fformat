@@ -1,0 +1,949 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="A formatter for modern Fortran source code">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>ffmt_directives &ndash; fformat</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fformat </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>ffmt_directives
+      <small>Module</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.9% of total for modules and submodules.">59 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ffmt_directives.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/ffmt_directives.f90.html'>ffmt_directives.f90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">ffmt_directives</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/ffmt_directives.html#variable-dir_keep">DIR_KEEP</a>
+            <a class="list-group-item" href="../module/ffmt_directives.html#variable-dir_none">DIR_NONE</a>
+            <a class="list-group-item" href="../module/ffmt_directives.html#variable-dir_off">DIR_OFF</a>
+            <a class="list-group-item" href="../module/ffmt_directives.html#variable-dir_on">DIR_ON</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#funcs-0"
+         aria-expanded="false" aria-controls="funcs-0">
+         <h4 class="card-header bg-primary text-white">Functions</h4>
+      </a>
+      <div id="funcs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/ffmt_directives.html#proc-directive">directive</a>
+            <a class="list-group-item" href="../module/ffmt_directives.html#proc-protected_items">protected_items</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+      <p>Formatter directives in comments, which protect code from formatting:</p>
+<ul>
+<li><code>!&amp;</code> at the end of a statement keeps the statement exactly as it is.</li>
+<li><code>!&amp;&lt;</code> on a line of its own starts a region that is kept exactly as it is, and <code>!&amp;&gt;</code> ends it.</li>
+</ul>
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='ffmt_tokens.html'>ffmt_tokens</a></li>
+                  <li class="list-inline-item"><a href='ffmt_statements.html'>ffmt_statements</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~ffmt_directives~~UsesGraph Pages: 1 -->
+<svg id="moduleffmt_directivesUsesGraph" width="451pt" height="72pt"
+ viewBox="0.00 0.00 451.00 72.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~ffmt_directives~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 68.27)">
+<title>module~~ffmt_directives~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-68.27 446.83,-68.27 446.83,4 -4,4"/>
+<!-- module~ffmt_directives -->
+<g id="module~~ffmt_directives~~UsesGraph_node1" class="node">
+<title>module~ffmt_directives</title>
+<polygon fill="none" stroke="black" points="442.83,-44.27 353.31,-44.27 353.31,-20 442.83,-20 442.83,-44.27"/>
+<text xml:space="preserve" text-anchor="middle" x="398.07" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50">ffmt_directives</text>
+</g>
+<!-- module~ffmt_statements -->
+<g id="module~~ffmt_directives~~UsesGraph_node2" class="node">
+<title>module~ffmt_statements</title>
+<g id="a_module~~ffmt_directives~~UsesGraph_node2"><a xlink:href="../module/ffmt_statements.html" xlink:title="ffmt_statements">
+<polygon fill="#337ab7" stroke="#337ab7" points="317.31,-24.27 219.54,-24.27 219.54,0 317.31,0 317.31,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="268.42" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_statements</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_directives&#45;&gt;module~ffmt_statements -->
+<g id="module~~ffmt_directives~~UsesGraph_edge1" class="edge">
+<title>module~ffmt_directives&#45;&gt;module~ffmt_statements</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M353.14,-25.25C345.4,-24.04 337.22,-22.76 329.13,-21.49"/>
+<polygon fill="#000000" stroke="#000000" points="329.72,-18.04 319.3,-19.95 328.64,-24.96 329.72,-18.04"/>
+</g>
+<!-- module~ffmt_tokens -->
+<g id="module~~ffmt_directives~~UsesGraph_node3" class="node">
+<title>module~ffmt_tokens</title>
+<g id="a_module~~ffmt_directives~~UsesGraph_node3"><a xlink:href="../module/ffmt_tokens.html" xlink:title="ffmt_tokens">
+<polygon fill="#337ab7" stroke="#337ab7" points="183.54,-64.27 109.77,-64.27 109.77,-40 183.54,-40 183.54,-64.27"/>
+<text xml:space="preserve" text-anchor="middle" x="146.65" y="-48.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_tokens</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_directives&#45;&gt;module~ffmt_tokens -->
+<g id="module~~ffmt_directives~~UsesGraph_edge2" class="edge">
+<title>module~ffmt_directives&#45;&gt;module~ffmt_tokens</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M353.05,-35.66C308.8,-39.21 240.78,-44.67 195.29,-48.32"/>
+<polygon fill="#000000" stroke="#000000" points="195.14,-44.82 185.46,-49.1 195.7,-51.79 195.14,-44.82"/>
+</g>
+<!-- module~ffmt_statements&#45;&gt;module~ffmt_tokens -->
+<g id="module~~ffmt_directives~~UsesGraph_edge4" class="edge">
+<title>module~ffmt_statements&#45;&gt;module~ffmt_tokens</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M229.86,-24.68C218.73,-28.4 206.41,-32.51 194.76,-36.4"/>
+<polygon fill="#000000" stroke="#000000" points="193.67,-33.08 185.3,-39.56 195.89,-39.72 193.67,-33.08"/>
+</g>
+<!-- module~ffmt_strings -->
+<g id="module~~ffmt_directives~~UsesGraph_node4" class="node">
+<title>module~ffmt_strings</title>
+<g id="a_module~~ffmt_directives~~UsesGraph_node4"><a xlink:href="../module/ffmt_strings.html" xlink:title="ffmt_strings">
+<polygon fill="#337ab7" stroke="#337ab7" points="73.77,-44.27 0,-44.27 0,-20 73.77,-20 73.77,-44.27"/>
+<text xml:space="preserve" text-anchor="middle" x="36.88" y="-28.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_strings</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_statements&#45;&gt;module~ffmt_strings -->
+<g id="module~~ffmt_directives~~UsesGraph_edge3" class="edge">
+<title>module~ffmt_statements&#45;&gt;module~ffmt_strings</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M219.31,-16.33C179.91,-19.76 124.47,-24.59 85.27,-28.01"/>
+<polygon fill="#000000" stroke="#000000" points="85.08,-24.51 75.42,-28.86 85.69,-31.48 85.08,-24.51"/>
+</g>
+<!-- module~ffmt_tokens&#45;&gt;module~ffmt_strings -->
+<g id="module~~ffmt_directives~~UsesGraph_edge5" class="edge">
+<title>module~ffmt_tokens&#45;&gt;module~ffmt_strings</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M109.47,-45.42C101.74,-43.99 93.46,-42.45 85.38,-40.95"/>
+<polygon fill="#000000" stroke="#000000" points="86.12,-37.53 75.65,-39.14 84.84,-44.41 86.12,-37.53"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: module~~ffmt_directives~~UsedByGraph Pages: 1 -->
+<svg id="moduleffmt_directivesUsedByGraph" width="641pt" height="310pt"
+ viewBox="0.00 0.00 641.00 310.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~ffmt_directives~~UsedByGraph" class="graph" transform="scale(0.960875 0.960875) rotate(0) translate(4 318.14)">
+<title>module~~ffmt_directives~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-318.14 663.1,-318.14 663.1,4 -4,4"/>
+<!-- module~ffmt_directives -->
+<g id="module~~ffmt_directives~~UsedByGraph_node1" class="node">
+<title>module~ffmt_directives</title>
+<polygon fill="none" stroke="black" points="89.52,-167.27 0,-167.27 0,-143 89.52,-143 89.52,-167.27"/>
+<text xml:space="preserve" text-anchor="middle" x="44.76" y="-151.53" font-family="Helvetica,sans-Serif" font-size="10.50">ffmt_directives</text>
+</g>
+<!-- module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_node2" class="node">
+<title>module~ffmt_source</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node2"><a xlink:href="../module/ffmt_source.html" xlink:title="ffmt_source">
+<polygon fill="#337ab7" stroke="#337ab7" points="199.29,-167.27 125.52,-167.27 125.52,-143 199.29,-143 199.29,-167.27"/>
+<text xml:space="preserve" text-anchor="middle" x="162.4" y="-151.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_source</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_source&#45;&gt;module~ffmt_directives -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge1" class="edge">
+<title>module~ffmt_source&#45;&gt;module~ffmt_directives</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M125.13,-155.13C117.48,-155.13 109.24,-155.13 101.06,-155.13"/>
+<polygon fill="#000000" stroke="#000000" points="101.13,-151.64 91.13,-155.14 101.13,-158.64 101.13,-151.64"/>
+</g>
+<!-- module~ffmt_case -->
+<g id="module~~ffmt_directives~~UsedByGraph_node3" class="node">
+<title>module~ffmt_case</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node3"><a xlink:href="../module/ffmt_case.html" xlink:title="ffmt_case">
+<polygon fill="#337ab7" stroke="#337ab7" points="316.18,-187.27 252.91,-187.27 252.91,-163 316.18,-163 316.18,-187.27"/>
+<text xml:space="preserve" text-anchor="middle" x="284.55" y="-171.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_case</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_case&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge2" class="edge">
+<title>module~ffmt_case&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M252.61,-169.98C239.88,-167.87 224.85,-165.36 210.79,-163.02"/>
+<polygon fill="#000000" stroke="#000000" points="211.72,-159.63 201.28,-161.44 210.57,-166.53 211.72,-159.63"/>
+</g>
+<!-- module~ffmt_format -->
+<g id="module~~ffmt_directives~~UsedByGraph_node4" class="node">
+<title>module~ffmt_format</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node4"><a xlink:href="../module/ffmt_format.html" xlink:title="ffmt_format">
+<polygon fill="#337ab7" stroke="#337ab7" points="569.1,-147.27 494.58,-147.27 494.58,-123 569.1,-123 569.1,-147.27"/>
+<text xml:space="preserve" text-anchor="middle" x="531.84" y="-131.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_format</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge3" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M413.19,-295.13C339.7,-325.5 302.21,-319.08 235.29,-276.13 200.02,-253.5 179.75,-206.89 170.2,-178.58"/>
+<polygon fill="#000000" stroke="#000000" points="173.57,-177.62 167.21,-169.14 166.9,-179.73 173.57,-177.62"/>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_case -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge11" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_case</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M494.38,-147.06C483.02,-150.42 470.37,-153.79 458.58,-156.13 414.37,-164.92 362.95,-169.91 327.72,-172.56"/>
+<polygon fill="#000000" stroke="#000000" points="327.66,-169.05 317.94,-173.26 328.16,-176.03 327.66,-169.05"/>
+</g>
+<!-- module~ffmt_layout -->
+<g id="module~~ffmt_directives~~UsedByGraph_node5" class="node">
+<title>module~ffmt_layout</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node5"><a xlink:href="../module/ffmt_layout.html" xlink:title="ffmt_layout">
+<polygon fill="#337ab7" stroke="#337ab7" points="449.95,-147.27 378.43,-147.27 378.43,-123 449.95,-123 449.95,-147.27"/>
+<text xml:space="preserve" text-anchor="middle" x="414.19" y="-131.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_layout</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_layout -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge14" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_layout</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M494.25,-135.13C483.95,-135.13 472.6,-135.13 461.8,-135.13"/>
+<polygon fill="#000000" stroke="#000000" points="461.88,-131.64 451.88,-135.14 461.88,-138.64 461.88,-131.64"/>
+</g>
+<!-- module~ffmt_linebreak -->
+<g id="module~~ffmt_directives~~UsedByGraph_node6" class="node">
+<title>module~ffmt_linebreak</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node6"><a xlink:href="../module/ffmt_linebreak.html" xlink:title="ffmt_linebreak">
+<polygon fill="#337ab7" stroke="#337ab7" points="328.56,-267.27 240.54,-267.27 240.54,-243 328.56,-243 328.56,-267.27"/>
+<text xml:space="preserve" text-anchor="middle" x="284.55" y="-251.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_linebreak</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_linebreak -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge15" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_linebreak</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M526.96,-147.5C515.91,-180.15 480.76,-268.04 415.19,-295.13"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M413.19,-295.13C396.61,-301.99 353.54,-285.99 322,-272.24"/>
+<polygon fill="#000000" stroke="#000000" points="323.74,-269.18 313.18,-268.31 320.89,-275.57 323.74,-269.18"/>
+</g>
+<!-- module~ffmt_relational -->
+<g id="module~~ffmt_directives~~UsedByGraph_node7" class="node">
+<title>module~ffmt_relational</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node7"><a xlink:href="../module/ffmt_relational.html" xlink:title="ffmt_relational">
+<polygon fill="#337ab7" stroke="#337ab7" points="458.58,-227.27 369.81,-227.27 369.81,-203 458.58,-203 458.58,-227.27"/>
+<text xml:space="preserve" text-anchor="middle" x="414.19" y="-211.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_relational</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_relational -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge16" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_relational</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M515.11,-147.62C500.69,-158.89 478.61,-175.7 458.58,-189.13 454.83,-191.65 450.84,-194.2 446.85,-196.68"/>
+<polygon fill="#000000" stroke="#000000" points="445.12,-193.63 438.39,-201.82 448.75,-199.62 445.12,-193.63"/>
+</g>
+<!-- module~ffmt_rewrite -->
+<g id="module~~ffmt_directives~~UsedByGraph_node8" class="node">
+<title>module~ffmt_rewrite</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node8"><a xlink:href="../module/ffmt_rewrite.html" xlink:title="ffmt_rewrite">
+<polygon fill="#337ab7" stroke="#337ab7" points="451.83,-66.27 376.56,-66.27 376.56,-42 451.83,-42 451.83,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="414.19" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_rewrite</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_rewrite -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge17" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_rewrite</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M514.77,-122.51C500.31,-111.3 478.37,-94.65 458.58,-81.13 454.43,-78.3 449.99,-75.4 445.6,-72.6"/>
+<polygon fill="#000000" stroke="#000000" points="447.78,-69.84 437.45,-67.49 444.07,-75.77 447.78,-69.84"/>
+</g>
+<!-- module~ffmt_structure -->
+<g id="module~~ffmt_directives~~UsedByGraph_node9" class="node">
+<title>module~ffmt_structure</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node9"><a xlink:href="../module/ffmt_structure.html" xlink:title="ffmt_structure">
+<polygon fill="#337ab7" stroke="#337ab7" points="327.43,-65.27 241.66,-65.27 241.66,-41 327.43,-41 327.43,-65.27"/>
+<text xml:space="preserve" text-anchor="middle" x="284.55" y="-49.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_structure</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_structure -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge18" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M499.39,-122.56C476.39,-113.78 444.26,-102.38 415.19,-95.13"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M413.19,-95.13C385.12,-88.14 354.3,-78.07 329.97,-69.54"/>
+<polygon fill="#000000" stroke="#000000" points="331.3,-66.3 320.71,-66.25 328.96,-72.9 331.3,-66.3"/>
+</g>
+<!-- module~ffmt_use_sort -->
+<g id="module~~ffmt_directives~~UsedByGraph_node10" class="node">
+<title>module~ffmt_use_sort</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node10"><a xlink:href="../module/ffmt_use_sort.html" xlink:title="ffmt_use_sort">
+<polygon fill="#337ab7" stroke="#337ab7" points="455.58,-24.27 372.81,-24.27 372.81,0 455.58,0 455.58,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="414.19" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_use_sort</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_use_sort -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge21" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_use_sort</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M524.67,-122.61C513.83,-101.7 489.55,-59.36 458.58,-33.13 457.65,-32.35 456.69,-31.59 455.71,-30.85"/>
+<polygon fill="#000000" stroke="#000000" points="457.84,-28.06 447.53,-25.58 454.04,-33.94 457.84,-28.06"/>
+</g>
+<!-- module~ffmt_whitespace -->
+<g id="module~~ffmt_directives~~UsedByGraph_node11" class="node">
+<title>module~ffmt_whitespace</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node11"><a xlink:href="../module/ffmt_whitespace.html" xlink:title="ffmt_whitespace">
+<polygon fill="#337ab7" stroke="#337ab7" points="333.81,-107.27 235.29,-107.27 235.29,-83 333.81,-83 333.81,-107.27"/>
+<text xml:space="preserve" text-anchor="middle" x="284.55" y="-91.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_whitespace</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_format&#45;&gt;module~ffmt_whitespace -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge22" class="edge">
+<title>module~ffmt_format&#45;&gt;module~ffmt_whitespace</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M413.19,-95.13C391.5,-89.73 367.09,-88.59 345.46,-89.18"/>
+<polygon fill="#000000" stroke="#000000" points="345.46,-85.68 335.62,-89.59 345.76,-92.67 345.46,-85.68"/>
+</g>
+<!-- module~ffmt_layout&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge4" class="edge">
+<title>module~ffmt_layout&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M377.94,-137.96C334.24,-141.46 259.59,-147.43 210.89,-151.33"/>
+<polygon fill="#000000" stroke="#000000" points="210.9,-147.82 201.21,-152.11 211.46,-154.8 210.9,-147.82"/>
+</g>
+<!-- module~ffmt_layout&#45;&gt;module~ffmt_case -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge12" class="edge">
+<title>module~ffmt_layout&#45;&gt;module~ffmt_case</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M377.98,-146.17C362.27,-151.09 343.64,-156.93 327.25,-162.07"/>
+<polygon fill="#000000" stroke="#000000" points="326.25,-158.71 317.76,-165.04 328.34,-165.39 326.25,-158.71"/>
+</g>
+<!-- module~ffmt_layout&#45;&gt;module~ffmt_structure -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge19" class="edge">
+<title>module~ffmt_layout&#45;&gt;module~ffmt_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M390.03,-122.59C383.3,-118.6 376.07,-113.95 369.81,-109.13 352.12,-95.53 352.34,-86.57 333.81,-74.13 332.22,-73.07 330.56,-72.03 328.87,-71.04"/>
+<polygon fill="#000000" stroke="#000000" points="330.65,-68.02 320.18,-66.43 327.37,-74.21 330.65,-68.02"/>
+</g>
+<!-- module~ffmt_layout&#45;&gt;module~ffmt_whitespace -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge23" class="edge">
+<title>module~ffmt_layout&#45;&gt;module~ffmt_whitespace</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M377.98,-124.1C365.17,-120.08 350.42,-115.46 336.52,-111.11"/>
+<polygon fill="#000000" stroke="#000000" points="337.64,-107.79 327.05,-108.14 335.55,-114.47 337.64,-107.79"/>
+</g>
+<!-- module~ffmt_linebreak&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge5" class="edge">
+<title>module~ffmt_linebreak&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M256.86,-242.63C249.59,-238.73 241.9,-234.13 235.29,-229.13 214.62,-213.52 194.37,-191.93 180.65,-176.1"/>
+<polygon fill="#000000" stroke="#000000" points="183.5,-174.05 174.36,-168.69 178.16,-178.58 183.5,-174.05"/>
+</g>
+<!-- module~ffmt_relational&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge6" class="edge">
+<title>module~ffmt_relational&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M369.39,-215.42C332.73,-214.49 279.48,-210.41 235.29,-196.13 219.38,-191 203.09,-182.06 190.04,-173.84"/>
+<polygon fill="#000000" stroke="#000000" points="192.31,-171.14 182.03,-168.6 188.48,-177 192.31,-171.14"/>
+</g>
+<!-- module~ffmt_rewrite&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge7" class="edge">
+<title>module~ffmt_rewrite&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M387.05,-41.55C355.49,-27.09 304.33,-6.2 285.55,-13.13"/>
+</g>
+<!-- module~ffmt_rewrite&#45;&gt;module~ffmt_structure -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge20" class="edge">
+<title>module~ffmt_rewrite&#45;&gt;module~ffmt_structure</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M376.27,-53.85C364.66,-53.75 351.59,-53.65 339.07,-53.55"/>
+<polygon fill="#000000" stroke="#000000" points="339.32,-50.06 329.29,-53.48 339.27,-57.06 339.32,-50.06"/>
+</g>
+<!-- module~ffmt_structure&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge8" class="edge">
+<title>module~ffmt_structure&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M249.55,-65.68C244.57,-68.15 239.65,-70.97 235.29,-74.13 212.54,-90.64 191.85,-115.49 178.57,-133.31"/>
+<polygon fill="#000000" stroke="#000000" points="175.73,-131.25 172.7,-141.41 181.4,-135.36 175.73,-131.25"/>
+</g>
+<!-- module~ffmt_use_sort&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge9" class="edge">
+<title>module~ffmt_use_sort&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M372.55,-5.56C346.82,-3.06 313.3,-2.89 285.55,-13.13"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M283.55,-13.13C261.93,-21.12 252.79,-17.14 235.29,-32.13 203.24,-59.59 181.98,-105.09 171.37,-132.38"/>
+<polygon fill="#000000" stroke="#000000" points="168.2,-130.85 167.99,-141.44 174.76,-133.29 168.2,-130.85"/>
+</g>
+<!-- module~ffmt_whitespace&#45;&gt;module~ffmt_source -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge10" class="edge">
+<title>module~ffmt_whitespace&#45;&gt;module~ffmt_source</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M258.36,-107.71C241.06,-116.35 217.85,-127.94 198.71,-137.5"/>
+<polygon fill="#000000" stroke="#000000" points="197.29,-134.3 189.91,-141.9 200.42,-140.56 197.29,-134.3"/>
+</g>
+<!-- module~ffmt_cli -->
+<g id="module~~ffmt_directives~~UsedByGraph_node12" class="node">
+<title>module~ffmt_cli</title>
+<g id="a_module~~ffmt_directives~~UsedByGraph_node12"><a xlink:href="../module/ffmt_cli.html" xlink:title="ffmt_cli">
+<polygon fill="#337ab7" stroke="#337ab7" points="659.1,-147.27 605.1,-147.27 605.1,-123 659.1,-123 659.1,-147.27"/>
+<text xml:space="preserve" text-anchor="middle" x="632.1" y="-131.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ffmt_cli</text>
+</a>
+</g>
+</g>
+<!-- module~ffmt_cli&#45;&gt;module~ffmt_format -->
+<g id="module~~ffmt_directives~~UsedByGraph_edge13" class="edge">
+<title>module~ffmt_cli&#45;&gt;module~ffmt_format</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M604.77,-135.13C597.43,-135.13 589.21,-135.13 581.03,-135.13"/>
+<polygon fill="#000000" stroke="#000000" points="581.1,-131.64 571.1,-135.14 581.1,-138.64 581.1,-131.64"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panmoduleffmt_directivesUsedByGraph = svgPanZoom('#moduleffmt_directivesUsedByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="511pt" height="32pt"
+ viewBox="0.00 0.00 511.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 506.88,-28.27 506.88,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="144.13,-24.27 71.87,-24.27 71.87,0 144.13,0 144.13,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="108" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="231.63,-24.27 162.37,-24.27 162.37,0 231.63,0 231.63,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="197" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="306.26,-24.27 249.74,-24.27 249.74,0 306.26,0 306.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="381.26,-24.27 324.74,-24.27 324.74,0 381.26,0 381.26,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="502.88,-24.27 399.12,-24.27 399.12,0 502.88,0 502.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="451" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to 
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dir_keep"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>DIR_KEEP</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                <p>none, <code>!&amp;</code>, <code>!&amp;&lt;</code>, <code>!&amp;&gt;</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dir_none"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>DIR_NONE</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                <p>none, <code>!&amp;</code>, <code>!&amp;&lt;</code>, <code>!&amp;&gt;</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dir_off"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>DIR_OFF</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                <p>none, <code>!&amp;</code>, <code>!&amp;&lt;</code>, <code>!&amp;&gt;</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dir_on"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>DIR_ON</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                <p>none, <code>!&amp;</code>, <code>!&amp;&lt;</code>, <code>!&amp;&gt;</code></p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+        <section>
+          <h2>Functions</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-directive"></span> <h3>private  function <a href='../proc/directive.html'>directive</a>(src, t)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Formatter directive (one of the DIR_* constants) of a comment token.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-src~17"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>src</strong></td>
+            <td>
+<p>source text</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~12"></span>
+              type(<a href='../type/token_t.html'>token_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>a comment token of <code>src</code></p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-protected_items"></span> <h3>public  function <a href='../proc/protected_items.html'>protected_items</a>(src, tokens, stmts) result(keep)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>True for each item that must be written exactly as it is: statements with a <code>!&amp;</code> comment, and
+everything from a <code>!&amp;&lt;</code> line to the next <code>!&amp;&gt;</code> line, both included.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-src~16"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>src</strong></td>
+            <td>
+<p>source text</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tokens~15"></span>
+              type(<a href='../type/token_list_t.html'>token_list_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tokens</strong></td>
+            <td>
+<p>tokens of <code>src</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-stmts~2"></span>
+              type(<a href='../type/statement_list_t.html'>statement_list_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>stmts</strong></td>
+            <td>
+<p>items of <code>tokens</code></p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>logical, allocatable, (:)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fformat
+ was developed by Jacob Williams<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

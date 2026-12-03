@@ -1,0 +1,2187 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="A formatter for modern Fortran source code">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>rewrite_code &ndash; fformat</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">fformat </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>rewrite_code
+      <small>Function</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 3.2% of total for procedures.">193 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ffmt_rewrite.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/ffmt_rewrite.f90.html'>ffmt_rewrite.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/ffmt_rewrite.html'>ffmt_rewrite</a></li>
+            <li class="breadcrumb-item active" aria-current="page">rewrite_code</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/rewrite_code.html#src">rewrite_code</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>public  function rewrite_code(src, opts) result(out)  
+</h2>
+    
+
+    <p><code>src</code> with the rewrites that <code>opts</code> asks for (see the module description).</p>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-src~40"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>src</strong></td>
+            <td>
+                <p>the source text</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-opts~8"></span>
+              type(<a href='../type/format_options_t.html'>format_options_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>opts</strong></td>
+            <td>
+                <p>the formatting options</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+      <h3>Return Value
+        <small>
+          <span class="anchor" id="variable-out~7"></span>
+          character(len=:), allocatable
+        </small>
+      </h3>
+      
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~rewrite_code~~CallsGraph Pages: 1 -->
+<svg id="procrewrite_codeCallsGraph" width="641pt" height="962pt"
+ viewBox="0.00 0.00 641.00 962.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~rewrite_code~~CallsGraph" class="graph" transform="scale(0.609524 0.609524) rotate(0) translate(4 1574.09)">
+<title>proc~~rewrite_code~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1574.09 1047.64,-1574.09 1047.64,4 -4,4"/>
+<!-- proc~rewrite_code -->
+<g id="proc~~rewrite_code~~CallsGraph_node1" class="node">
+<title>proc~rewrite_code</title>
+<polygon fill="none" stroke="black" points="79.77,-738.27 0,-738.27 0,-714 79.77,-714 79.77,-738.27"/>
+<text xml:space="preserve" text-anchor="middle" x="39.88" y="-722.53" font-family="Helvetica,sans-Serif" font-size="10.50">rewrite_code</text>
+</g>
+<!-- proc~after_type_spec -->
+<g id="proc~~rewrite_code~~CallsGraph_node2" class="node">
+<title>proc~after_type_spec</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node2"><a xlink:href="../proc/after_type_spec.html" xlink:title="after_type_spec">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="401.68,-1512.27 306.16,-1512.27 306.16,-1488 401.68,-1488 401.68,-1512.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-1496.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">after_type_spec</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~after_type_spec -->
+<g id="proc~~rewrite_code~~CallsGraph_edge1" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~after_type_spec</title>
+<path fill="none" stroke="#000000" d="M41.27,-738.74C44.18,-831.39 64.27,-1405.15 115.77,-1460.13 160.8,-1508.22 240.41,-1512.23 294.87,-1508.22"/>
+<polygon fill="#000000" stroke="#000000" points="294.91,-1511.73 304.58,-1507.39 294.31,-1504.76 294.91,-1511.73"/>
+</g>
+<!-- proc~analyze_structure -->
+<g id="proc~~rewrite_code~~CallsGraph_node3" class="node">
+<title>proc~analyze_structure</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node3"><a xlink:href="../proc/analyze_structure.html" xlink:title="analyze_structure">
+<polygon fill="#d9534f" stroke="#d9534f" points="222.91,-593.27 117.64,-593.27 117.64,-569 222.91,-569 222.91,-593.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-577.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">analyze_structure</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~analyze_structure -->
+<g id="proc~~rewrite_code~~CallsGraph_edge2" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~analyze_structure</title>
+<path fill="none" stroke="#000000" d="M52.05,-713.52C74.17,-688.54 123.73,-632.57 150.79,-602.02"/>
+<polygon fill="#000000" stroke="#000000" points="153.4,-604.35 157.41,-594.54 148.16,-599.71 153.4,-604.35"/>
+</g>
+<!-- proc~apply_edits -->
+<g id="proc~~rewrite_code~~CallsGraph_node4" class="node">
+<title>proc~apply_edits</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node4"><a xlink:href="../proc/apply_edits.html" xlink:title="apply_edits">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="206.04,-551.27 134.52,-551.27 134.52,-527 206.04,-527 206.04,-551.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-535.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">apply_edits</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~apply_edits -->
+<g id="proc~~rewrite_code~~CallsGraph_edge3" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~apply_edits</title>
+<path fill="none" stroke="#000000" d="M43.12,-713.87C49.23,-683.61 69.04,-604.59 115.77,-560.13 118.29,-557.74 121.12,-555.6 124.12,-553.7"/>
+<polygon fill="#000000" stroke="#000000" points="125.6,-556.88 132.82,-549.12 122.34,-550.69 125.6,-556.88"/>
+</g>
+<!-- proc~first_on_line -->
+<g id="proc~~rewrite_code~~CallsGraph_node5" class="node">
+<title>proc~first_on_line</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node5"><a xlink:href="../proc/first_on_line.html" xlink:title="first_on_line">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="207.91,-509.27 132.64,-509.27 132.64,-485 207.91,-485 207.91,-509.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-493.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">first_on_line</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~first_on_line -->
+<g id="proc~~rewrite_code~~CallsGraph_edge4" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~first_on_line</title>
+<path fill="none" stroke="#000000" d="M41.85,-713.75C45.26,-678.38 59.73,-575.79 115.77,-518.13 117.78,-516.07 120.01,-514.2 122.4,-512.51"/>
+<polygon fill="#000000" stroke="#000000" points="123.97,-515.65 130.88,-507.62 120.47,-509.59 123.97,-515.65"/>
+</g>
+<!-- proc~is_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_node6" class="node">
+<title>proc~is_semicolon</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node6"><a xlink:href="../proc/is_semicolon.html" xlink:title="is_semicolon">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="393.81,-1269.27 314.04,-1269.27 314.04,-1245 393.81,-1245 393.81,-1269.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-1253.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_semicolon</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~is_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_edge5" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~is_semicolon</title>
+<path fill="none" stroke="#000000" d="M41.98,-738.73C48.34,-803.68 86.6,-1102.81 260.79,-1236.13 272.83,-1245.35 288.19,-1250.65 302.9,-1253.66"/>
+<polygon fill="#000000" stroke="#000000" points="302.02,-1257.06 312.46,-1255.29 303.19,-1250.16 302.02,-1257.06"/>
+</g>
+<!-- proc~is_upper -->
+<g id="proc~~rewrite_code~~CallsGraph_node7" class="node">
+<title>proc~is_upper</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node7"><a xlink:href="../proc/is_upper.html" xlink:title="is_upper">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="198.54,-467.27 142.02,-467.27 142.02,-443 198.54,-443 198.54,-467.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-451.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_upper</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~is_upper -->
+<g id="proc~~rewrite_code~~CallsGraph_edge6" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~is_upper</title>
+<path fill="none" stroke="#000000" d="M40.98,-713.64C41.94,-673.65 50.26,-547.31 115.77,-476.13 120.04,-471.5 125.45,-467.87 131.19,-465.04"/>
+<polygon fill="#000000" stroke="#000000" points="132.36,-468.35 140.29,-461.32 129.71,-461.86 132.36,-468.35"/>
+</g>
+<!-- proc~leading_word -->
+<g id="proc~~rewrite_code~~CallsGraph_node8" class="node">
+<title>proc~leading_word</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node8"><a xlink:href="../proc/leading_word.html" xlink:title="leading_word">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="211.66,-1348.27 128.89,-1348.27 128.89,-1324 211.66,-1324 211.66,-1348.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-1332.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">leading_word</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~leading_word -->
+<g id="proc~~rewrite_code~~CallsGraph_edge7" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~leading_word</title>
+<path fill="none" stroke="#000000" d="M40.91,-738.52C41.32,-814.18 46.73,-1214.05 115.77,-1310.13 117.63,-1312.73 119.83,-1315.08 122.25,-1317.2"/>
+<polygon fill="#000000" stroke="#000000" points="119.78,-1319.73 129.95,-1322.7 123.84,-1314.04 119.78,-1319.73"/>
+</g>
+<!-- proc~match_compound -->
+<g id="proc~~rewrite_code~~CallsGraph_node9" class="node">
+<title>proc~match_compound</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node9"><a xlink:href="../proc/match_compound.html" xlink:title="match_compound">
+<polygon fill="#d9534f" stroke="#d9534f" points="407.68,-1470.27 300.16,-1470.27 300.16,-1446 407.68,-1446 407.68,-1470.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-1454.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">match_compound</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~match_compound -->
+<g id="proc~~rewrite_code~~CallsGraph_edge8" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~match_compound</title>
+<path fill="none" stroke="#000000" d="M41.32,-738.7C44.56,-828.66 66.1,-1372.67 115.77,-1424.13 159.59,-1469.54 234.76,-1473.07 288.73,-1468.41"/>
+<polygon fill="#000000" stroke="#000000" points="288.8,-1471.92 298.4,-1467.45 288.11,-1464.96 288.8,-1471.92"/>
+</g>
+<!-- proc~no_blanks -->
+<g id="proc~~rewrite_code~~CallsGraph_node10" class="node">
+<title>proc~no_blanks</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node10"><a xlink:href="../proc/no_blanks.html" xlink:title="no_blanks">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="202.66,-425.27 137.89,-425.27 137.89,-401 202.66,-401 202.66,-425.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-409.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">no_blanks</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~no_blanks -->
+<g id="proc~~rewrite_code~~CallsGraph_edge9" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~no_blanks</title>
+<path fill="none" stroke="#000000" d="M40.33,-713.79C39.05,-669.87 40.55,-519.22 115.77,-434.13 119,-430.48 122.96,-427.45 127.24,-424.94"/>
+<polygon fill="#000000" stroke="#000000" points="128.73,-428.11 136.26,-420.65 125.73,-421.79 128.73,-428.11"/>
+</g>
+<!-- proc~parse_source -->
+<g id="proc~~rewrite_code~~CallsGraph_node11" class="node">
+<title>proc~parse_source</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node11"><a xlink:href="../proc/parse_source.html" xlink:title="parse_source">
+<polygon fill="#d9534f" stroke="#d9534f" points="211.29,-790.27 129.27,-790.27 129.27,-766 211.29,-766 211.29,-790.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-774.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">parse_source</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~parse_source -->
+<g id="proc~~rewrite_code~~CallsGraph_edge10" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~parse_source</title>
+<path fill="none" stroke="#000000" d="M71.97,-738.72C88.76,-745.53 109.72,-754.01 127.89,-761.37"/>
+<polygon fill="#000000" stroke="#000000" points="126.5,-764.59 137.08,-765.1 129.13,-758.1 126.5,-764.59"/>
+</g>
+<!-- proc~render -->
+<g id="proc~~rewrite_code~~CallsGraph_node12" class="node">
+<title>proc~render</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node12"><a xlink:href="../proc/render.html" xlink:title="render">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="197.28,-383.27 143.28,-383.27 143.28,-359 197.28,-359 197.28,-383.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-367.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">render</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~render -->
+<g id="proc~~rewrite_code~~CallsGraph_edge11" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~render</title>
+<path fill="none" stroke="#000000" d="M42.11,-713.79C47.72,-659.51 72.55,-442.55 115.77,-392.13 120.18,-386.99 126.02,-383.1 132.21,-380.15"/>
+<polygon fill="#000000" stroke="#000000" points="133.32,-383.48 141.38,-376.59 130.79,-376.95 133.32,-383.48"/>
+</g>
+<!-- proc~rewrites_code -->
+<g id="proc~~rewrite_code~~CallsGraph_node13" class="node">
+<title>proc~rewrites_code</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node13"><a xlink:href="../proc/rewrites_code.html" xlink:title="rewrites_code">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="212.79,-341.27 127.77,-341.27 127.77,-317 212.79,-317 212.79,-341.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-325.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">rewrites_code</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~rewrites_code -->
+<g id="proc~~rewrite_code~~CallsGraph_edge12" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~rewrites_code</title>
+<path fill="none" stroke="#000000" d="M41.77,-713.85C46.19,-655.59 67.61,-407.69 115.77,-350.13 116.57,-349.18 117.42,-348.26 118.31,-347.39"/>
+<polygon fill="#000000" stroke="#000000" points="120.23,-350.33 126.11,-341.52 116.01,-344.74 120.23,-350.33"/>
+</g>
+<!-- proc~set_views -->
+<g id="proc~~rewrite_code~~CallsGraph_node14" class="node">
+<title>proc~set_views</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node14"><a xlink:href="../proc/set_views.html" xlink:title="set_views">
+<polygon fill="#d9534f" stroke="#d9534f" points="201.16,-687.27 139.39,-687.27 139.39,-663 201.16,-663 201.16,-687.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-671.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">set_views</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~set_views -->
+<g id="proc~~rewrite_code~~CallsGraph_edge13" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~set_views</title>
+<path fill="none" stroke="#000000" d="M72.62,-713.53C89.55,-706.8 110.57,-698.46 128.68,-691.26"/>
+<polygon fill="#000000" stroke="#000000" points="129.82,-694.57 137.82,-687.63 127.24,-688.07 129.82,-694.57"/>
+</g>
+<!-- proc~to_upper -->
+<g id="proc~~rewrite_code~~CallsGraph_node15" class="node">
+<title>proc~to_upper</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node15"><a xlink:href="../proc/to_upper.html" xlink:title="to_upper">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="199.66,-299.27 140.89,-299.27 140.89,-275 199.66,-275 199.66,-299.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-283.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_upper</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~to_upper -->
+<g id="proc~~rewrite_code~~CallsGraph_edge14" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~to_upper</title>
+<path fill="none" stroke="#000000" d="M41.51,-713.75C44.87,-651.45 62.7,-372.83 115.77,-308.13 119.69,-303.36 124.84,-299.67 130.39,-296.81"/>
+<polygon fill="#000000" stroke="#000000" points="131.38,-300.19 139.26,-293.11 128.69,-293.73 131.38,-300.19"/>
+</g>
+<!-- proc~token_text -->
+<g id="proc~~rewrite_code~~CallsGraph_node16" class="node">
+<title>proc~token_text</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node16"><a xlink:href="../proc/token_text.html" xlink:title="token_text">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="788.85,-1350.27 722.58,-1350.27 722.58,-1326 788.85,-1326 788.85,-1350.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-1334.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">token_text</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~token_text -->
+<g id="proc~~rewrite_code~~CallsGraph_edge15" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~token_text</title>
+<path fill="none" stroke="#000000" d="M40.52,-738.72C39.55,-790.85 40.98,-993.81 115.77,-1135.13 158.11,-1215.14 181.53,-1234.41 260.79,-1278.13 349.62,-1327.14 382.46,-1317.02 483.06,-1330.13 563.05,-1340.56 657.35,-1340.63 711.18,-1339.53"/>
+<polygon fill="#000000" stroke="#000000" points="710.92,-1343.03 720.84,-1339.3 710.76,-1336.03 710.92,-1343.03"/>
+</g>
+<!-- proc~trailing_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_node17" class="node">
+<title>proc~trailing_semicolon</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node17"><a xlink:href="../proc/trailing_semicolon.html" xlink:title="trailing_semicolon">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="224.79,-954.27 115.77,-954.27 115.77,-930 224.79,-930 224.79,-954.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-938.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">trailing_semicolon</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~trailing_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_edge16" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~trailing_semicolon</title>
+<path fill="none" stroke="#000000" d="M48.34,-738.68C69.35,-774.02 129.23,-874.76 156.03,-919.85"/>
+<polygon fill="#000000" stroke="#000000" points="152.91,-921.44 161.03,-928.25 158.93,-917.87 152.91,-921.44"/>
+</g>
+<!-- proc~unit_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_node18" class="node">
+<title>proc~unit_kind</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node18"><a xlink:href="../proc/unit_kind.html" xlink:title="unit_kind">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="200.04,-257.27 140.52,-257.27 140.52,-233 200.04,-233 200.04,-257.27"/>
+<text xml:space="preserve" text-anchor="middle" x="170.28" y="-241.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">unit_kind</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~unit_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_edge17" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~unit_kind</title>
+<path fill="none" stroke="#000000" d="M41.28,-713.84C43.64,-648.07 57.71,-338.07 115.77,-266.13 119.48,-261.54 124.32,-257.95 129.59,-255.15"/>
+<polygon fill="#000000" stroke="#000000" points="130.84,-258.42 138.64,-251.26 128.07,-251.99 130.84,-258.42"/>
+</g>
+<!-- proc~unit_name -->
+<g id="proc~~rewrite_code~~CallsGraph_node19" class="node">
+<title>proc~unit_name</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node19"><a xlink:href="../proc/unit_name.html" xlink:title="unit_name">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="387.81,-1428.27 320.04,-1428.27 320.04,-1404 387.81,-1404 387.81,-1428.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-1412.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">unit_name</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~unit_name -->
+<g id="proc~~rewrite_code~~CallsGraph_edge18" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~unit_name</title>
+<path fill="none" stroke="#000000" d="M41.37,-738.66C44.89,-826.02 67.66,-1342.17 115.77,-1390.13 165.92,-1440.13 254.85,-1434.94 308.4,-1425.98"/>
+<polygon fill="#000000" stroke="#000000" points="308.88,-1429.46 318.1,-1424.24 307.64,-1422.57 308.88,-1429.46"/>
+</g>
+<!-- proc~view_kind_of -->
+<g id="proc~~rewrite_code~~CallsGraph_node20" class="node">
+<title>proc~view_kind_of</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node20"><a xlink:href="../proc/view_kind_of.html" xlink:title="statement_view_t%view_kind_of">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="664.08,-1409.27 483.06,-1409.27 483.06,-1385 664.08,-1385 664.08,-1409.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1393.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">statement_view_t%view_kind_of</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~view_kind_of -->
+<g id="proc~~rewrite_code~~CallsGraph_edge19" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~view_kind_of</title>
+<path fill="none" stroke="#000000" d="M41.43,-738.59C45.29,-823.25 69.49,-1312.26 115.77,-1357.13 140.75,-1381.36 344.7,-1391.15 471.49,-1394.93"/>
+<polygon fill="#000000" stroke="#000000" points="471.15,-1398.42 481.24,-1395.21 471.35,-1391.42 471.15,-1398.42"/>
+</g>
+<!-- proc~view_word -->
+<g id="proc~~rewrite_code~~CallsGraph_node21" class="node">
+<title>proc~view_word</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node21"><a xlink:href="../proc/view_word.html" xlink:title="statement_view_t%view_word">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="658.08,-1531.27 489.06,-1531.27 489.06,-1507 658.08,-1507 658.08,-1531.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1515.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">statement_view_t%view_word</text>
+</a>
+</g>
+</g>
+<!-- proc~rewrite_code&#45;&gt;proc~view_word -->
+<g id="proc~~rewrite_code~~CallsGraph_edge20" class="edge">
+<title>proc~rewrite_code&#45;&gt;proc~view_word</title>
+<path fill="none" stroke="#000000" d="M41.19,-738.48C43.62,-833.01 61.32,-1440.28 115.77,-1498.13 222.17,-1611.19 432.56,-1563.78 525.99,-1535.09"/>
+<polygon fill="#000000" stroke="#000000" points="526.85,-1538.48 535.34,-1532.15 524.75,-1531.8 526.85,-1538.48"/>
+</g>
+<!-- proc~after_type_spec&#45;&gt;proc~view_word -->
+<g id="proc~~rewrite_code~~CallsGraph_edge22" class="edge">
+<title>proc~after_type_spec&#45;&gt;proc~view_word</title>
+<path fill="none" stroke="#000000" d="M402.15,-1504.26C424.15,-1506.18 451.16,-1508.54 477.13,-1510.8"/>
+<polygon fill="#000000" stroke="#000000" points="476.8,-1514.29 487.07,-1511.67 477.41,-1507.31 476.8,-1514.29"/>
+</g>
+<!-- proc~view_closing -->
+<g id="proc~~rewrite_code~~CallsGraph_node39" class="node">
+<title>proc~view_closing</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node39"><a xlink:href="../proc/view_closing.html" xlink:title="statement_view_t%view_closing">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="663.7,-1451.27 483.43,-1451.27 483.43,-1427 663.7,-1427 663.7,-1451.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1435.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">statement_view_t%view_closing</text>
+</a>
+</g>
+</g>
+<!-- proc~after_type_spec&#45;&gt;proc~view_closing -->
+<g id="proc~~rewrite_code~~CallsGraph_edge21" class="edge">
+<title>proc~after_type_spec&#45;&gt;proc~view_closing</title>
+<path fill="none" stroke="#000000" d="M401.99,-1490.21C416.5,-1486.94 432.5,-1483.11 447.06,-1479.13 473.15,-1472.02 501.93,-1462.94 525.33,-1455.23"/>
+<polygon fill="#000000" stroke="#000000" points="526.19,-1458.63 534.58,-1452.16 523.99,-1451.99 526.19,-1458.63"/>
+</g>
+<!-- proc~classify_statement -->
+<g id="proc~~rewrite_code~~CallsGraph_node24" class="node">
+<title>proc~classify_statement</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node24"><a xlink:href="../proc/classify_statement.html" xlink:title="classify_statement">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="408.81,-1227.27 299.04,-1227.27 299.04,-1203 408.81,-1203 408.81,-1227.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-1211.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">classify_statement</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~classify_statement -->
+<g id="proc~~rewrite_code~~CallsGraph_edge23" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~classify_statement</title>
+<path fill="none" stroke="#000000" d="M183.54,-593.29C196.33,-606.83 215.75,-630 224.79,-654.13 291.44,-832.07 197.14,-901.1 260.79,-1080.13 276.79,-1125.14 311.58,-1169.33 333.54,-1194.31"/>
+<polygon fill="#000000" stroke="#000000" points="330.69,-1196.38 339.98,-1201.49 335.9,-1191.71 330.69,-1196.38"/>
+</g>
+<!-- proc~closes -->
+<g id="proc~~rewrite_code~~CallsGraph_node25" class="node">
+<title>proc~closes</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node25"><a xlink:href="../proc/closes.html" xlink:title="closes">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="380.92,-614.27 326.92,-614.27 326.92,-590 380.92,-590 380.92,-614.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-598.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">closes</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~closes -->
+<g id="proc~~rewrite_code~~CallsGraph_edge24" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~closes</title>
+<path fill="none" stroke="#000000" d="M223.33,-587.15C252.74,-590.55 288.82,-594.72 315.44,-597.8"/>
+<polygon fill="#000000" stroke="#000000" points="314.74,-601.24 325.07,-598.92 315.54,-594.29 314.74,-601.24"/>
+</g>
+<!-- proc~conditional_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_node26" class="node">
+<title>proc~conditional_kind</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node26"><a xlink:href="../proc/conditional_kind.html" xlink:title="conditional_kind">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="403.18,-572.27 304.66,-572.27 304.66,-548 403.18,-548 403.18,-572.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-556.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">conditional_kind</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~conditional_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_edge25" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~conditional_kind</title>
+<path fill="none" stroke="#000000" d="M223.33,-575.12C245.13,-572.6 270.58,-569.65 293.14,-567.05"/>
+<polygon fill="#000000" stroke="#000000" points="293.26,-570.56 302.79,-565.93 292.45,-563.6 293.26,-570.56"/>
+</g>
+<!-- proc~construct_label -->
+<g id="proc~~rewrite_code~~CallsGraph_node27" class="node">
+<title>proc~construct_label</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node27"><a xlink:href="../proc/construct_label.html" xlink:title="construct_label">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="400.18,-530.27 307.66,-530.27 307.66,-506 400.18,-506 400.18,-530.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-514.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">construct_label</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~construct_label -->
+<g id="proc~~rewrite_code~~CallsGraph_edge26" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~construct_label</title>
+<path fill="none" stroke="#000000" d="M205.59,-568.58C212.04,-565.96 218.68,-563.09 224.79,-560.13 241.46,-552.06 243.56,-545.94 260.79,-539.13 272.12,-534.66 284.63,-531.01 296.69,-528.09"/>
+<polygon fill="#000000" stroke="#000000" points="297.13,-531.58 306.1,-525.95 295.58,-524.76 297.13,-531.58"/>
+</g>
+<!-- proc~fypp_depths -->
+<g id="proc~~rewrite_code~~CallsGraph_node28" class="node">
+<title>proc~fypp_depths</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node28"><a xlink:href="../proc/fypp_depths.html" xlink:title="fypp_depths">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="391.93,-450.27 315.91,-450.27 315.91,-426 391.93,-426 391.93,-450.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-434.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fypp_depths</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~fypp_depths -->
+<g id="proc~~rewrite_code~~CallsGraph_edge27" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~fypp_depths</title>
+<path fill="none" stroke="#000000" d="M213.72,-568.53C217.78,-566.18 221.57,-563.41 224.79,-560.13 256.77,-527.67 227.25,-494.98 260.79,-464.13 272.7,-453.18 288.88,-446.8 304.36,-443.09"/>
+<polygon fill="#000000" stroke="#000000" points="304.85,-446.57 313.95,-441.15 303.45,-439.71 304.85,-446.57"/>
+</g>
+<!-- proc~middle_fits -->
+<g id="proc~~rewrite_code~~CallsGraph_node29" class="node">
+<title>proc~middle_fits</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node29"><a xlink:href="../proc/middle_fits.html" xlink:title="middle_fits">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="388.56,-408.27 319.29,-408.27 319.29,-384 388.56,-384 388.56,-408.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-392.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">middle_fits</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~middle_fits -->
+<g id="proc~~rewrite_code~~CallsGraph_edge28" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~middle_fits</title>
+<path fill="none" stroke="#000000" d="M214.62,-568.56C218.4,-566.21 221.89,-563.43 224.79,-560.13 268.09,-510.94 213.93,-462.95 260.79,-417.13 273.18,-405.02 291.03,-399.33 307.73,-396.82"/>
+<polygon fill="#000000" stroke="#000000" points="307.97,-400.32 317.52,-395.72 307.19,-393.36 307.97,-400.32"/>
+</g>
+<!-- proc~stack_push -->
+<g id="proc~~rewrite_code~~CallsGraph_node33" class="node">
+<title>proc~stack_push</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node33"><a xlink:href="../proc/stack_push.html" xlink:title="scope_stack_t%stack_push">
+<polygon fill="#d9534f" stroke="#d9534f" points="650.2,-24.27 496.93,-24.27 496.93,0 650.2,0 650.2,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">scope_stack_t%stack_push</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~stack_push -->
+<g id="proc~~rewrite_code~~CallsGraph_edge29" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~stack_push</title>
+<path fill="none" stroke="#000000" d="M215.06,-568.56C218.71,-566.21 222.04,-563.43 224.79,-560.13 278.4,-495.77 201.83,-434.63 260.79,-375.13 320.26,-315.12 389.86,-399.32 447.06,-337.13 539.17,-237 392.42,-134.6 483.06,-33.13 484.41,-31.62 485.85,-30.21 487.37,-28.88"/>
+<polygon fill="#000000" stroke="#000000" points="489.36,-31.76 495.53,-23.15 485.33,-26.03 489.36,-31.76"/>
+</g>
+<!-- proc~stack_restore -->
+<g id="proc~~rewrite_code~~CallsGraph_node34" class="node">
+<title>proc~stack_restore</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node34"><a xlink:href="../proc/stack_restore.html" xlink:title="scope_stack_t%stack_restore">
+<polygon fill="#d9534f" stroke="#d9534f" points="436.18,-328.27 271.66,-328.27 271.66,-304 436.18,-304 436.18,-328.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-312.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">scope_stack_t%stack_restore</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~stack_restore -->
+<g id="proc~~rewrite_code~~CallsGraph_edge30" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~stack_restore</title>
+<path fill="none" stroke="#000000" d="M215.16,-568.64C218.79,-566.28 222.09,-563.47 224.79,-560.13 286.56,-483.79 195.32,-415.33 260.79,-342.13 263.28,-339.35 266.05,-336.85 269.02,-334.61"/>
+<polygon fill="#000000" stroke="#000000" points="270.62,-337.74 277.21,-329.45 266.88,-331.82 270.62,-337.74"/>
+</g>
+<!-- proc~stack_snapshot -->
+<g id="proc~~rewrite_code~~CallsGraph_node35" class="node">
+<title>proc~stack_snapshot</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node35"><a xlink:href="../proc/stack_snapshot.html" xlink:title="scope_stack_t%stack_snapshot">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="441.81,-286.27 266.04,-286.27 266.04,-262 441.81,-262 441.81,-286.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-270.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">scope_stack_t%stack_snapshot</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~stack_snapshot -->
+<g id="proc~~rewrite_code~~CallsGraph_edge31" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~stack_snapshot</title>
+<path fill="none" stroke="#000000" d="M215.51,-568.55C219.02,-566.21 222.2,-563.43 224.79,-560.13 298.22,-466.67 180.57,-382.84 260.79,-295.13 261.16,-294.73 261.54,-294.32 261.93,-293.93"/>
+<polygon fill="#000000" stroke="#000000" points="264.14,-296.64 269.65,-287.6 259.7,-291.23 264.14,-296.64"/>
+</g>
+<!-- proc~to_s -->
+<g id="proc~~rewrite_code~~CallsGraph_node36" class="node">
+<title>proc~to_s</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node36"><a xlink:href="../proc/to_s.html" xlink:title="to_s">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="380.92,-244.27 326.92,-244.27 326.92,-220 380.92,-220 380.92,-244.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-228.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">to_s</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~to_s -->
+<g id="proc~~rewrite_code~~CallsGraph_edge32" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~to_s</title>
+<path fill="none" stroke="#000000" d="M215.58,-568.6C219.07,-566.25 222.23,-563.45 224.79,-560.13 308.67,-451.34 169,-355.35 260.79,-253.13 274.32,-238.07 296.21,-232.65 315.26,-231.08"/>
+<polygon fill="#000000" stroke="#000000" points="315.32,-234.58 325.14,-230.61 314.99,-227.59 315.32,-234.58"/>
+</g>
+<!-- proc~token_lower -->
+<g id="proc~~rewrite_code~~CallsGraph_node37" class="node">
+<title>proc~token_lower</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node37"><a xlink:href="../proc/token_lower.html" xlink:title="token_lower">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="611.58,-108.27 535.56,-108.27 535.56,-84 611.58,-84 611.58,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">token_lower</text>
+</a>
+</g>
+</g>
+<!-- proc~analyze_structure&#45;&gt;proc~token_lower -->
+<g id="proc~~rewrite_code~~CallsGraph_edge33" class="edge">
+<title>proc~analyze_structure&#45;&gt;proc~token_lower</title>
+<path fill="none" stroke="#000000" d="M212.13,-568.56C216.67,-566.19 221.02,-563.4 224.79,-560.13 249.19,-539.05 234.66,-516.04 260.79,-497.13 329.24,-447.6 390.21,-521.64 447.06,-459.13 548.4,-347.7 386.34,-237.61 483.06,-122.13 493.26,-109.96 508.8,-103.29 524.09,-99.71"/>
+<polygon fill="#000000" stroke="#000000" points="524.44,-103.21 533.6,-97.89 523.12,-96.33 524.44,-103.21"/>
+</g>
+<!-- proc~builder_append -->
+<g id="proc~~rewrite_code~~CallsGraph_node22" class="node">
+<title>proc~builder_append</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node22"><a xlink:href="../proc/builder_append.html" xlink:title="string_builder_t%builder_append">
+<polygon fill="#d9534f" stroke="#d9534f" points="447.06,-202.27 260.79,-202.27 260.79,-178 447.06,-178 447.06,-202.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-186.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">string_builder_t%builder_append</text>
+</a>
+</g>
+</g>
+<!-- proc~apply_edits&#45;&gt;proc~builder_append -->
+<g id="proc~~rewrite_code~~CallsGraph_edge34" class="edge">
+<title>proc~apply_edits&#45;&gt;proc~builder_append</title>
+<path fill="none" stroke="#000000" d="M206.3,-531.62C213.39,-528.55 220.1,-524.22 224.79,-518.13 308.67,-409.34 169,-313.35 260.79,-211.13 261.16,-210.72 261.54,-210.32 261.92,-209.92"/>
+<polygon fill="#000000" stroke="#000000" points="264.14,-212.63 269.59,-203.54 259.66,-207.24 264.14,-212.63"/>
+</g>
+<!-- proc~builder_get -->
+<g id="proc~~rewrite_code~~CallsGraph_node23" class="node">
+<title>proc~builder_get</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node23"><a xlink:href="../proc/builder_get.html" xlink:title="string_builder_t%builder_get">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="435.43,-160.27 272.41,-160.27 272.41,-136 435.43,-136 435.43,-160.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-144.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">string_builder_t%builder_get</text>
+</a>
+</g>
+</g>
+<!-- proc~apply_edits&#45;&gt;proc~builder_get -->
+<g id="proc~~rewrite_code~~CallsGraph_edge35" class="edge">
+<title>proc~apply_edits&#45;&gt;proc~builder_get</title>
+<path fill="none" stroke="#000000" d="M206.36,-531.67C213.45,-528.59 220.14,-524.25 224.79,-518.13 271.96,-456.06 209.1,-227.51 260.79,-169.13 261.5,-168.33 262.24,-167.55 263,-166.8"/>
+<polygon fill="#000000" stroke="#000000" points="265.08,-169.62 270.73,-160.66 260.72,-164.14 265.08,-169.62"/>
+</g>
+<!-- proc~is_semicolon&#45;&gt;proc~token_text -->
+<g id="proc~~rewrite_code~~CallsGraph_edge36" class="edge">
+<title>proc~is_semicolon&#45;&gt;proc~token_text</title>
+<path fill="none" stroke="#000000" d="M394.21,-1268.13C410.66,-1272.98 429.91,-1278.97 447.06,-1285.13 463.37,-1291 466.34,-1295.56 483.06,-1300.13 561.8,-1321.66 656.9,-1331.4 711.14,-1335.48"/>
+<polygon fill="#000000" stroke="#000000" points="710.66,-1338.96 720.88,-1336.18 711.16,-1331.97 710.66,-1338.96"/>
+</g>
+<!-- proc~leading_word&#45;&gt;proc~view_kind_of -->
+<g id="proc~~rewrite_code~~CallsGraph_edge37" class="edge">
+<title>proc~leading_word&#45;&gt;proc~view_kind_of</title>
+<path fill="none" stroke="#000000" d="M211.78,-1337.7C265.82,-1340.29 364.31,-1346.82 447.06,-1362.13 454.39,-1363.49 487.45,-1372.73 517.79,-1381.37"/>
+<polygon fill="#000000" stroke="#000000" points="516.77,-1384.72 527.34,-1384.1 518.69,-1377.99 516.77,-1384.72"/>
+</g>
+<!-- proc~match_compound&#45;&gt;proc~view_kind_of -->
+<g id="proc~~rewrite_code~~CallsGraph_edge38" class="edge">
+<title>proc~match_compound&#45;&gt;proc~view_kind_of</title>
+<path fill="none" stroke="#000000" d="M407.76,-1448.58C420.8,-1445.55 434.6,-1441.75 447.06,-1437.13 464.02,-1430.85 466.12,-1424.47 483.06,-1418.13 488.25,-1416.19 493.68,-1414.39 499.19,-1412.73"/>
+<polygon fill="#000000" stroke="#000000" points="499.73,-1416.21 508.39,-1410.11 497.81,-1409.48 499.73,-1416.21"/>
+</g>
+<!-- proc~match_compound&#45;&gt;proc~view_word -->
+<g id="proc~~rewrite_code~~CallsGraph_edge39" class="edge">
+<title>proc~match_compound&#45;&gt;proc~view_word</title>
+<path fill="none" stroke="#000000" d="M407.9,-1468.81C420.81,-1471.79 434.51,-1475.29 447.06,-1479.13 463.47,-1484.17 466.8,-1487.62 483.06,-1493.13 493.41,-1496.64 504.53,-1500.11 515.29,-1503.31"/>
+<polygon fill="#000000" stroke="#000000" points="514.3,-1506.67 524.88,-1506.12 516.27,-1499.95 514.3,-1506.67"/>
+</g>
+<!-- proc~protected_items -->
+<g id="proc~~rewrite_code~~CallsGraph_node30" class="node">
+<title>proc~protected_items</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node30"><a xlink:href="../proc/protected_items.html" xlink:title="protected_items">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="402.43,-1071.27 305.41,-1071.27 305.41,-1047 402.43,-1047 402.43,-1071.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-1055.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">protected_items</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_source&#45;&gt;proc~protected_items -->
+<g id="proc~~rewrite_code~~CallsGraph_edge40" class="edge">
+<title>proc~parse_source&#45;&gt;proc~protected_items</title>
+<path fill="none" stroke="#000000" d="M175.77,-790.61C190.12,-830.12 235.46,-951.89 260.79,-985.13 277.81,-1007.47 302.97,-1027.08 322.7,-1040.49"/>
+<polygon fill="#000000" stroke="#000000" points="320.63,-1043.32 330.9,-1045.9 324.48,-1037.47 320.63,-1043.32"/>
+</g>
+<!-- proc~split_statements -->
+<g id="proc~~rewrite_code~~CallsGraph_node32" class="node">
+<title>proc~split_statements</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node32"><a xlink:href="../proc/split_statements.html" xlink:title="split_statements">
+<polygon fill="#d9534f" stroke="#d9534f" points="402.81,-976.27 305.04,-976.27 305.04,-952 402.81,-952 402.81,-976.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-960.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">split_statements</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_source&#45;&gt;proc~split_statements -->
+<g id="proc~~rewrite_code~~CallsGraph_edge41" class="edge">
+<title>proc~parse_source&#45;&gt;proc~split_statements</title>
+<path fill="none" stroke="#000000" d="M183.48,-790.63C214.24,-822.13 295.21,-905.04 332.99,-943.72"/>
+<polygon fill="#000000" stroke="#000000" points="330.23,-945.9 339.72,-950.61 335.24,-941.01 330.23,-945.9"/>
+</g>
+<!-- proc~tokenize -->
+<g id="proc~~rewrite_code~~CallsGraph_node38" class="node">
+<title>proc~tokenize</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node38"><a xlink:href="../proc/tokenize.html" xlink:title="tokenize">
+<polygon fill="#d9534f" stroke="#d9534f" points="382.18,-698.27 325.66,-698.27 325.66,-674 382.18,-674 382.18,-698.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-682.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tokenize</text>
+</a>
+</g>
+</g>
+<!-- proc~parse_source&#45;&gt;proc~tokenize -->
+<g id="proc~~rewrite_code~~CallsGraph_edge42" class="edge">
+<title>proc~parse_source&#45;&gt;proc~tokenize</title>
+<path fill="none" stroke="#000000" d="M196.16,-765.54C227.73,-749.55 282.36,-721.87 318.08,-703.79"/>
+<polygon fill="#000000" stroke="#000000" points="319.37,-707.05 326.71,-699.41 316.21,-700.81 319.37,-707.05"/>
+</g>
+<!-- proc~set_view -->
+<g id="proc~~rewrite_code~~CallsGraph_node31" class="node">
+<title>proc~set_view</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node31"><a xlink:href="../proc/set_view.html" xlink:title="set_view">
+<polygon fill="#d9534f" stroke="#d9534f" points="382.18,-656.27 325.66,-656.27 325.66,-632 382.18,-632 382.18,-656.27"/>
+<text xml:space="preserve" text-anchor="middle" x="353.92" y="-640.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">set_view</text>
+</a>
+</g>
+</g>
+<!-- proc~set_views&#45;&gt;proc~set_view -->
+<g id="proc~~rewrite_code~~CallsGraph_edge43" class="edge">
+<title>proc~set_views&#45;&gt;proc~set_view</title>
+<path fill="none" stroke="#000000" d="M201.27,-670.02C232.1,-664.75 280.23,-656.54 313.98,-650.78"/>
+<polygon fill="#000000" stroke="#000000" points="314.51,-654.24 323.78,-649.11 313.33,-647.34 314.51,-654.24"/>
+</g>
+<!-- proc~trailing_semicolon&#45;&gt;proc~is_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_edge44" class="edge">
+<title>proc~trailing_semicolon&#45;&gt;proc~is_semicolon</title>
+<path fill="none" stroke="#000000" d="M170.98,-954.72C170.63,-1000.13 175.85,-1157.06 260.79,-1236.13 272.08,-1246.65 287.51,-1252.27 302.51,-1255.18"/>
+<polygon fill="#000000" stroke="#000000" points="301.91,-1258.63 312.33,-1256.68 302.97,-1251.71 301.91,-1258.63"/>
+</g>
+<!-- proc~unit_name&#45;&gt;proc~token_text -->
+<g id="proc~~rewrite_code~~CallsGraph_edge45" class="edge">
+<title>proc~unit_name&#45;&gt;proc~token_text</title>
+<path fill="none" stroke="#000000" d="M388.18,-1420.86C406.09,-1424.11 428.29,-1429.28 447.06,-1437.13 464.58,-1444.46 464.84,-1454.81 483.06,-1460.13 560.28,-1482.7 592.2,-1496.28 664.08,-1460.13 705.29,-1439.41 732.48,-1390.11 745.58,-1360.92"/>
+<polygon fill="#000000" stroke="#000000" points="748.74,-1362.43 749.46,-1351.86 742.3,-1359.68 748.74,-1362.43"/>
+</g>
+<!-- proc~unit_name&#45;&gt;proc~view_kind_of -->
+<g id="proc~~rewrite_code~~CallsGraph_edge47" class="edge">
+<title>proc~unit_name&#45;&gt;proc~view_kind_of</title>
+<path fill="none" stroke="#000000" d="M387.98,-1413.25C410.34,-1411.3 441.16,-1408.61 471.22,-1405.98"/>
+<polygon fill="#000000" stroke="#000000" points="471.52,-1409.47 481.17,-1405.11 470.91,-1402.5 471.52,-1409.47"/>
+</g>
+<!-- proc~unit_name&#45;&gt;proc~view_word -->
+<g id="proc~~rewrite_code~~CallsGraph_edge48" class="edge">
+<title>proc~unit_name&#45;&gt;proc~view_word</title>
+<path fill="none" stroke="#000000" d="M388.1,-1417.59C406.84,-1419.82 429.87,-1425.07 447.06,-1437.13 471.28,-1454.13 459.35,-1475.44 483.06,-1493.13 487.64,-1496.56 492.67,-1499.53 497.92,-1502.11"/>
+<polygon fill="#000000" stroke="#000000" points="496.31,-1505.22 506.87,-1506 499.1,-1498.8 496.31,-1505.22"/>
+</g>
+<!-- proc~unit_name&#45;&gt;proc~view_closing -->
+<g id="proc~~rewrite_code~~CallsGraph_edge46" class="edge">
+<title>proc~unit_name&#45;&gt;proc~view_closing</title>
+<path fill="none" stroke="#000000" d="M387.98,-1419.63C410.54,-1422.01 441.72,-1425.31 472.04,-1428.51"/>
+<polygon fill="#000000" stroke="#000000" points="471.34,-1431.96 481.65,-1429.53 472.07,-1425 471.34,-1431.96"/>
+</g>
+<!-- proc~classify_statement&#45;&gt;proc~view_kind_of -->
+<g id="proc~~rewrite_code~~CallsGraph_edge54" class="edge">
+<title>proc~classify_statement&#45;&gt;proc~view_kind_of</title>
+<path fill="none" stroke="#000000" d="M408.86,-1219.67C422.3,-1222.8 436.02,-1227.89 447.06,-1236.13 473.21,-1255.66 463.86,-1273.74 483.06,-1300.13 503.87,-1328.74 532.12,-1358.12 551.28,-1376.93"/>
+<polygon fill="#000000" stroke="#000000" points="548.69,-1379.29 558.3,-1383.74 553.56,-1374.26 548.69,-1379.29"/>
+</g>
+<!-- proc~classify_statement&#45;&gt;proc~view_closing -->
+<g id="proc~~rewrite_code~~CallsGraph_edge53" class="edge">
+<title>proc~classify_statement&#45;&gt;proc~view_closing</title>
+<path fill="none" stroke="#000000" d="M408.89,-1217.02C422.97,-1220.06 437,-1225.78 447.06,-1236.13 504.52,-1295.27 425.79,-1358.81 483.06,-1418.13 483.66,-1418.76 484.28,-1419.37 484.91,-1419.96"/>
+<polygon fill="#000000" stroke="#000000" points="482.55,-1422.56 492.62,-1425.82 486.78,-1416.98 482.55,-1422.56"/>
+</g>
+<!-- proc~closed_construct -->
+<g id="proc~~rewrite_code~~CallsGraph_node41" class="node">
+<title>proc~closed_construct</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node41"><a xlink:href="../proc/closed_construct.html" xlink:title="closed_construct">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="623.95,-1291.27 523.18,-1291.27 523.18,-1267 623.95,-1267 623.95,-1291.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1275.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">closed_construct</text>
+</a>
+</g>
+</g>
+<!-- proc~classify_statement&#45;&gt;proc~closed_construct -->
+<g id="proc~~rewrite_code~~CallsGraph_edge49" class="edge">
+<title>proc~classify_statement&#45;&gt;proc~closed_construct</title>
+<path fill="none" stroke="#000000" d="M408.94,-1224.37C421.68,-1227.38 435.05,-1231.25 447.06,-1236.13 464.43,-1243.2 465.71,-1251.01 483.06,-1258.13 492.18,-1261.88 502.11,-1265.04 511.92,-1267.68"/>
+<polygon fill="#000000" stroke="#000000" points="510.89,-1271.03 521.44,-1270.07 512.6,-1264.24 510.89,-1271.03"/>
+</g>
+<!-- proc~expand_keyword -->
+<g id="proc~~rewrite_code~~CallsGraph_node47" class="node">
+<title>proc~expand_keyword</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node47"><a xlink:href="../proc/expand_keyword.html" xlink:title="expand_keyword">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="623.95,-1249.27 523.18,-1249.27 523.18,-1225 623.95,-1225 623.95,-1249.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1233.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">expand_keyword</text>
+</a>
+</g>
+</g>
+<!-- proc~classify_statement&#45;&gt;proc~expand_keyword -->
+<g id="proc~~rewrite_code~~CallsGraph_edge50" class="edge">
+<title>proc~classify_statement&#45;&gt;proc~expand_keyword</title>
+<path fill="none" stroke="#000000" d="M409.28,-1220.63C440.48,-1223.78 479.73,-1227.75 511.92,-1231"/>
+<polygon fill="#000000" stroke="#000000" points="511.19,-1234.45 521.49,-1231.97 511.89,-1227.48 511.19,-1234.45"/>
+</g>
+<!-- proc~read_label -->
+<g id="proc~~rewrite_code~~CallsGraph_node65" class="node">
+<title>proc~read_label</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node65"><a xlink:href="../proc/read_label.html" xlink:title="read_label">
+<polygon fill="#d9534f" stroke="#d9534f" points="607.08,-1207.27 540.06,-1207.27 540.06,-1183 607.08,-1183 607.08,-1207.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1191.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">read_label</text>
+</a>
+</g>
+</g>
+<!-- proc~classify_statement&#45;&gt;proc~read_label -->
+<g id="proc~~rewrite_code~~CallsGraph_edge51" class="edge">
+<title>proc~classify_statement&#45;&gt;proc~read_label</title>
+<path fill="none" stroke="#000000" d="M409.28,-1210.14C446.16,-1206.75 494.28,-1202.33 528.71,-1199.17"/>
+<polygon fill="#000000" stroke="#000000" points="528.68,-1202.68 538.32,-1198.28 528.04,-1195.71 528.68,-1202.68"/>
+</g>
+<!-- proc~set -->
+<g id="proc~~rewrite_code~~CallsGraph_node66" class="node">
+<title>proc~set</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node66"><a xlink:href="../proc/set.html" xlink:title="set">
+<polygon fill="#d9534f" stroke="#d9534f" points="600.57,-1165.27 546.57,-1165.27 546.57,-1141 600.57,-1141 600.57,-1165.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1149.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">set</text>
+</a>
+</g>
+</g>
+<!-- proc~classify_statement&#45;&gt;proc~set -->
+<g id="proc~~rewrite_code~~CallsGraph_edge52" class="edge">
+<title>proc~classify_statement&#45;&gt;proc~set</title>
+<path fill="none" stroke="#000000" d="M391.7,-1202.51C417.19,-1193.98 452,-1182.73 483.06,-1174.13 500.02,-1169.44 518.97,-1164.89 535.05,-1161.24"/>
+<polygon fill="#000000" stroke="#000000" points="535.72,-1164.68 544.71,-1159.08 534.19,-1157.85 535.72,-1164.68"/>
+</g>
+<!-- proc~fypp_depths&#45;&gt;proc~token_lower -->
+<g id="proc~~rewrite_code~~CallsGraph_edge56" class="edge">
+<title>proc~fypp_depths&#45;&gt;proc~token_lower</title>
+<path fill="none" stroke="#000000" d="M392.28,-439.19C411.39,-437.64 433.43,-432.24 447.06,-417.13 535.54,-319.07 397.49,-222.75 483.06,-122.13 493.35,-110.03 508.91,-103.39 524.19,-99.8"/>
+<polygon fill="#000000" stroke="#000000" points="524.54,-103.3 533.7,-97.97 523.22,-96.42 524.54,-103.3"/>
+</g>
+<!-- proc~fypp_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_node50" class="node">
+<title>proc~fypp_kind</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node50"><a xlink:href="../proc/fypp_kind.html" xlink:title="fypp_kind">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="604.83,-66.27 542.31,-66.27 542.31,-42 604.83,-42 604.83,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fypp_kind</text>
+</a>
+</g>
+</g>
+<!-- proc~fypp_depths&#45;&gt;proc~fypp_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_edge55" class="edge">
+<title>proc~fypp_depths&#45;&gt;proc~fypp_kind</title>
+<path fill="none" stroke="#000000" d="M392.38,-439.28C411.52,-437.75 433.56,-432.35 447.06,-417.13 548.5,-302.81 381.98,-189.78 483.06,-75.13 494.92,-61.68 513.62,-55.99 530.87,-53.84"/>
+<polygon fill="#000000" stroke="#000000" points="530.73,-57.37 540.39,-53.03 530.13,-50.39 530.73,-57.37"/>
+</g>
+<!-- proc~directive -->
+<g id="proc~~rewrite_code~~CallsGraph_node43" class="node">
+<title>proc~directive</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node43"><a xlink:href="../proc/directive.html" xlink:title="directive">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="602.2,-1123.27 544.93,-1123.27 544.93,-1099 602.2,-1099 602.2,-1123.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1107.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">directive</text>
+</a>
+</g>
+</g>
+<!-- proc~protected_items&#45;&gt;proc~directive -->
+<g id="proc~~rewrite_code~~CallsGraph_edge57" class="edge">
+<title>proc~protected_items&#45;&gt;proc~directive</title>
+<path fill="none" stroke="#000000" d="M402.67,-1070.77C426.77,-1076.62 456.45,-1083.8 483.06,-1090.13 499.68,-1094.09 518.05,-1098.41 533.79,-1102.1"/>
+<polygon fill="#000000" stroke="#000000" points="532.73,-1105.45 543.26,-1104.31 534.32,-1098.63 532.73,-1105.45"/>
+</g>
+<!-- proc~make_lowercase -->
+<g id="proc~~rewrite_code~~CallsGraph_node59" class="node">
+<title>proc~make_lowercase</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node59"><a xlink:href="../proc/make_lowercase.html" xlink:title="make_lowercase">
+<polygon fill="#d9534f" stroke="#d9534f" points="805.72,-46.27 705.7,-46.27 705.7,-22 805.72,-22 805.72,-46.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-30.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">make_lowercase</text>
+</a>
+</g>
+</g>
+<!-- proc~set_view&#45;&gt;proc~make_lowercase -->
+<g id="proc~~rewrite_code~~CallsGraph_edge58" class="edge">
+<title>proc~set_view&#45;&gt;proc~make_lowercase</title>
+<path fill="none" stroke="#000000" d="M382.67,-645.88C403.65,-645.55 431.42,-641.27 447.06,-623.13 515.19,-544.15 414.26,-233.53 483.06,-155.13 537.29,-93.35 597.45,-165.29 664.08,-117.13 689.91,-98.47 675.83,-75.8 700.08,-55.13 701.17,-54.21 702.3,-53.32 703.47,-52.47"/>
+<polygon fill="#000000" stroke="#000000" points="705.02,-55.62 711.74,-47.43 701.38,-49.65 705.02,-55.62"/>
+</g>
+<!-- proc~ends_with_continuation -->
+<g id="proc~~rewrite_code~~CallsGraph_node46" class="node">
+<title>proc~ends_with_continuation</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node46"><a xlink:href="../proc/ends_with_continuation.html" xlink:title="ends_with_continuation">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="641.58,-1081.27 505.56,-1081.27 505.56,-1057 641.58,-1057 641.58,-1081.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1065.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ends_with_continuation</text>
+</a>
+</g>
+</g>
+<!-- proc~split_statements&#45;&gt;proc~ends_with_continuation -->
+<g id="proc~~rewrite_code~~CallsGraph_edge59" class="edge">
+<title>proc~split_statements&#45;&gt;proc~ends_with_continuation</title>
+<path fill="none" stroke="#000000" d="M370.08,-976.65C393.08,-995.02 438.82,-1029.15 483.06,-1048.13 487.35,-1049.98 491.83,-1051.67 496.4,-1053.23"/>
+<polygon fill="#000000" stroke="#000000" points="495.14,-1056.5 505.73,-1056.16 497.24,-1049.82 495.14,-1056.5"/>
+</g>
+<!-- proc~find_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_node48" class="node">
+<title>proc~find_semicolon</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node48"><a xlink:href="../proc/find_semicolon.html" xlink:title="find_semicolon">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="619.45,-1039.27 527.68,-1039.27 527.68,-1015 619.45,-1015 619.45,-1039.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-1023.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">find_semicolon</text>
+</a>
+</g>
+</g>
+<!-- proc~split_statements&#45;&gt;proc~find_semicolon -->
+<g id="proc~~rewrite_code~~CallsGraph_edge60" class="edge">
+<title>proc~split_statements&#45;&gt;proc~find_semicolon</title>
+<path fill="none" stroke="#000000" d="M390.57,-976.74C416.14,-985.55 451.5,-997.28 483.06,-1006.13 493.78,-1009.14 505.3,-1012.07 516.4,-1014.74"/>
+<polygon fill="#000000" stroke="#000000" points="515.29,-1018.07 525.83,-1016.97 516.9,-1011.26 515.29,-1018.07"/>
+</g>
+<!-- proc~line_end_token -->
+<g id="proc~~rewrite_code~~CallsGraph_node57" class="node">
+<title>proc~line_end_token</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node57"><a xlink:href="../proc/line_end_token.html" xlink:title="line_end_token">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="619.45,-997.27 527.68,-997.27 527.68,-973 619.45,-973 619.45,-997.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-981.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">line_end_token</text>
+</a>
+</g>
+</g>
+<!-- proc~split_statements&#45;&gt;proc~line_end_token -->
+<g id="proc~~rewrite_code~~CallsGraph_edge61" class="edge">
+<title>proc~split_statements&#45;&gt;proc~line_end_token</title>
+<path fill="none" stroke="#000000" d="M403.23,-968.8C436.68,-972.02 481.31,-976.33 516.36,-979.71"/>
+<polygon fill="#000000" stroke="#000000" points="515.58,-983.15 525.87,-980.63 516.25,-976.18 515.58,-983.15"/>
+</g>
+<!-- proc~line_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_node58" class="node">
+<title>proc~line_kind</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node58"><a xlink:href="../proc/line_kind.html" xlink:title="line_kind">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="602.95,-955.27 544.18,-955.27 544.18,-931 602.95,-931 602.95,-955.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-939.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">line_kind</text>
+</a>
+</g>
+</g>
+<!-- proc~split_statements&#45;&gt;proc~line_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_edge62" class="edge">
+<title>proc~split_statements&#45;&gt;proc~line_kind</title>
+<path fill="none" stroke="#000000" d="M403.23,-959.47C442.1,-955.72 496.08,-950.52 532.56,-947"/>
+<polygon fill="#000000" stroke="#000000" points="532.63,-950.51 542.25,-946.06 531.96,-943.54 532.63,-950.51"/>
+</g>
+<!-- proc~push -->
+<g id="proc~~rewrite_code~~CallsGraph_node64" class="node">
+<title>proc~push</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node64"><a xlink:href="../proc/push.html" xlink:title="statement_list_t%push">
+<polygon fill="#d9534f" stroke="#d9534f" points="638.58,-913.27 508.56,-913.27 508.56,-889 638.58,-889 638.58,-913.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-897.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">statement_list_t%push</text>
+</a>
+</g>
+</g>
+<!-- proc~split_statements&#45;&gt;proc~push -->
+<g id="proc~~rewrite_code~~CallsGraph_edge63" class="edge">
+<title>proc~split_statements&#45;&gt;proc~push</title>
+<path fill="none" stroke="#000000" d="M390.57,-951.53C416.14,-942.72 451.5,-930.99 483.06,-922.13 490,-920.19 497.28,-918.27 504.55,-916.44"/>
+<polygon fill="#000000" stroke="#000000" points="505.22,-919.88 514.09,-914.09 503.54,-913.09 505.22,-919.88"/>
+</g>
+<!-- proc~stack_restore&#45;&gt;proc~stack_push -->
+<g id="proc~~rewrite_code~~CallsGraph_edge64" class="edge">
+<title>proc~stack_restore&#45;&gt;proc~stack_push</title>
+<path fill="none" stroke="#000000" d="M436.61,-303.89C440.43,-301.42 443.96,-298.52 447.06,-295.13 526.46,-208.47 403.94,-120.06 483.06,-33.13 484.39,-31.67 485.8,-30.31 487.28,-29.02"/>
+<polygon fill="#000000" stroke="#000000" points="489.03,-32.07 495.2,-23.46 485.01,-26.34 489.03,-32.07"/>
+</g>
+<!-- proc~token_lower&#45;&gt;proc~make_lowercase -->
+<g id="proc~~rewrite_code~~CallsGraph_edge65" class="edge">
+<title>proc~token_lower&#45;&gt;proc~make_lowercase</title>
+<path fill="none" stroke="#000000" d="M611.84,-89.79C628.19,-86.4 647.4,-81.58 664.08,-75.13 681.15,-68.54 683.5,-62.88 700.08,-55.13 703.01,-53.76 706.07,-52.41 709.16,-51.09"/>
+<polygon fill="#000000" stroke="#000000" points="710.41,-54.36 718.33,-47.32 707.75,-47.88 710.41,-54.36"/>
+</g>
+<!-- proc~add -->
+<g id="proc~~rewrite_code~~CallsGraph_node40" class="node">
+<title>proc~add</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node40"><a xlink:href="../proc/add.html" xlink:title="add">
+<polygon fill="#d9534f" stroke="#d9534f" points="782.71,-918.27 728.71,-918.27 728.71,-894 782.71,-894 782.71,-918.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-902.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">add</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~add -->
+<g id="proc~~rewrite_code~~CallsGraph_edge66" class="edge">
+<title>proc~tokenize&#45;&gt;proc~add</title>
+<path fill="none" stroke="#000000" d="M364.72,-698.7C384.38,-723.03 431.26,-776.59 483.06,-804.13 556.07,-842.96 592.43,-805.84 664.08,-847.13 684.24,-858.75 680.74,-872.2 700.08,-885.13 705.54,-888.79 711.74,-891.94 717.94,-894.61"/>
+<polygon fill="#000000" stroke="#000000" points="716.27,-897.71 726.85,-898.09 718.81,-891.19 716.27,-897.71"/>
+</g>
+<!-- proc~comment_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_node42" class="node">
+<title>proc~comment_kind</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node42"><a xlink:href="../proc/comment_kind.html" xlink:title="comment_kind">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="618.7,-488.27 528.43,-488.27 528.43,-464 618.7,-464 618.7,-488.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-472.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">comment_kind</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~comment_kind -->
+<g id="proc~~rewrite_code~~CallsGraph_edge67" class="edge">
+<title>proc~tokenize&#45;&gt;proc~comment_kind</title>
+<path fill="none" stroke="#000000" d="M382.61,-686.98C402.99,-686.09 430.01,-681.48 447.06,-665.13 490.96,-623.05 446.99,-582.09 483.06,-533.13 495.48,-516.27 514.53,-503.15 531.86,-493.76"/>
+<polygon fill="#000000" stroke="#000000" points="533.15,-497.03 540.46,-489.36 529.96,-490.8 533.15,-497.03"/>
+</g>
+<!-- proc~dotop_at -->
+<g id="proc~~rewrite_code~~CallsGraph_node44" class="node">
+<title>proc~dotop_at</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node44"><a xlink:href="../proc/dotop_at.html" xlink:title="dotop_at">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="784.72,-640.27 726.7,-640.27 726.7,-616 784.72,-616 784.72,-640.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-624.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dotop_at</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~dotop_at -->
+<g id="proc~~rewrite_code~~CallsGraph_edge68" class="edge">
+<title>proc~tokenize&#45;&gt;proc~dotop_at</title>
+<path fill="none" stroke="#000000" d="M382.52,-680.58C400.91,-676.7 425.57,-671.15 447.06,-665.13 463.3,-660.59 466.55,-656.6 483.06,-653.13 564.29,-636.1 661.61,-630.67 714.92,-628.94"/>
+<polygon fill="#000000" stroke="#000000" points="714.83,-632.45 724.73,-628.65 714.63,-625.45 714.83,-632.45"/>
+</g>
+<!-- proc~dotop_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node45" class="node">
+<title>proc~dotop_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node45"><a xlink:href="../proc/dotop_end.html" xlink:title="dotop_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="607.45,-310.27 539.68,-310.27 539.68,-286 607.45,-286 607.45,-310.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-294.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dotop_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~dotop_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge69" class="edge">
+<title>proc~tokenize&#45;&gt;proc~dotop_end</title>
+<path fill="none" stroke="#000000" d="M382.53,-687.76C403.43,-687.36 431.16,-683.05 447.06,-665.13 548.23,-551.16 385.27,-441.02 483.06,-324.13 494.2,-310.82 511.71,-304.1 528.31,-300.79"/>
+<polygon fill="#000000" stroke="#000000" points="528.74,-304.26 538.06,-299.23 527.64,-297.35 528.74,-304.26"/>
+</g>
+<!-- proc~fypp_inline_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node49" class="node">
+<title>proc~fypp_inline_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node49"><a xlink:href="../proc/fypp_inline_end.html" xlink:title="fypp_inline_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="803.1,-598.27 708.33,-598.27 708.33,-574 803.1,-574 803.1,-598.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-582.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fypp_inline_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~fypp_inline_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge70" class="edge">
+<title>proc~tokenize&#45;&gt;proc~fypp_inline_end</title>
+<path fill="none" stroke="#000000" d="M382.66,-684.06C401.79,-681.65 427.25,-676.43 447.06,-665.13 467.27,-653.61 462.44,-637.9 483.06,-627.13 550.5,-591.93 639.37,-584.68 696.77,-584.21"/>
+<polygon fill="#000000" stroke="#000000" points="696.66,-587.71 706.66,-584.21 696.66,-580.71 696.66,-587.71"/>
+</g>
+<!-- proc~is_blank -->
+<g id="proc~~rewrite_code~~CallsGraph_node51" class="node">
+<title>proc~is_blank</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node51"><a xlink:href="../proc/is_blank.html" xlink:title="is_blank">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1043.64,-921.27 989.37,-921.27 989.37,-897 1043.64,-897 1043.64,-921.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1016.5" y="-905.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_blank</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~is_blank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge71" class="edge">
+<title>proc~tokenize&#45;&gt;proc~is_blank</title>
+<path fill="none" stroke="#000000" d="M361.37,-698.48C377.52,-728.09 422.76,-803.4 483.06,-840.13 553.43,-883 599.65,-828.78 664.08,-880.13 693.31,-903.43 668.63,-935.93 700.08,-956.13 794.8,-1016.98 847.01,-995.03 953.37,-958.13 969.92,-952.39 985.4,-940.22 996.76,-929.44"/>
+<polygon fill="#000000" stroke="#000000" points="998.94,-932.22 1003.54,-922.67 993.99,-927.26 998.94,-932.22"/>
+</g>
+<!-- proc~is_digit -->
+<g id="proc~~rewrite_code~~CallsGraph_node52" class="node">
+<title>proc~is_digit</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node52"><a xlink:href="../proc/is_digit.html" xlink:title="is_digit">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1043.5,-243.27 989.5,-243.27 989.5,-219 1043.5,-219 1043.5,-243.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1016.5" y="-227.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_digit</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~is_digit -->
+<g id="proc~~rewrite_code~~CallsGraph_edge72" class="edge">
+<title>proc~tokenize&#45;&gt;proc~is_digit</title>
+<path fill="none" stroke="#000000" d="M382.59,-687.81C403.53,-687.45 431.27,-683.15 447.06,-665.13 504.13,-600.01 424.5,-340.92 483.06,-277.13 516.2,-241.04 651.33,-243.03 700.08,-238.13 800.02,-228.11 918.62,-228.85 977.87,-230.08"/>
+<polygon fill="#000000" stroke="#000000" points="977.66,-233.58 987.74,-230.31 977.82,-226.58 977.66,-233.58"/>
+</g>
+<!-- proc~is_preproc_start -->
+<g id="proc~~rewrite_code~~CallsGraph_node53" class="node">
+<title>proc~is_preproc_start</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node53"><a xlink:href="../proc/is_preproc_start.html" xlink:title="is_preproc_start">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="803.1,-556.27 708.33,-556.27 708.33,-532 803.1,-532 803.1,-556.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-540.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_preproc_start</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~is_preproc_start -->
+<g id="proc~~rewrite_code~~CallsGraph_edge73" class="edge">
+<title>proc~tokenize&#45;&gt;proc~is_preproc_start</title>
+<path fill="none" stroke="#000000" d="M382.4,-686.25C402.4,-684.95 429.04,-680.16 447.06,-665.13 478.26,-639.12 450.74,-605.74 483.06,-581.13 544.53,-534.35 637.23,-532.01 696.87,-536.57"/>
+<polygon fill="#000000" stroke="#000000" points="696.2,-540.03 706.46,-537.4 696.8,-533.05 696.2,-540.03"/>
+</g>
+<!-- proc~is_quote -->
+<g id="proc~~rewrite_code~~CallsGraph_node54" class="node">
+<title>proc~is_quote</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node54"><a xlink:href="../proc/is_quote.html" xlink:title="is_quote">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="601.45,-230.27 545.68,-230.27 545.68,-206 601.45,-206 601.45,-230.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-214.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_quote</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~is_quote -->
+<g id="proc~~rewrite_code~~CallsGraph_edge74" class="edge">
+<title>proc~tokenize&#45;&gt;proc~is_quote</title>
+<path fill="none" stroke="#000000" d="M382.63,-687.84C403.58,-687.49 431.34,-683.21 447.06,-665.13 508.69,-594.3 423.53,-316.75 483.06,-244.13 495.41,-229.08 515.92,-222.43 534.2,-219.61"/>
+<polygon fill="#000000" stroke="#000000" points="534.46,-223.11 543.99,-218.47 533.65,-216.15 534.46,-223.11"/>
+</g>
+<!-- proc~lex_number -->
+<g id="proc~~rewrite_code~~CallsGraph_node55" class="node">
+<title>proc~lex_number</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node55"><a xlink:href="../proc/lex_number.html" xlink:title="lex_number">
+<polygon fill="#d9534f" stroke="#d9534f" points="610.45,-390.27 536.68,-390.27 536.68,-366 610.45,-366 610.45,-390.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-374.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lex_number</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~lex_number -->
+<g id="proc~~rewrite_code~~CallsGraph_edge75" class="edge">
+<title>proc~tokenize&#45;&gt;proc~lex_number</title>
+<path fill="none" stroke="#000000" d="M382.64,-687.46C403.32,-686.85 430.7,-682.41 447.06,-665.13 512.18,-596.38 436.41,-537.54 483.06,-455.13 496.79,-430.87 521.2,-410.65 541.07,-397.03"/>
+<polygon fill="#000000" stroke="#000000" points="542.98,-399.96 549.41,-391.54 539.13,-394.12 542.98,-399.96"/>
+</g>
+<!-- proc~line_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node56" class="node">
+<title>proc~line_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node56"><a xlink:href="../proc/line_end.html" xlink:title="line_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="928.62,-755.27 872.1,-755.27 872.1,-731 928.62,-731 928.62,-755.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-739.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">line_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~line_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge76" class="edge">
+<title>proc~tokenize&#45;&gt;proc~line_end</title>
+<path fill="none" stroke="#000000" d="M382.67,-689.04C472.6,-698.46 756.21,-728.15 860.44,-739.06"/>
+<polygon fill="#000000" stroke="#000000" points="859.85,-742.52 870.16,-740.08 860.58,-735.56 859.85,-742.52"/>
+</g>
+<!-- proc~name_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node60" class="node">
+<title>proc~name_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node60"><a xlink:href="../proc/name_end.html" xlink:title="name_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="789.6,-282.27 721.83,-282.27 721.83,-258 789.6,-258 789.6,-282.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-266.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">name_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~name_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge77" class="edge">
+<title>proc~tokenize&#45;&gt;proc~name_end</title>
+<path fill="none" stroke="#000000" d="M382.48,-687.71C403.34,-687.28 431.06,-682.96 447.06,-665.13 539.13,-562.57 390.12,-458.9 483.06,-357.13 538.5,-296.43 589.79,-354.34 664.08,-319.13 682.65,-310.34 682.19,-300.25 700.08,-290.13 703.53,-288.19 707.2,-286.37 710.94,-284.68"/>
+<polygon fill="#000000" stroke="#000000" points="712.27,-287.92 720.18,-280.87 709.6,-281.45 712.27,-287.92"/>
+</g>
+<!-- proc~operator_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node61" class="node">
+<title>proc~operator_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node61"><a xlink:href="../proc/operator_end.html" xlink:title="operator_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="615.33,-188.27 531.81,-188.27 531.81,-164 615.33,-164 615.33,-188.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-172.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">operator_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~operator_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge78" class="edge">
+<title>proc~tokenize&#45;&gt;proc~operator_end</title>
+<path fill="none" stroke="#000000" d="M382.67,-687.88C403.65,-687.55 431.42,-683.27 447.06,-665.13 515.19,-586.15 415.18,-276.34 483.06,-197.13 492.4,-186.23 506.23,-180.4 520.24,-177.42"/>
+<polygon fill="#000000" stroke="#000000" points="520.63,-180.9 529.94,-175.84 519.51,-173.99 520.63,-180.9"/>
+</g>
+<!-- proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_node62" class="node">
+<title>proc~peek</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node62"><a xlink:href="../proc/peek.html" xlink:title="peek">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="927.36,-577.27 873.36,-577.27 873.36,-553 927.36,-553 927.36,-577.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-561.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">peek</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge79" class="edge">
+<title>proc~tokenize&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M382.39,-686.29C468.8,-686.39 734,-683.81 811.35,-649.13 841.83,-635.47 868.23,-606.64 883.97,-586.59"/>
+<polygon fill="#000000" stroke="#000000" points="886.65,-588.85 889.89,-578.76 881.07,-584.62 886.65,-588.85"/>
+</g>
+<!-- proc~preproc_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node63" class="node">
+<title>proc~preproc_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node63"><a xlink:href="../proc/preproc_end.html" xlink:title="preproc_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="794.47,-796.27 716.95,-796.27 716.95,-772 794.47,-772 794.47,-796.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-780.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">preproc_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~preproc_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge80" class="edge">
+<title>proc~tokenize&#45;&gt;proc~preproc_end</title>
+<path fill="none" stroke="#000000" d="M382.63,-693.43C408.56,-700.22 448.39,-710.55 483.06,-719.13 563.33,-739 583.67,-742.83 664.08,-762.13 677.61,-765.38 692.27,-768.93 705.78,-772.21"/>
+<polygon fill="#000000" stroke="#000000" points="704.79,-775.57 715.33,-774.53 706.44,-768.77 704.79,-775.57"/>
+</g>
+<!-- proc~string_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node67" class="node">
+<title>proc~string_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node67"><a xlink:href="../proc/string_end.html" xlink:title="string_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="607.08,-795.27 540.06,-795.27 540.06,-771 607.08,-771 607.08,-795.27"/>
+<text xml:space="preserve" text-anchor="middle" x="573.57" y="-779.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">string_end</text>
+</a>
+</g>
+</g>
+<!-- proc~tokenize&#45;&gt;proc~string_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge81" class="edge">
+<title>proc~tokenize&#45;&gt;proc~string_end</title>
+<path fill="none" stroke="#000000" d="M374.21,-698.62C398.71,-714.06 442.67,-740.33 483.06,-757.13 497.58,-763.18 513.99,-768.38 528.75,-772.51"/>
+<polygon fill="#000000" stroke="#000000" points="527.62,-775.83 538.19,-775.06 529.45,-769.08 527.62,-775.83"/>
+</g>
+<!-- proc~add&#45;&gt;proc~is_blank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge82" class="edge">
+<title>proc~add&#45;&gt;proc~is_blank</title>
+<path fill="none" stroke="#000000" d="M782.95,-906.44C829.07,-906.97 924.78,-908.08 977.91,-908.7"/>
+<polygon fill="#000000" stroke="#000000" points="977.64,-912.2 987.68,-908.81 977.73,-905.2 977.64,-912.2"/>
+</g>
+<!-- proc~add&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge84" class="edge">
+<title>proc~add&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M783.2,-901.53C793.35,-898.49 804.19,-893.45 811.35,-885.13 859.74,-828.9 827.66,-793.66 847.35,-722.13 860.6,-673.99 879.85,-618.8 890.84,-588.36"/>
+<polygon fill="#000000" stroke="#000000" points="894.1,-589.63 894.22,-579.04 887.52,-587.24 894.1,-589.63"/>
+</g>
+<!-- proc~is_code_char -->
+<g id="proc~~rewrite_code~~CallsGraph_node69" class="node">
+<title>proc~is_code_char</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node69"><a xlink:href="../proc/is_code_char.html" xlink:title="is_code_char">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="940.62,-881.27 860.1,-881.27 860.1,-857 940.62,-857 940.62,-881.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-865.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_code_char</text>
+</a>
+</g>
+</g>
+<!-- proc~add&#45;&gt;proc~is_code_char -->
+<g id="proc~~rewrite_code~~CallsGraph_edge83" class="edge">
+<title>proc~add&#45;&gt;proc~is_code_char</title>
+<path fill="none" stroke="#000000" d="M783.21,-899.26C801.61,-894.49 826.71,-887.98 848.87,-882.23"/>
+<polygon fill="#000000" stroke="#000000" points="849.54,-885.67 858.34,-879.78 847.78,-878.9 849.54,-885.67"/>
+</g>
+<!-- proc~push~2 -->
+<g id="proc~~rewrite_code~~CallsGraph_node76" class="node">
+<title>proc~push~2</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node76"><a xlink:href="../proc/push~2.html" xlink:title="token_list_t%push">
+<polygon fill="#d9534f" stroke="#d9534f" points="953.37,-839.27 847.35,-839.27 847.35,-815 953.37,-815 953.37,-839.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-823.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">token_list_t%push</text>
+</a>
+</g>
+</g>
+<!-- proc~add&#45;&gt;proc~push~2 -->
+<g id="proc~~rewrite_code~~CallsGraph_edge85" class="edge">
+<title>proc~add&#45;&gt;proc~push~2</title>
+<path fill="none" stroke="#000000" d="M783.12,-898.58C792.47,-895.25 802.78,-890.79 811.35,-885.13 830.5,-872.5 828.3,-860.93 847.35,-848.13 848.96,-847.05 850.64,-846.01 852.36,-845.01"/>
+<polygon fill="#000000" stroke="#000000" points="853.94,-848.13 861.22,-840.43 850.73,-841.91 853.94,-848.13"/>
+</g>
+<!-- proc~comment_kind&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge88" class="edge">
+<title>proc~comment_kind&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M619.06,-481.59C667.29,-488.28 746.12,-501.47 811.35,-523.13 830.46,-529.48 850.81,-539 867.13,-547.37"/>
+<polygon fill="#000000" stroke="#000000" points="865.39,-550.41 875.87,-551.95 868.64,-544.21 865.39,-550.41"/>
+</g>
+<!-- proc~is_letter -->
+<g id="proc~~rewrite_code~~CallsGraph_node70" class="node">
+<title>proc~is_letter</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node70"><a xlink:href="../proc/is_letter.html" xlink:title="is_letter">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1043.5,-402.27 989.5,-402.27 989.5,-378 1043.5,-378 1043.5,-402.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1016.5" y="-386.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_letter</text>
+</a>
+</g>
+</g>
+<!-- proc~comment_kind&#45;&gt;proc~is_letter -->
+<g id="proc~~rewrite_code~~CallsGraph_edge86" class="edge">
+<title>proc~comment_kind&#45;&gt;proc~is_letter</title>
+<path fill="none" stroke="#000000" d="M618.87,-467.5C705.67,-450.57 896.72,-413.3 977.86,-397.48"/>
+<polygon fill="#000000" stroke="#000000" points="978.38,-400.94 987.53,-395.59 977.04,-394.07 978.38,-400.94"/>
+</g>
+<!-- proc~lowercase -->
+<g id="proc~~rewrite_code~~CallsGraph_node74" class="node">
+<title>proc~lowercase</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node74"><a xlink:href="../proc/lowercase.html" xlink:title="lowercase">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="788.1,-88.27 723.33,-88.27 723.33,-64 788.1,-64 788.1,-88.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-72.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lowercase</text>
+</a>
+</g>
+</g>
+<!-- proc~comment_kind&#45;&gt;proc~lowercase -->
+<g id="proc~~rewrite_code~~CallsGraph_edge87" class="edge">
+<title>proc~comment_kind&#45;&gt;proc~lowercase</title>
+<path fill="none" stroke="#000000" d="M595.68,-463.58C616.3,-450.21 646.99,-427.13 664.08,-399.13 699.8,-340.61 681.75,-315.2 700.08,-249.13 715.08,-195.07 735.66,-132.49 746.79,-99.41"/>
+<polygon fill="#000000" stroke="#000000" points="750.06,-100.66 749.95,-90.07 743.43,-98.42 750.06,-100.66"/>
+</g>
+<!-- proc~directive&#45;&gt;proc~token_text -->
+<g id="proc~~rewrite_code~~CallsGraph_edge89" class="edge">
+<title>proc~directive&#45;&gt;proc~token_text</title>
+<path fill="none" stroke="#000000" d="M602.46,-1111.37C621.73,-1112.91 646.89,-1117.85 664.08,-1132.13 721.52,-1179.87 743.71,-1271.15 751.27,-1314.35"/>
+<polygon fill="#000000" stroke="#000000" points="747.8,-1314.85 752.86,-1324.16 754.71,-1313.73 747.8,-1314.85"/>
+</g>
+<!-- proc~dotop_at&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge91" class="edge">
+<title>proc~dotop_at&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M784.96,-617.76C793.5,-614.5 802.85,-610.79 811.35,-607.13 829.08,-599.51 848.48,-590.34 864.54,-582.52"/>
+<polygon fill="#000000" stroke="#000000" points="865.76,-585.82 873.2,-578.28 862.68,-579.54 865.76,-585.82"/>
+</g>
+<!-- proc~dotop_at&#45;&gt;proc~is_letter -->
+<g id="proc~~rewrite_code~~CallsGraph_edge90" class="edge">
+<title>proc~dotop_at&#45;&gt;proc~is_letter</title>
+<path fill="none" stroke="#000000" d="M785.07,-630.36C827.21,-632.04 906.45,-628.73 953.37,-586.13 1003.43,-540.69 1013.43,-455.2 1015.24,-413.8"/>
+<polygon fill="#000000" stroke="#000000" points="1018.73,-414.07 1015.53,-403.97 1011.74,-413.86 1018.73,-414.07"/>
+</g>
+<!-- proc~dotop_end&#45;&gt;proc~name_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge94" class="edge">
+<title>proc~dotop_end&#45;&gt;proc~name_end</title>
+<path fill="none" stroke="#000000" d="M607.61,-293C636.47,-288.51 678.6,-281.97 710.38,-277.03"/>
+<polygon fill="#000000" stroke="#000000" points="710.74,-280.51 720.08,-275.52 709.66,-273.6 710.74,-280.51"/>
+</g>
+<!-- proc~dotop_end&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge95" class="edge">
+<title>proc~dotop_end&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M596.06,-310.54C650.93,-342.31 793.19,-425.28 811.35,-442.13 844,-472.43 872.02,-516.58 887.21,-542.93"/>
+<polygon fill="#000000" stroke="#000000" points="884.03,-544.41 892,-551.4 890.13,-540.97 884.03,-544.41"/>
+</g>
+<!-- proc~is_name_char -->
+<g id="proc~~rewrite_code~~CallsGraph_node71" class="node">
+<title>proc~is_name_char</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node71"><a xlink:href="../proc/is_name_char.html" xlink:title="is_name_char">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="942.87,-282.27 857.85,-282.27 857.85,-258 942.87,-258 942.87,-282.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-266.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">is_name_char</text>
+</a>
+</g>
+</g>
+<!-- proc~dotop_end&#45;&gt;proc~is_name_char -->
+<g id="proc~~rewrite_code~~CallsGraph_edge92" class="edge">
+<title>proc~dotop_end&#45;&gt;proc~is_name_char</title>
+<path fill="none" stroke="#000000" d="M607.69,-290.92C624.93,-286.57 646.1,-280.29 664.08,-272.13 681.37,-264.3 681.86,-254.46 700.08,-249.13 749.83,-234.6 809.17,-244.1 850.09,-254.58"/>
+<polygon fill="#000000" stroke="#000000" points="849.09,-257.93 859.66,-257.15 850.91,-251.17 849.09,-257.93"/>
+</g>
+<!-- proc~dotop_end&#45;&gt;proc~lowercase -->
+<g id="proc~~rewrite_code~~CallsGraph_edge93" class="edge">
+<title>proc~dotop_end&#45;&gt;proc~lowercase</title>
+<path fill="none" stroke="#000000" d="M604.12,-285.6C623.9,-275.74 649,-260.15 664.08,-239.13 700.79,-187.99 659.92,-150.62 700.08,-102.13 703.71,-97.75 708.26,-94.05 713.17,-90.95"/>
+<polygon fill="#000000" stroke="#000000" points="714.44,-94.25 721.58,-86.42 711.12,-88.08 714.44,-94.25"/>
+</g>
+<!-- proc~fypp_inline_end&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge96" class="edge">
+<title>proc~fypp_inline_end&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M803.42,-579.26C822.35,-576.47 843.92,-573.3 861.8,-570.66"/>
+<polygon fill="#000000" stroke="#000000" points="862.08,-574.16 871.46,-569.24 861.06,-567.24 862.08,-574.16"/>
+</g>
+<!-- proc~is_preproc_start&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge97" class="edge">
+<title>proc~is_preproc_start&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M803.42,-551.01C822.35,-553.8 843.92,-556.97 861.8,-559.61"/>
+<polygon fill="#000000" stroke="#000000" points="861.06,-563.03 871.46,-561.03 862.08,-556.11 861.06,-563.03"/>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~dotop_at -->
+<g id="proc~~rewrite_code~~CallsGraph_edge99" class="edge">
+<title>proc~lex_number&#45;&gt;proc~dotop_at</title>
+<path fill="none" stroke="#000000" d="M595.7,-390.68C616.33,-404.04 647.04,-427.11 664.08,-455.13 700.16,-514.45 654.4,-554.86 700.08,-607.13 704.41,-612.09 710.04,-615.88 716.03,-618.77"/>
+<polygon fill="#000000" stroke="#000000" points="714.32,-621.86 724.9,-622.3 716.9,-615.35 714.32,-621.86"/>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~is_digit -->
+<g id="proc~~rewrite_code~~CallsGraph_edge100" class="edge">
+<title>proc~lex_number&#45;&gt;proc~is_digit</title>
+<path fill="none" stroke="#000000" d="M600.7,-365.59C620.09,-355.25 646.18,-339.08 664.08,-319.13 687.45,-293.1 670.75,-268.2 700.08,-249.13 786.23,-193.13 915.21,-209.46 978.2,-222.24"/>
+<polygon fill="#000000" stroke="#000000" points="977.18,-225.6 987.69,-224.25 978.63,-218.75 977.18,-225.6"/>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~name_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge103" class="edge">
+<title>proc~lex_number&#45;&gt;proc~name_end</title>
+<path fill="none" stroke="#000000" d="M610.78,-373.66C628.22,-370.08 648.65,-363.65 664.08,-352.13 687.79,-334.44 677.87,-315.69 700.08,-296.13 703.58,-293.05 707.52,-290.25 711.63,-287.74"/>
+<polygon fill="#000000" stroke="#000000" points="713,-290.98 720.08,-283.1 709.63,-284.84 713,-290.98"/>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge104" class="edge">
+<title>proc~lex_number&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M597.97,-390.57C623.03,-403.77 664.06,-425.04 700.08,-442.13 748.9,-465.31 765.48,-462.57 811.35,-491.13 836.31,-506.68 861.69,-528.84 878.74,-544.85"/>
+<polygon fill="#000000" stroke="#000000" points="876.11,-547.18 885.76,-551.55 880.94,-542.12 876.11,-547.18"/>
+</g>
+<!-- proc~digits_end -->
+<g id="proc~~rewrite_code~~CallsGraph_node68" class="node">
+<title>proc~digits_end</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node68"><a xlink:href="../proc/digits_end.html" xlink:title="digits_end">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="788.47,-362.27 722.95,-362.27 722.95,-338 788.47,-338 788.47,-362.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-346.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">digits_end</text>
+</a>
+</g>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~digits_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge98" class="edge">
+<title>proc~lex_number&#45;&gt;proc~digits_end</title>
+<path fill="none" stroke="#000000" d="M610.59,-372.54C639.64,-368.02 680.58,-361.66 711.41,-356.87"/>
+<polygon fill="#000000" stroke="#000000" points="711.84,-360.34 721.18,-355.35 710.77,-353.42 711.84,-360.34"/>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~is_name_char -->
+<g id="proc~~rewrite_code~~CallsGraph_edge101" class="edge">
+<title>proc~lex_number&#45;&gt;proc~is_name_char</title>
+<path fill="none" stroke="#000000" d="M610.69,-370.15C627.35,-365.85 647.13,-359.82 664.08,-352.13 681.37,-344.3 682.81,-337.02 700.08,-329.13 726.25,-317.19 797.12,-297.24 846.86,-283.89"/>
+<polygon fill="#000000" stroke="#000000" points="847.54,-287.33 856.3,-281.37 845.73,-280.57 847.54,-287.33"/>
+</g>
+<!-- proc~lower_char -->
+<g id="proc~~rewrite_code~~CallsGraph_node73" class="node">
+<title>proc~lower_char</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node73"><a xlink:href="../proc/lower_char.html" xlink:title="lower_char">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="935.37,-107.27 865.35,-107.27 865.35,-83 935.37,-83 935.37,-107.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-91.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lower_char</text>
+</a>
+</g>
+</g>
+<!-- proc~lex_number&#45;&gt;proc~lower_char -->
+<g id="proc~~rewrite_code~~CallsGraph_edge102" class="edge">
+<title>proc~lex_number&#45;&gt;proc~lower_char</title>
+<path fill="none" stroke="#000000" d="M604.94,-365.66C624.83,-355.91 649.72,-340.43 664.08,-319.13 709.45,-251.85 643.38,-198.19 700.08,-140.13 721.1,-118.61 801.8,-105.85 853.83,-99.69"/>
+<polygon fill="#000000" stroke="#000000" points="854.06,-103.19 863.6,-98.58 853.27,-96.23 854.06,-103.19"/>
+</g>
+<!-- proc~name_end&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge106" class="edge">
+<title>proc~name_end&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M770.93,-282.49C783.05,-293.65 800.22,-311.07 811.35,-329.13 855.36,-400.61 882.86,-497.58 893.86,-541.63"/>
+<polygon fill="#000000" stroke="#000000" points="890.4,-542.23 896.16,-551.12 897.2,-540.57 890.4,-542.23"/>
+</g>
+<!-- proc~name_end&#45;&gt;proc~is_name_char -->
+<g id="proc~~rewrite_code~~CallsGraph_edge105" class="edge">
+<title>proc~name_end&#45;&gt;proc~is_name_char</title>
+<path fill="none" stroke="#000000" d="M789.8,-270.13C806.5,-270.13 827.17,-270.13 846.04,-270.13"/>
+<polygon fill="#000000" stroke="#000000" points="845.99,-273.64 855.99,-270.14 845.99,-266.64 845.99,-273.64"/>
+</g>
+<!-- proc~preproc_end&#45;&gt;proc~line_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge108" class="edge">
+<title>proc~preproc_end&#45;&gt;proc~line_end</title>
+<path fill="none" stroke="#000000" d="M794.94,-773.15C815.41,-767.26 840.56,-760.04 861.04,-754.15"/>
+<polygon fill="#000000" stroke="#000000" points="861.79,-757.58 870.43,-751.45 859.85,-750.85 861.79,-757.58"/>
+</g>
+<!-- proc~preproc_end&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge109" class="edge">
+<title>proc~preproc_end&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M768.34,-771.96C779.94,-759.49 797.93,-739.27 811.35,-720.13 842.68,-675.45 872.61,-618.78 888.2,-587.84"/>
+<polygon fill="#000000" stroke="#000000" points="891.26,-589.54 892.6,-579.03 885,-586.41 891.26,-589.54"/>
+</g>
+<!-- proc~last_nonblank -->
+<g id="proc~~rewrite_code~~CallsGraph_node72" class="node">
+<title>proc~last_nonblank</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node72"><a xlink:href="../proc/last_nonblank.html" xlink:title="last_nonblank">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="942.87,-797.27 857.85,-797.27 857.85,-773 942.87,-773 942.87,-797.27"/>
+<text xml:space="preserve" text-anchor="middle" x="900.36" y="-781.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">last_nonblank</text>
+</a>
+</g>
+</g>
+<!-- proc~preproc_end&#45;&gt;proc~last_nonblank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge107" class="edge">
+<title>proc~preproc_end&#45;&gt;proc~last_nonblank</title>
+<path fill="none" stroke="#000000" d="M794.94,-784.4C810.63,-784.51 829.07,-784.64 846.05,-784.76"/>
+<polygon fill="#000000" stroke="#000000" points="845.98,-788.26 856,-784.83 846.03,-781.26 845.98,-788.26"/>
+</g>
+<!-- proc~string_end&#45;&gt;proc~is_blank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge110" class="edge">
+<title>proc~string_end&#45;&gt;proc~is_blank</title>
+<path fill="none" stroke="#000000" d="M598.56,-795.57C618.31,-806.81 645.92,-824.97 664.08,-847.13 688.79,-877.29 667.34,-905.96 700.08,-927.13 786.55,-983.04 915.82,-947.28 978.62,-924.22"/>
+<polygon fill="#000000" stroke="#000000" points="979.65,-927.57 987.77,-920.76 977.18,-921.02 979.65,-927.57"/>
+</g>
+<!-- proc~string_end&#45;&gt;proc~line_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge111" class="edge">
+<title>proc~string_end&#45;&gt;proc~line_end</title>
+<path fill="none" stroke="#000000" d="M607.43,-790.17C663.69,-801.57 775.81,-821.23 811.35,-805.13 833.44,-795.13 827.57,-778.17 847.35,-764.13 851.69,-761.06 856.54,-758.34 861.5,-755.96"/>
+<polygon fill="#000000" stroke="#000000" points="862.49,-759.35 870.28,-752.17 859.71,-752.92 862.49,-759.35"/>
+</g>
+<!-- proc~string_end&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge113" class="edge">
+<title>proc~string_end&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M607.23,-775.05C655.67,-761.85 747.67,-732.02 811.35,-682.13 845.14,-655.66 872.65,-613.2 887.46,-587.37"/>
+<polygon fill="#000000" stroke="#000000" points="890.46,-589.17 892.27,-578.73 884.35,-585.76 890.46,-589.17"/>
+</g>
+<!-- proc~only_blanks_to_eol -->
+<g id="proc~~rewrite_code~~CallsGraph_node75" class="node">
+<title>proc~only_blanks_to_eol</title>
+<g id="a_proc~~rewrite_code~~CallsGraph_node75"><a xlink:href="../proc/only_blanks_to_eol.html" xlink:title="only_blanks_to_eol">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="811.35,-876.27 700.08,-876.27 700.08,-852 811.35,-852 811.35,-876.27"/>
+<text xml:space="preserve" text-anchor="middle" x="755.71" y="-860.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">only_blanks_to_eol</text>
+</a>
+</g>
+</g>
+<!-- proc~string_end&#45;&gt;proc~only_blanks_to_eol -->
+<g id="proc~~rewrite_code~~CallsGraph_edge112" class="edge">
+<title>proc~string_end&#45;&gt;proc~only_blanks_to_eol</title>
+<path fill="none" stroke="#000000" d="M607.23,-789.35C624.73,-793.47 646.29,-799.86 664.08,-809.13 682.3,-818.63 682.69,-827.2 700.08,-838.13 704.73,-841.06 709.75,-843.87 714.81,-846.49"/>
+<polygon fill="#000000" stroke="#000000" points="713.25,-849.63 723.76,-850.92 716.35,-843.35 713.25,-849.63"/>
+</g>
+<!-- proc~digits_end&#45;&gt;proc~is_digit -->
+<g id="proc~~rewrite_code~~CallsGraph_edge114" class="edge">
+<title>proc~digits_end&#45;&gt;proc~is_digit</title>
+<path fill="none" stroke="#000000" d="M788.9,-345.31C829.47,-338.19 900.31,-322.2 953.37,-291.13 970.66,-281.01 986.82,-265.12 998.33,-252.23"/>
+<polygon fill="#000000" stroke="#000000" points="1000.98,-254.52 1004.84,-244.65 995.67,-249.95 1000.98,-254.52"/>
+</g>
+<!-- proc~digits_end&#45;&gt;proc~peek -->
+<g id="proc~~rewrite_code~~CallsGraph_edge115" class="edge">
+<title>proc~digits_end&#45;&gt;proc~peek</title>
+<path fill="none" stroke="#000000" d="M768.29,-362.34C779.86,-374.84 797.82,-395.07 811.35,-414.13 842.16,-457.55 872.08,-512.38 887.85,-542.59"/>
+<polygon fill="#000000" stroke="#000000" points="884.6,-543.92 892.31,-551.19 890.82,-540.7 884.6,-543.92"/>
+</g>
+<!-- proc~is_code_char&#45;&gt;proc~is_blank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge116" class="edge">
+<title>proc~is_code_char&#45;&gt;proc~is_blank</title>
+<path fill="none" stroke="#000000" d="M937.16,-881.68C950.24,-886.26 965.05,-891.46 978.25,-896.08"/>
+<polygon fill="#000000" stroke="#000000" points="976.86,-899.3 987.46,-899.31 979.18,-892.7 976.86,-899.3"/>
+</g>
+<!-- proc~is_name_char&#45;&gt;proc~is_digit -->
+<g id="proc~~rewrite_code~~CallsGraph_edge117" class="edge">
+<title>proc~is_name_char&#45;&gt;proc~is_digit</title>
+<path fill="none" stroke="#000000" d="M938.1,-257.58C951.01,-253.17 965.51,-248.22 978.44,-243.8"/>
+<polygon fill="#000000" stroke="#000000" points="979.55,-247.12 987.89,-240.57 977.29,-240.49 979.55,-247.12"/>
+</g>
+<!-- proc~is_name_char&#45;&gt;proc~is_letter -->
+<g id="proc~~rewrite_code~~CallsGraph_edge118" class="edge">
+<title>proc~is_name_char&#45;&gt;proc~is_letter</title>
+<path fill="none" stroke="#000000" d="M913.15,-282.53C932.71,-303.09 972.1,-344.5 995.9,-369.52"/>
+<polygon fill="#000000" stroke="#000000" points="993.14,-371.7 1002.57,-376.54 998.21,-366.88 993.14,-371.7"/>
+</g>
+<!-- proc~last_nonblank&#45;&gt;proc~is_blank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge119" class="edge">
+<title>proc~last_nonblank&#45;&gt;proc~is_blank</title>
+<path fill="none" stroke="#000000" d="M940.73,-797.77C945.25,-800.14 949.59,-802.91 953.37,-806.13 978.93,-827.92 996.9,-862.99 1006.73,-886.05"/>
+<polygon fill="#000000" stroke="#000000" points="1003.43,-887.24 1010.44,-895.18 1009.92,-884.6 1003.43,-887.24"/>
+</g>
+<!-- proc~lowercase&#45;&gt;proc~lower_char -->
+<g id="proc~~rewrite_code~~CallsGraph_edge120" class="edge">
+<title>proc~lowercase&#45;&gt;proc~lower_char</title>
+<path fill="none" stroke="#000000" d="M788.37,-80.35C807.56,-82.91 832.35,-86.21 853.64,-89.05"/>
+<polygon fill="#000000" stroke="#000000" points="853.17,-92.51 863.55,-90.36 854.1,-85.58 853.17,-92.51"/>
+</g>
+<!-- proc~only_blanks_to_eol&#45;&gt;proc~line_end -->
+<g id="proc~~rewrite_code~~CallsGraph_edge122" class="edge">
+<title>proc~only_blanks_to_eol&#45;&gt;proc~line_end</title>
+<path fill="none" stroke="#000000" d="M792.21,-851.55C799.12,-847.97 805.9,-843.53 811.35,-838.13 837.32,-812.38 820.61,-789.09 847.35,-764.13 851.41,-760.35 856.24,-757.21 861.29,-754.61"/>
+<polygon fill="#000000" stroke="#000000" points="862.66,-757.83 870.43,-750.62 859.86,-751.42 862.66,-757.83"/>
+</g>
+<!-- proc~only_blanks_to_eol&#45;&gt;proc~last_nonblank -->
+<g id="proc~~rewrite_code~~CallsGraph_edge121" class="edge">
+<title>proc~only_blanks_to_eol&#45;&gt;proc~last_nonblank</title>
+<path fill="none" stroke="#000000" d="M787.03,-851.57C795.18,-847.7 803.82,-843.13 811.35,-838.13 829.19,-826.31 829.16,-817.42 847.35,-806.13 849.32,-804.91 851.38,-803.73 853.48,-802.61"/>
+<polygon fill="#000000" stroke="#000000" points="854.77,-805.87 862.23,-798.34 851.71,-799.58 854.77,-805.87"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocrewrite_codeCallsGraph = svgPanZoom('#procrewrite_codeCallsGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: proc~~rewrite_code~~CalledByGraph Pages: 1 -->
+<svg id="procrewrite_codeCalledByGraph" width="518pt" height="74pt"
+ viewBox="0.00 0.00 518.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~rewrite_code~~CalledByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 70.27)">
+<title>proc~~rewrite_code~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-70.27 513.58,-70.27 513.58,4 -4,4"/>
+<!-- proc~rewrite_code -->
+<g id="proc~~rewrite_code~~CalledByGraph_node1" class="node">
+<title>proc~rewrite_code</title>
+<polygon fill="none" stroke="black" points="509.58,-45.27 429.81,-45.27 429.81,-21 509.58,-21 509.58,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="469.69" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50">rewrite_code</text>
+</g>
+<!-- proc~format_text -->
+<g id="proc~~rewrite_code~~CalledByGraph_node2" class="node">
+<title>proc~format_text</title>
+<g id="a_proc~~rewrite_code~~CalledByGraph_node2"><a xlink:href="../proc/format_text.html" xlink:title="format_text">
+<polygon fill="#d9534f" stroke="#d9534f" points="393.81,-45.27 321.54,-45.27 321.54,-21 393.81,-21 393.81,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="357.67" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">format_text</text>
+</a>
+</g>
+</g>
+<!-- proc~format_text&#45;&gt;proc~rewrite_code -->
+<g id="proc~~rewrite_code~~CalledByGraph_edge1" class="edge">
+<title>proc~format_text&#45;&gt;proc~rewrite_code</title>
+<path fill="none" stroke="#000000" d="M394.09,-33.13C401.78,-33.13 410.05,-33.13 418.19,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="418.02,-36.64 428.02,-33.14 418.02,-29.64 418.02,-36.64"/>
+</g>
+<!-- proc~process_text -->
+<g id="proc~~rewrite_code~~CalledByGraph_node3" class="node">
+<title>proc~process_text</title>
+<g id="a_proc~~rewrite_code~~CalledByGraph_node3"><a xlink:href="../proc/process_text.html" xlink:title="process_text">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="285.54,-45.27 208.77,-45.27 208.77,-21 285.54,-21 285.54,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="247.15" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">process_text</text>
+</a>
+</g>
+</g>
+<!-- proc~process_text&#45;&gt;proc~format_text -->
+<g id="proc~~rewrite_code~~CalledByGraph_edge2" class="edge">
+<title>proc~process_text&#45;&gt;proc~format_text</title>
+<path fill="none" stroke="#000000" d="M285.81,-33.13C293.54,-33.13 301.77,-33.13 309.78,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="309.77,-36.64 319.77,-33.14 309.77,-29.64 309.77,-36.64"/>
+</g>
+<!-- proc~process_file -->
+<g id="proc~~rewrite_code~~CalledByGraph_node4" class="node">
+<title>proc~process_file</title>
+<g id="a_proc~~rewrite_code~~CalledByGraph_node4"><a xlink:href="../proc/process_file.html" xlink:title="process_file">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="168.27,-66.27 94.5,-66.27 94.5,-42 168.27,-42 168.27,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="131.38" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">process_file</text>
+</a>
+</g>
+</g>
+<!-- proc~process_file&#45;&gt;proc~process_text -->
+<g id="proc~~rewrite_code~~CalledByGraph_edge3" class="edge">
+<title>proc~process_file&#45;&gt;proc~process_text</title>
+<path fill="none" stroke="#000000" d="M168.7,-47.43C177.86,-45.74 187.84,-43.9 197.5,-42.12"/>
+<polygon fill="#000000" stroke="#000000" points="197.94,-45.59 207.14,-40.34 196.67,-38.71 197.94,-45.59"/>
+</g>
+<!-- proc~process_stdin -->
+<g id="proc~~rewrite_code~~CalledByGraph_node5" class="node">
+<title>proc~process_stdin</title>
+<g id="a_proc~~rewrite_code~~CalledByGraph_node5"><a xlink:href="../proc/process_stdin.html" xlink:title="process_stdin">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="172.77,-24.27 90,-24.27 90,0 172.77,0 172.77,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="131.38" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">process_stdin</text>
+</a>
+</g>
+</g>
+<!-- proc~process_stdin&#45;&gt;proc~process_text -->
+<g id="proc~~rewrite_code~~CalledByGraph_edge4" class="edge">
+<title>proc~process_stdin&#45;&gt;proc~process_text</title>
+<path fill="none" stroke="#000000" d="M173.14,-19.66C180.94,-21.1 189.18,-22.62 197.21,-24.1"/>
+<polygon fill="#000000" stroke="#000000" points="196.39,-27.51 206.85,-25.88 197.66,-20.62 196.39,-27.51"/>
+</g>
+<!-- proc~run -->
+<g id="proc~~rewrite_code~~CalledByGraph_node6" class="node">
+<title>proc~run</title>
+<g id="a_proc~~rewrite_code~~CalledByGraph_node6"><a xlink:href="../proc/run.html" xlink:title="run">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="54,-45.27 0,-45.27 0,-21 54,-21 54,-45.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-29.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">run</text>
+</a>
+</g>
+</g>
+<!-- proc~run&#45;&gt;proc~process_file -->
+<g id="proc~~rewrite_code~~CalledByGraph_edge5" class="edge">
+<title>proc~run&#45;&gt;proc~process_file</title>
+<path fill="none" stroke="#000000" d="M54.37,-38.54C63.15,-40.34 73.22,-42.41 83.09,-44.43"/>
+<polygon fill="#000000" stroke="#000000" points="82.09,-47.8 92.59,-46.38 83.5,-40.95 82.09,-47.8"/>
+</g>
+<!-- proc~run&#45;&gt;proc~process_stdin -->
+<g id="proc~~rewrite_code~~CalledByGraph_edge6" class="edge">
+<title>proc~run&#45;&gt;proc~process_stdin</title>
+<path fill="none" stroke="#000000" d="M54.37,-27.73C61.86,-26.19 70.3,-24.46 78.75,-22.73"/>
+<polygon fill="#000000" stroke="#000000" points="79.22,-26.2 88.31,-20.76 77.81,-19.35 79.22,-26.2"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (20260126.1125)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">function </span><span class="n">rewrite_code</span><span class="p">(</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">opts</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="c">!! `src` with the rewrites that `opts` asks for (see the module description).</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">src</span><span class="w">           </span><span class="c">!! the source text</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">format_options_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">opts</span><span class="w">    </span><span class="c">!! the formatting options</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">out</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">source_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">source</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">statement_view_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">views</span><span class="p">(:)</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">structure_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">st</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">diagnostic_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">diags</span><span class="p">(:)</span><span class="w"></span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">edit_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">edits</span><span class="p">(:)</span><span class="w"></span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">nedits</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">rewrites_code</span><span class="p">(</span><span class="n">opts</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">src</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span>
+<span class="k">    end if</span>
+<span class="k">    call </span><span class="n">parse_source</span><span class="p">(</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">set_views</span><span class="p">(</span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">views</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">call </span><span class="n">analyze_structure</span><span class="p">(</span><span class="n">source</span><span class="p">,</span><span class="w"> </span><span class="n">views</span><span class="p">,</span><span class="w"> </span><span class="n">st</span><span class="p">,</span><span class="w"> </span><span class="n">diags</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">allocate</span><span class="w"> </span><span class="p">(</span><span class="n">edits</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span><span class="w"></span>
+<span class="w">    </span><span class="n">nedits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"></span>
+<span class="w">    </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">stmts</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">stmts</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">do </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">stmts</span><span class="p">%</span><span class="n">n</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">SK_CODE</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">keep</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="k">cycle</span><span class="w"></span>
+<span class="w">            </span><span class="c">! `;` are not in the views, and a statement may be only one</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">remove_semicolons</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">remove_semicolons</span><span class="p">(</span><span class="n">stmts</span><span class="p">%</span><span class="n">s</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">views</span><span class="p">(</span><span class="n">k</span><span class="p">)%</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">            call </span><span class="n">statement_edits</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end do</span>
+<span class="k">    end associate</span>
+<span class="k">    </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">apply_edits</span><span class="p">(</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">edits</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nedits</span><span class="p">))</span><span class="w"></span>
+
+<span class="k">contains</span>
+
+<span class="k">    subroutine </span><span class="n">statement_edits</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The edits of item `k`, a code statement.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">   </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="w"></span>
+<span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">done</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">views</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">st</span><span class="p">%</span><span class="n">info</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leading_word</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">named_ends</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_CLOSE</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">named_end</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">done</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">opts</span><span class="p">%</span><span class="n">compound_keywords</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">KW_KEEP</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                call </span><span class="n">match_compound</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">same_line</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    if</span><span class="w"> </span><span class="p">(</span><span class="n">is_keyword_use</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">))</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                        </span><span class="k">call </span><span class="n">replace_words</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">render</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">words_text</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">),</span><span class="w"> </span><span class="n">opts</span><span class="p">%</span><span class="n">compound_keywords</span><span class="p">))</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">            end if</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">double_colon</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_NONE</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">first</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">add_double_colon</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end associate</span>
+<span class="k">    end subroutine </span><span class="n">statement_edits</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">named_end</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">done</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! If item `k` is the `end` of a program unit or procedure without its name, complete it with</span>
+<span class="w">        </span><span class="c">!! the kind and name (and spell its keywords as `compound_keywords` asks).</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span><span class="w">     </span><span class="c">!! index into the items</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="w">     </span><span class="c">!! code token of the `end` (see [[leading_word]])</span>
+<span class="w">        </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="c">!! the statement was handled: no other keyword edit for it</span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">kind_word</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">end_text</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="w"></span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"></span>
+<span class="w">        </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">upper</span><span class="w"></span>
+
+<span class="w">        </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">        </span><span class="n">kind_word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unit_kind</span><span class="p">(</span><span class="n">st</span><span class="p">%</span><span class="n">closed</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">kind_word</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        associate</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">views</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">word</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;end&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">                       </span><span class="c">! a bare `end`, or `end` with the kind as a separate word</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    call </span><span class="n">match_compound</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">same_line</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">      </span><span class="c">! `end` followed by something else</span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">            else</span>
+<span class="k">                call </span><span class="n">match_compound</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">same_line</span><span class="o">=</span><span class="p">.</span><span class="n">true</span><span class="p">.)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">          </span><span class="c">! `endsubroutine` written on more than one line</span>
+<span class="w">            </span><span class="k">end if</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w">     </span><span class="c">! a name is there already</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">same_line</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">st</span><span class="p">%</span><span class="n">opener</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">unit_name</span><span class="p">(</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">views</span><span class="p">(</span><span class="n">st</span><span class="p">%</span><span class="n">opener</span><span class="p">(</span><span class="n">k</span><span class="p">)),</span><span class="w"> </span><span class="n">st</span><span class="p">%</span><span class="n">closed</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opts</span><span class="p">%</span><span class="n">compound_keywords</span><span class="w"></span>
+<span class="w">            </span><span class="c">! leave the spelling as it is: one word if it was one</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">style</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">KW_KEEP</span><span class="p">)</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">merge</span><span class="p">(</span><span class="n">KW_JOIN</span><span class="p">,</span><span class="w"> </span><span class="n">KW_SPLIT</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">end_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">words_text</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="n">upper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">is_upper</span><span class="p">(</span><span class="n">end_text</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">word</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;end&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">                </span><span class="c">! add the kind, spelled as asked (two words unless joining), in the case of the `end`</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">upper</span><span class="p">)</span><span class="w"> </span><span class="n">kind_word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">to_upper</span><span class="p">(</span><span class="n">kind_word</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">opts</span><span class="p">%</span><span class="n">compound_keywords</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">KW_JOIN</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">end_text</span><span class="o">//</span><span class="n">no_blanks</span><span class="p">(</span><span class="n">kind_word</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">else</span>
+<span class="k">                    </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">end_text</span><span class="o">//</span><span class="s1">&#39; &#39;</span><span class="o">//</span><span class="n">kind_word</span><span class="w"></span>
+<span class="w">                </span><span class="k">end if</span>
+<span class="k">            else</span>
+<span class="k">                </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">render</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">end_text</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end if</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="o">//</span><span class="s1">&#39; &#39;</span><span class="o">//</span><span class="n">name</span><span class="w"></span>
+<span class="w">            </span><span class="k">call </span><span class="n">replace_words</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end associate</span>
+<span class="k">        </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">named_end</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">add_double_colon</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Add `::` after the type of a declaration that has no attributes (`integer n`).</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">statement_view_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="w">   </span><span class="c">!! the statement</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="w"></span>
+<span class="w">        </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">after_type_spec</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">kind_of</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_NAME</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">word</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;function&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        do </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">n</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">depth</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span><span class="w"></span>
+<span class="w">            </span><span class="c">! not a declaration without attributes: a function statement, `::` already there, or an</span>
+<span class="w">            </span><span class="c">! initialization in the old style (`integer n /1/`) or that needs `::`</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;::&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;/&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&gt;&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;function&#39;</span><span class="p">))</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        end do</span>
+<span class="k">        call </span><span class="n">add_edit</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))%</span><span class="n">last</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))%</span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39; ::&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">add_double_colon</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">remove_semicolons</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Remove the `;` at the end of the lines of item `s`, with a blank before it.</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">statement_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span><span class="w">   </span><span class="c">!! a code statement</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">first</span><span class="w"></span>
+<span class="w">        </span><span class="k">associate</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">do </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">%</span><span class="n">last</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">TK_OP</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">token_text</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">))</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="s1">&#39;;&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">trailing_semicolon</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">))</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">                if</span><span class="w"> </span><span class="p">(</span><span class="n">first_on_line</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">))</span><span class="w"> </span><span class="k">cycle</span>
+<span class="k">                </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_SPACE</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">is_semicolon</span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">                </span><span class="k">call </span><span class="n">add_edit</span><span class="p">(</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">first</span><span class="p">)%</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">)%</span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">        end associate</span>
+<span class="k">    end subroutine </span><span class="n">remove_semicolons</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">replace_words</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Replace code tokens `p:p+m-1` of `v`, and what is between them, by `text`, if it differs.</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">statement_view_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="w">   </span><span class="c">!! the statement</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w">               </span><span class="c">!! first code token and number of tokens</span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span><span class="w">      </span><span class="c">!! the new text</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"></span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">p</span><span class="p">))%</span><span class="n">first</span><span class="w"></span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))%</span><span class="n">last</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">src</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        call </span><span class="n">add_edit</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">replace_words</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">subroutine </span><span class="n">add_edit</span><span class="p">(</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! Record an edit.</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="w">        </span><span class="c">!! the bytes to replace (none if `last &lt; first`)</span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span><span class="w">      </span><span class="c">!! their replacement</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">edit_t</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmp</span><span class="p">(:)</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nedits</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">edits</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            allocate</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">nedits</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="n">tmp</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nedits</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">edits</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nedits</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">call </span><span class="nb">move_alloc</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">edits</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="k">end if</span>
+<span class="k">        </span><span class="n">nedits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nedits</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">        </span><span class="n">edits</span><span class="p">(</span><span class="n">nedits</span><span class="p">)%</span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first</span><span class="w"></span>
+<span class="w">        </span><span class="n">edits</span><span class="p">(</span><span class="n">nedits</span><span class="p">)%</span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last</span><span class="w"></span>
+<span class="w">        </span><span class="n">edits</span><span class="p">(</span><span class="n">nedits</span><span class="p">)%</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="w"></span>
+<span class="w">    </span><span class="k">end subroutine </span><span class="n">add_edit</span><span class="w"></span>
+
+<span class="w">    </span><span class="k">function </span><span class="n">words_text</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! The text of code tokens `p:p+m-1` of `v` joined without blanks.</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">statement_view_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="w">   </span><span class="c">!! the statement</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w">               </span><span class="c">!! first code token and number of tokens</span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">text</span><span class="w"></span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">j</span><span class="w"></span>
+<span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"></span>
+<span class="w">        </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"></span>
+<span class="w">            </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="o">//</span><span class="n">token_text</span><span class="p">(</span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">j</span><span class="p">)))</span><span class="w"></span>
+<span class="w">        </span><span class="k">end do</span>
+<span class="k">    end function </span><span class="n">words_text</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">logical </span><span class="k">function </span><span class="n">same_line</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! True if code tokens `a:b` of `v` are on one line.</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">statement_view_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="w">   </span><span class="c">!! the statement</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w">               </span><span class="c">!! first and last code token</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="w"></span>
+<span class="w">        </span><span class="n">same_line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">        </span><span class="k">do </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">code</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">source</span><span class="p">%</span><span class="n">tokens</span><span class="p">%</span><span class="n">tok</span><span class="p">(</span><span class="n">t</span><span class="p">)%</span><span class="nb">kind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_NEWLINE</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">        end do</span>
+<span class="k">        </span><span class="n">same_line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span><span class="w"></span>
+<span class="w">    </span><span class="k">end function </span><span class="n">same_line</span><span class="w"></span>
+
+<span class="w">    </span><span class="kt">logical </span><span class="k">function </span><span class="n">is_keyword_use</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="c">!! True if the words `p:p+m-1`, matching `COMPOUND(e)`, are that keyword in this statement.</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">statement_view_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">v</span><span class="w">   </span><span class="c">!! the statement</span>
+<span class="w">        </span><span class="k">type</span><span class="p">(</span><span class="n">stmt_info_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">info</span><span class="w">     </span><span class="c">!! its classification</span>
+<span class="w">        </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="w">            </span><span class="c">!! first code token, number of tokens, keyword</span>
+<span class="w">        </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"></span>
+<span class="w">        </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="p">:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">kw</span><span class="w"></span>
+<span class="w">        </span><span class="n">kw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">COMPOUND</span><span class="p">(</span><span class="n">e</span><span class="p">))</span><span class="w"></span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">index</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;end &#39;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_CLOSE</span><span class="w"></span>
+<span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="nb">index</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;else &#39;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_MIDDLE</span><span class="w"></span>
+<span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="nb">index</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;select &#39;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_OPEN</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">construct</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">C_SELECT</span><span class="w"></span>
+<span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">kw</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;block data&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_OPEN</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">construct</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">C_BLOCK_DATA</span><span class="w"></span>
+<span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">kw</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;change team&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_OPEN</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">construct</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">C_TEAM</span><span class="w"></span>
+<span class="w">        </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">kw</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;go to&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">            </span><span class="c">! `go to 10` or `go to (10, 20) i`, not an assignment to an array `goto`</span>
+<span class="w">            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="w"></span>
+<span class="w">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">%</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ROLE_NONE</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">kind_of</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TK_INT</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;(&#39;</span><span class="p">))</span><span class="w"></span>
+<span class="w">            </span><span class="k">do </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">n</span><span class="w"></span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="n">depth</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&gt;&#39;</span><span class="p">)))</span><span class="w"> </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">        else if</span><span class="w"> </span><span class="p">(</span><span class="n">kw</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;double precision&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">then</span><span class="w"></span>
+<span class="w">            </span><span class="c">! a declaration or function statement, not an assignment to a variable `double`</span>
+<span class="w">            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="w"></span>
+<span class="w">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="n">n</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;=&gt;&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;%&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="p">&amp;</span><span class="w"></span>
+<span class="w">                                                   </span><span class="n">v</span><span class="p">%</span><span class="k">is</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;(&#39;</span><span class="p">))</span><span class="w"></span>
+<span class="w">        </span><span class="k">else</span>
+<span class="k">            </span><span class="n">is_keyword_use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span><span class="w"></span>
+<span class="w">        </span><span class="k">end if</span>
+<span class="k">    end function </span><span class="n">is_keyword_use</span><span class="w"></span>
+
+<span class="k">end function </span><span class="n">rewrite_code</span><span class="w"></span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              fformat
+ was developed by Jacob Williams<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
