@@ -11,13 +11,16 @@ A formatter for free-form Fortran, written in modern Fortran.
 It re-indents code (statements by nesting depth, continuation lines by alignment with brackets,
 assignments, `only:` and `::`, comment lines like the code around them), adjusts the blanks around
 operators, splits code lines that are too long, and can change the letter case of keywords and
-operators and the spelling of relational operators. Trailing blanks are removed.
+operators and the spelling of relational operators, manage blank lines, line up declarations,
+assignments and comments, and make a few rewrites (`endif` or `end if`, named `end` statements,
+`::` in declarations). Trailing blanks are removed.
 
 Two guarantees:
 
 - **Safe.** The code tokens of the output are checked against the input (names and dot operators
   ignoring case). If formatting would change anything else, the file is left unchanged and an
-  error is reported.
+  error is reported. The rewrites you turn on (see [Rewrites](#rewrites)) are the only changes
+  the check then accepts.
 - **Stable.** Formatting a formatted file changes nothing.
 
 Both are checked on every file of a corpus of about 10,700 open-source Fortran files.
@@ -126,6 +129,15 @@ CRLF) are kept. Problems such as an `end do` without a `do` are reported as warn
 | `--keep-column1-comments` | leave comment lines that start in column 1 there |
 | `--comment-spacing N` | blanks before a comment at the end of a line (default: keep), unless it is aligned with the one above or below |
 | `--procedure-spacing N` | blank lines between procedures (default: keep), right after each `end` (see below) |
+| `--max-blank-lines N` | at most `N` blank lines in a row (default: no limit) |
+| `--trim-block-blank-lines` | remove blank lines right after a statement that opens a construct, program unit or procedure, and right before its `end` |
+| `--align-declarations` | line up the `::` of declarations on consecutive lines |
+| `--align-assignments` | line up the `=` and `=>` of assignments on consecutive lines |
+| `--align-comments` | line up the comments at the end of consecutive lines |
+| `--compound-keywords split\|join\|keep` | `endif` → `end if`, `end if` → `endif`, or unchanged (default) |
+| `--named-ends` | complete the `end` of program units and procedures: `end` → `end subroutine s` |
+| `--double-colon` | add `::` to declarations without attributes: `integer n` → `integer :: n` |
+| `--remove-semicolons` | remove `;` at the end of a line |
 | `-l, --line-length N` | maximum line length (default 132, 0 for no limit) |
 | `--no-split` | do not split long lines |
 | `--sort-use` | sort each group of `use` statements by module name |
@@ -159,6 +171,15 @@ indent-fypp = false
 column1-comments = "indent"     # or "keep"
 comment-spacing = "keep"        # or a number of blanks
 procedure-spacing = "keep"      # or a number of blank lines
+max-blank-lines = "keep"        # or a number of blank lines
+trim-block-blank-lines = false
+align-declarations = false
+align-assignments = false
+align-comments = false
+compound-keywords = "keep"      # or "split", "join"
+named-ends = false
+double-colon = false
+remove-semicolons = false
 continuation = "align"
 line-length = 100
 split = true
@@ -259,7 +280,12 @@ With `--comment-spacing N`, a comment at the end of a line gets `N` blanks befor
 lined up in a column with one on the line before or after keep their position, and a comment line
 that continues a trailing comment moves with it.
 
-### Blank lines between procedures
+### Blank lines
+
+`--max-blank-lines N` leaves at most `N` blank lines in a row. `--trim-block-blank-lines` removes the
+blank lines right after a statement that opens a construct, program unit or procedure (`if ... then`,
+`do`, `module`, `subroutine`, ...) and right before its `end`; those around `else`, `case` and
+`contains` stay. Blank lines protected by a directive are always kept.
 
 With `--procedure-spacing N`, consecutive procedures (subroutines, functions and separate module
 procedures, internal ones too) are separated by exactly `N` blank lines. The blank lines that count
@@ -277,6 +303,52 @@ Comment lines that follow an `end`, such as a separator line under each procedur
 belong to the next procedure, so the blank lines go before them. Interface bodies are declarations,
 not procedures, and are not spaced. Procedures with a preprocessor line between them, an `end` with
 another statement after it on its line, and lines protected by a directive are left as they are.
+The procedure spacing wins over `--max-blank-lines` between procedures.
+
+### Alignment
+
+`--align-declarations` lines up the `::` of declarations on consecutive lines, `--align-assignments`
+the `=` or `=>` of assignments (to a variable, possibly with subscripts and components), and
+`--align-comments` the comments at the end of lines:
+
+```fortran
+integer                     :: n          ! count
+real(dp), allocatable       :: values(:)  ! the values
+character(len=*), parameter :: name = 'x' ! its name
+
+x       = 1
+yy%z(3) = 2
+p       => q
+```
+
+A run of lines ends at a blank line, a comment line or another kind of statement, and each line
+holds one statement without a label. The `::` or `=` goes one blank after the longest code before
+it, and comments one blank after the longest code (or `--comment-spacing` blanks). A run that
+would get a line longer than the line length is left as it is. When a `::` or `=` moves, the
+comment at the end of its line keeps its column if there is room. The blanks before a `::` or `=`
+are set even if a `--spaces` rule says to remove them.
+
+### Rewrites
+
+These options change the code itself, not only its layout, in ways that do not change its meaning.
+The safety check then accepts these changes, and only these.
+
+- `--compound-keywords split` (or `join`) spells the keywords that may be written as one word or two
+  as two (or one) where they lead a statement: `end if`, `end do`, `end subroutine` and the other
+  `end` statements, `else if`, `else where`, `select case`, `select type`, `block data`, `go to`,
+  `double precision`. The case of the letters is kept. `select rank` and `change team` are never
+  joined, as the standard does not allow it. A variable named like a keyword (`endif = 1`) is left
+  alone.
+- `--named-ends` completes the `end` statement of a program unit or procedure with its kind and name:
+  `end` and `end subroutine` become `end subroutine s`, in the letter case of the `end`. Interface
+  bodies are included. A name that fypp makes (`s_${k}$`) is not copied; the kind is still added.
+- `--double-colon` adds `::` to declarations without attributes (`integer n`, `real(dp) x(3)`,
+  `character*10 c`, `type(t) a`). Function statements, `implicit` and old-style initializations
+  (`integer n /1/`) are left alone.
+- `--remove-semicolons` removes a `;` at the end of a line (with a blank before it). A `;` between
+  two statements stays.
+
+Statements protected by a directive are not rewritten.
 
 ### Sorting `use` statements
 

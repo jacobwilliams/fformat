@@ -10,7 +10,7 @@ use ffmt_strings, only: string_t
 implicit none
 private
 
-public :: classify_statement, construct_label, closed_construct
+public :: classify_statement, construct_label, closed_construct, expand_keyword
 
 ! roles
 integer, parameter, public :: ROLE_NONE = 0

@@ -9,6 +9,7 @@ use test_case, only: collect_case
 use test_split, only: collect_split
 use test_sort, only: collect_sort
 use test_tools, only: collect_tools
+use test_rewrite, only: collect_rewrite
 implicit none
 
 type(testsuite_type), allocatable :: testsuites(:)
@@ -23,7 +24,8 @@ testsuites = [ &
     new_testsuite("case", collect_case), &
     new_testsuite("split", collect_split), &
     new_testsuite("sort", collect_sort), &
-    new_testsuite("tools", collect_tools) &
+    new_testsuite("tools", collect_tools), &
+    new_testsuite("rewrite", collect_rewrite) &
     ]
 do is = 1, size(testsuites)
     write (error_unit, '(a)') '# Testing: '//testsuites(is)%name

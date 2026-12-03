@@ -5,6 +5,10 @@ module ffmt_settings
 !! |---|---|
 !! | `indent`, `base-indent`, `continuation-indent` | 0 to 64 |
 !! | `indent-units`, `indent-procedures`, `indent-fypp`, `indent-comments`, `split`, `sort-use`, `sort-use-only` | `true`, `false` |
+!! | `trim-block-blank-lines`, `align-declarations`, `align-assignments`, `align-comments` | `true`, `false` |
+!! | `named-ends`, `double-colon`, `remove-semicolons` | `true`, `false` |
+!! | `compound-keywords` | `split`, `join`, `keep` |
+!! | `max-blank-lines` | 0 to 10, or `keep` |
 !! | `continuation` | `align`, `indent` |
 !! | `column1-comments` | `indent` (like the code around them), `keep` (stay in column 1) |
 !! | `line-length` | 0 (no limit) to 100000 |
@@ -83,6 +87,38 @@ subroutine apply_setting(opts, key, value, stat, errmsg)
             call read_count(10, opts%procedure_spacing)
             if (stat /= 0) errmsg = 'expected a number from 0 to 10 or keep for "'//key//'", not "'//value//'"'
         end if
+    case ('max-blank-lines')
+        if (value == 'keep') then
+            opts%max_blank_lines = -1
+        else
+            call read_count(10, opts%max_blank_lines)
+            if (stat /= 0) errmsg = 'expected a number from 0 to 10 or keep for "'//key//'", not "'//value//'"'
+        end if
+    case ('trim-block-blank-lines')
+        call read_flag(opts%trim_block_blank_lines)
+    case ('align-declarations')
+        call read_flag(opts%align_declarations)
+    case ('align-assignments')
+        call read_flag(opts%align_assignments)
+    case ('align-comments')
+        call read_flag(opts%align_comments)
+    case ('named-ends')
+        call read_flag(opts%named_ends)
+    case ('double-colon')
+        call read_flag(opts%double_colon)
+    case ('remove-semicolons')
+        call read_flag(opts%remove_semicolons)
+    case ('compound-keywords')
+        select case (value)
+        case ('split')
+            opts%compound_keywords = KW_SPLIT
+        case ('join')
+            opts%compound_keywords = KW_JOIN
+        case ('keep')
+            opts%compound_keywords = KW_KEEP
+        case default
+            call fail('"split", "join" or "keep"')
+        end select
     case ('continuation')
         select case (value)
         case ('align')

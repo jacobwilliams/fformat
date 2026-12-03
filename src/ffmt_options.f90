@@ -20,6 +20,11 @@ integer, parameter, public :: CASE_KEEP = 0     !! leave the case as it is
 integer, parameter, public :: CASE_LOWER = 1    !! lowercase
 integer, parameter, public :: CASE_UPPER = 2    !! uppercase
 
+! spellings of keywords that may be written as one word or two (see [[ffmt_rewrite]])
+integer, parameter, public :: KW_KEEP = 0       !! leave them as they are
+integer, parameter, public :: KW_SPLIT = 1      !! `endif` becomes `end if`, ...
+integer, parameter, public :: KW_JOIN = 2       !! `end if` becomes `endif`, ...
+
 ! spellings of relational operators (see [[ffmt_relational]])
 integer, parameter, public :: REL_KEEP = 0      !! leave the spelling as it is
 integer, parameter, public :: REL_SYMBOLS = 1   !! `.lt.` becomes `<`, ...
@@ -87,6 +92,18 @@ type, public :: format_options_t
     integer :: procedure_spacing = -1       !! blank lines between consecutive procedure definitions, or -1 to keep
                                             !! them; they go right after the `end`, so the comments before a
                                             !! procedure stay with it
+    integer :: max_blank_lines = -1         !! most blank lines in a row, or -1 for no limit
+    logical :: trim_block_blank_lines = .false. !! remove blank lines right after a statement that opens a
+                                            !! construct, program unit or procedure, and right before its `end`
+    logical :: align_declarations = .false. !! line up the `::` of declarations on consecutive lines
+    logical :: align_assignments = .false.  !! line up the `=` or `=>` of assignments on consecutive lines
+    logical :: align_comments = .false.     !! line up the comments at the end of consecutive lines
+    integer :: compound_keywords = KW_KEEP  !! keywords written as one word or two (`endif`, `end if`):
+                                            !! `KW_KEEP`, `KW_SPLIT` or `KW_JOIN`
+    logical :: named_ends = .false.         !! complete the `end` of program units and procedures with
+                                            !! their kind and name (`end` becomes `end subroutine s`)
+    logical :: double_colon = .false.       !! add `::` to declarations without attributes (`integer :: n`)
+    logical :: remove_semicolons = .false.  !! remove `;` at the end of a line
     type(whitespace_options_t) :: spaces    !! whitespace rules within lines
     type(case_options_t) :: letter_case     !! letter case of keywords and operators
 end type format_options_t

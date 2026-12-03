@@ -12,6 +12,7 @@ use ffmt_relational, only: convert_relational, canonical_relational
 use ffmt_linebreak, only: split_long_lines, long_code_lines, MAX_CONTINUATIONS
 use ffmt_options, only: format_options_t
 use ffmt_use_sort, only: sort_use, is_use_statement, only_items, sorted_order
+use ffmt_rewrite, only: rewrite_code, rewrites_code, canonical_marks, trailing_semicolon
 use ffmt_strings, only: to_s, string_t, string_builder_t, lower_char, lowercase
 implicit none
 private
@@ -49,6 +50,7 @@ subroutine format_text(src, opts, out, stat, errmsg, diags)
     ! a sorted `only:` list is written on one line for splitting, or broken to fit if splitting is off
     prepared = convert_relational(sort_use(src, opts%sort_use, opts%sort_use_only, &
                                            merge(0, opts%line_length, opts%split_lines)), opts%relational)
+    if (rewrites_code(opts)) prepared = rewrite_code(prepared, opts)
     call format_pass(prepared, opts, out, d, tokens)
     ! no code longer than the limit, as most files: nothing to split, and no need to look for
     ! code lines that are too long
@@ -59,7 +61,10 @@ subroutine format_text(src, opts, out, stat, errmsg, diags)
         do k = 1, MAX_PASSES
             split = split_long_lines(out, opts%line_length, opts%continuation_indent, nsplit, changed)
             if (nsplit == 0) exit
-            if (allocated(changed) .and. opts%comment_spacing < 0) then
+            ! comment spacing and alignment depend on the lines around a statement: lay out them all
+            if (allocated(changed) .and. opts%comment_spacing < 0 .and. .not. (opts%align_declarations .or. &
+                                                                               opts%align_assignments .or. &
+                                                                               opts%align_comments)) then
                 out = relayout(split, changed, opts)
             else
                 call format_pass(split, opts, out, unused)
@@ -86,7 +91,7 @@ subroutine format_text(src, opts, out, stat, errmsg, diags)
     stat = FMT_OK
     ! the tokens of the first pass are those of `src` if sorting and relational spelling changed nothing
     if (len(prepared) /= len(src) .or. prepared /= src) call tokenize(src, tokens)
-    if (.not. same_code(src, out, opts%sort_use .or. opts%sort_use_only, tokens)) then
+    if (.not. same_code(src, out, opts%sort_use .or. opts%sort_use_only, tokens, rewrites_code(opts))) then
         stat = FMT_ERR_INTERNAL
         errmsg = 'internal error: formatting would change the code, so the file was left unchanged'
         out = src
@@ -297,7 +302,7 @@ pure integer function longest_line(text) result(width)
     end do
 end function longest_line
 
-logical function same_code(a, b, reordered_use, a_tokens)
+logical function same_code(a, b, reordered_use, a_tokens, canonical)
     !! True if `a` and `b` have the same code tokens, in the same order, with the same text and the
     !! same joins across line breaks (blanks, comments and line layout may differ). Names and dot
     !! operators are compared ignoring case, as Fortran does, and the two spellings of a relational
@@ -305,17 +310,23 @@ logical function same_code(a, b, reordered_use, a_tokens)
     !!
     !! With `reordered_use`, `use` statements may also be in a different order within a run of them
     !! (not across other statements or preprocessor lines), and so may the items of an `only:` list.
+    !! With `canonical`, the code is compared in the form [[canonical_marks]] gives, in which the
+    !! rewrites of [[ffmt_rewrite]] make no difference.
     character(len=*), intent(in) :: a                     !! first source text
     character(len=*), intent(in) :: b                     !! second source text
     logical, intent(in), optional :: reordered_use        !! allow reordered `use` statements; default false
     type(token_list_t), intent(in), optional :: a_tokens    !! the tokens of `a`, if already known
+    logical, intent(in), optional :: canonical            !! compare the canonical forms; default false
     type(token_list_t) :: ta, tb
+    logical :: sorted, canon
 
-    if (present(reordered_use)) then
-        if (reordered_use) then
-            same_code = code_signature(a) == code_signature(b)
-            return
-        end if
+    sorted = .false.
+    if (present(reordered_use)) sorted = reordered_use
+    canon = .false.
+    if (present(canonical)) canon = canonical
+    if (sorted .or. canon) then
+        same_code = code_signature(a, sorted, canon) == code_signature(b, sorted, canon)
+        return
     end if
     ! token by token, without building signatures
     call tokenize(b, tb)
@@ -413,12 +424,15 @@ pure integer function folded_length(text, kind) result(n)
     end select
 end function folded_length
 
-function code_signature(src) result(sig)
+function code_signature(src, sorted, canonical) result(sig)
     !! The code tokens of `src` as one string that [[same_code]] compares when `use` statements may
-    !! be reordered: for each token its kind (operators all alike), whether it is glued to the
-    !! previous token, and its text as `key` gives it. The signatures of `use` statements in a run
-    !! are sorted, and so are those of the items of each `only:` list.
+    !! be reordered or the code compared in its canonical form: for each token its kind (operators
+    !! all alike), whether it is glued to the previous token, and its text as `key` gives it. With
+    !! `sorted`, the signatures of `use` statements in a run are sorted, and so are those of the items
+    !! of each `only:` list. With `canonical`, the tokens are those [[canonical_marks]] leaves.
     character(len=*), intent(in) :: src   !! source text
+    logical, intent(in) :: sorted         !! sort `use` statements and `only:` lists
+    logical, intent(in) :: canonical      !! the canonical form
     character(len=:), allocatable :: sig
 
     type(source_t) :: source
@@ -426,7 +440,9 @@ function code_signature(src) result(sig)
     type(string_builder_t) :: buf
     type(string_t), allocatable :: run(:)
     type(string_t) :: item
-    integer :: k, j
+    logical, allocatable :: drop(:)
+    integer, allocatable :: join(:)
+    integer :: k, j, c, jv
 
     call parse_source(src, source)
     allocate (run(0))
@@ -435,10 +451,46 @@ function code_signature(src) result(sig)
             if (stmts%s(k)%kind == SK_PREPROC) call flush_run()
             if (stmts%s(k)%kind /= SK_CODE) cycle
             call set_view(src, tokens, stmts%s(k), v)
-            if (is_use_statement(v)) then
+            if (sorted .and. is_use_statement(v)) then
                 ! through a variable: a gfortran 15 internal compiler error otherwise
                 item%s = use_signature(stmts%s(k), v)
                 run = [run, item]
+            else if (canonical) then
+                call flush_run()
+                call canonical_marks(src, tokens, v, drop, join)
+                ! the tokens in order: the code tokens of the view, and the `;` it leaves out, those
+                ! at the end of a line dropped
+                c = 1
+                j = stmts%s(k)%first
+                do while (j <= stmts%s(k)%last)
+                    if (.not. is_code_kind(tokens%tok(j)%kind)) then
+                        j = j + 1
+                        cycle
+                    end if
+                    if (c > v%n) then
+                        jv = huge(1)
+                    else
+                        jv = v%code(c)
+                    end if
+                    if (j /= jv) then                          ! a `;`
+                        if (.not. trailing_semicolon(src, tokens, j)) call buf%append(key(tokens%tok(j)))
+                        j = j + 1
+                        cycle
+                    end if
+                    if (.not. drop(c)) then
+                        if (join(c) == 0) then
+                            call buf%append(key(tokens%tok(j)))
+                        else if (join(c) < 0) then
+                            call buf%append(word_key('end', tokens%tok(j)%glued))
+                        else
+                            call buf%append(word_key(joined_words(c, join(c)), tokens%tok(j)%glued))
+                            c = c + join(c)
+                            j = v%code(c)
+                        end if
+                    end if
+                    c = c + 1
+                    j = j + 1
+                end do
             else
                 call flush_run()
                 do j = stmts%s(k)%first, stmts%s(k)%last
@@ -451,6 +503,25 @@ function code_signature(src) result(sig)
     sig = buf%get()
 
 contains
+
+    function joined_words(c, n) result(w)
+        !! The lowercase text of code tokens `c:c+n` of the current statement, joined.
+        integer, intent(in) :: c, n   !! first code token, and number of tokens after it
+        character(len=:), allocatable :: w
+        integer :: i
+        w = ''
+        do i = c, c + n
+            w = w//v%word(i)
+        end do
+    end function joined_words
+
+    function word_key(w, glued) result(k)
+        !! The key of a name with lowercase text `w` (see `key`).
+        character(len=*), intent(in) :: w   !! the text
+        logical, intent(in) :: glued        !! glued to the code token before it
+        character(len=:), allocatable :: k
+        k = achar(64 + TK_NAME)//merge('g', ' ', glued)//to_s(len(w))//':'//w
+    end function word_key
 
     subroutine flush_run()
         !! Append the signatures of the pending run of `use` statements, sorted, and empty the run.

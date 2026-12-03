@@ -58,6 +58,18 @@ styles(4)%line_length = 80
 styles(4)%letter_case = case_options_t(CASE_UPPER, CASE_UPPER, CASE_UPPER, CASE_UPPER, CASE_UPPER)
 styles(4)%comment_spacing = 1
 styles(4)%procedure_spacing = 1
+styles(4)%max_blank_lines = 1
+styles(4)%trim_block_blank_lines = .true.
+! the rewrites and alignment, with the line lengths and sorting of styles 2 and 3
+styles(2)%compound_keywords = KW_SPLIT
+styles(2)%named_ends = .true.
+styles(2)%double_colon = .true.
+styles(2)%remove_semicolons = .true.
+styles(2)%align_declarations = .true.
+styles(2)%align_assignments = .true.
+styles(2)%align_comments = .true.
+styles(3)%compound_keywords = KW_JOIN
+styles(3)%named_ends = .true.
 styles(4)%indent_fypp = .true.
 styles(4)%spaces%defined_operators = WS_ADD
 call system_clock(t0, rate)

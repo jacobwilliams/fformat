@@ -9,6 +9,7 @@ use ffmt_tokens
 use ffmt_statements
 use ffmt_source, only: source_t
 use ffmt_structure, only: structure_t
+use ffmt_constructs, only: ROLE_NONE, ROLE_OPEN, ROLE_CLOSE
 use ffmt_options
 use ffmt_whitespace, only: GAP_KEEP, GAP_MIN1
 use ffmt_case, only: case_marks_t, kind_part
@@ -80,14 +81,15 @@ function layout(source, st, gap, cases, opts, long_lines) result(out)
     type(writer_t) :: w
     integer, allocatable :: insert(:), newline(:)
     logical, allocatable :: drop(:)
-    integer :: k, j, level, ind
+    integer :: k, j, ind
 
     w%line_length = opts%line_length
     w%keep_original = .not. opts%split_lines
     w%gap = gap
     w%cases = cases
     allocate (w%long_lines(0))
-    call procedure_spacing(source, st, opts%procedure_spacing, insert, drop, newline)
+    call blank_lines(source, st, opts, insert, drop, newline)
+    if (opts%align_declarations .or. opts%align_assignments .or. opts%align_comments) call align(w, source, st, opts)
     associate (src => source%text, tokens => source%tokens)
         do k = 1, source%stmts%n
             if (drop(k)) cycle
@@ -98,11 +100,7 @@ function layout(source, st, gap, cases, opts, long_lines) result(out)
                 w%comment_in = -1
                 w%stmt_in = -1
             end if
-            level = st%depth(k)
-            if (.not. opts%indent_units) level = level - st%units(k)
-            if (.not. opts%indent_procedures) level = level - st%procedures(k)
-            if (opts%indent_fypp) level = level + st%fypp(k)
-            ind = opts%base_indent + max(level, 0)*opts%indent
+            ind = item_indent(st, opts, k)
             associate (s => source%stmts%s(k))
                 if (source%keep(k)) then                   ! a formatter directive: written as it is
                     call emit_range(w, src, tokens, s%first, s%last)
@@ -134,25 +132,336 @@ function layout(source, st, gap, cases, opts, long_lines) result(out)
     if (present(long_lines)) long_lines = w%long_lines
 end function layout
 
-subroutine procedure_spacing(source, st, n, insert, drop, newline)
-    !! Where blank lines are added or left out, so that `n` of them separate consecutive procedure
-    !! definitions (nothing changes if `n` is negative). Only the blank lines right after the `end` of
-    !! a procedure count, so the comment lines before the next one stay with it; other blank lines
-    !! between them are kept. Procedures with a preprocessor line between them, or that a formatter
-    !! directive protects, and an `end` with another statement after it on its line, are left as
-    !! they are.
+subroutine align(w, source, st, opts)
+    !! Set the gaps that line up, on runs of consecutive lines (with nothing between them): with
+    !! `align_declarations`, the `::` of declarations; with `align_assignments`, the `=` or `=>` of
+    !! assignments; with `align_comments`, the comments at the end of the lines. Each line of a run
+    !! holds one statement (or its first line, for `::` and `=`), without a label.
+    !!
+    !! The `::` or `=` of each line is moved to one blank after the longest code before it. A run that
+    !! would then have a line longer than the line length is left as it is. A comment at the end of a
+    !! line that moves keeps its column where there is room for it. Comments are lined up one blank
+    !! after the longest code (or `comment_spacing` blanks).
+    type(writer_t), intent(inout) :: w            !! the output state, whose gaps are set
+    type(source_t), intent(in) :: source          !! the source
+    type(structure_t), intent(in) :: st           !! its block structure
+    type(format_options_t), intent(in) :: opts    !! the formatting options
+    integer, allocatable :: op(:)
+    integer :: k
+
+    allocate (op(source%stmts%n))
+    associate (src => source%text, tokens => source%tokens, stmts => source%stmts)
+        if (opts%align_declarations) then
+            do k = 1, stmts%n
+                op(k) = declaration_colons(k)
+            end do
+            call align_runs(.true.)
+        end if
+        if (opts%align_assignments) then
+            do k = 1, stmts%n
+                op(k) = assignment_operator(k)
+            end do
+            call align_runs(.true.)
+        end if
+        if (opts%align_comments) then
+            do k = 1, stmts%n
+                op(k) = trailing_comment(k)
+            end do
+            call align_runs(.false.)
+        end if
+    end associate
+
+contains
+
+    subroutine align_runs(code)
+        !! Line up the tokens `op` on each run of consecutive items that have one: an operator in the
+        !! code (`code`), or a trailing comment.
+        logical, intent(in) :: code    !! `op` are operators, not comments
+        integer :: a, b, j, target, spacing
+        integer, allocatable :: before(:), after(:)
+
+        allocate (before(source%stmts%n), after(source%stmts%n))
+        spacing = 1
+        if (.not. code) spacing = max(1, opts%comment_spacing)
+        a = 1
+        do while (a <= source%stmts%n)
+            if (op(a) == 0) then
+                a = a + 1
+                cycle
+            end if
+            b = a
+            do while (b < source%stmts%n)
+                if (op(b + 1) == 0) exit
+                b = b + 1
+            end do
+            if (b > a) then
+                target = 0
+                do j = a, b
+                    call measure(j, code, before(j), after(j))
+                    target = max(target, before(j) + spacing)
+                end do
+                if (code .and. w%line_length > 0) then
+                    if (any(target + after(a:b) > w%line_length)) target = -1
+                end if
+                if (target >= 0) then
+                    do j = a, b
+                        call set_gap(j, target - before(j), code)
+                    end do
+                end if
+            end if
+            a = b + 1
+        end do
+    end subroutine align_runs
+
+    subroutine measure(k, code, before, after)
+        !! The columns of item `k`'s first line taken by the code before `op(k)` (with the
+        !! indentation), and from `op(k)` on (for a comment, 0).
+        integer, intent(in) :: k            !! index into the items
+        logical, intent(in) :: code         !! `op(k)` is an operator
+        integer, intent(out) :: before, after
+        integer :: f, lend
+        associate (s => source%stmts%s(k), tokens => source%tokens)
+            lend = line_end_token(k)
+            f = first_non_blank(tokens, s%first, lend)
+            before = item_indent(st, opts, k)
+            after = 0
+            if (code) then
+                before = before + line_width(w, source%text, tokens, f, op(k) - 1)
+                after = line_width(w, source%text, tokens, op(k), lend)
+            else
+                before = before + line_width(w, source%text, tokens, f, lend)
+            end if
+        end associate
+    end subroutine measure
+
+    subroutine set_gap(k, gap, code)
+        !! Put `gap` blanks before `op(k)`. For an operator, a trailing comment on the line keeps its
+        !! column if there is room.
+        integer, intent(in) :: k        !! index into the items
+        integer, intent(in) :: gap      !! blanks wanted
+        logical, intent(in) :: code     !! `op(k)` is an operator
+        integer :: delta, c, now
+        delta = gap - written_gap(op(k))
+        w%gap(op(k)) = gap
+        if (.not. code .or. delta == 0) return
+        c = trailing_comment(k)
+        if (c == 0) return
+        if (w%gap(c) > 0) return                       ! set by the comment spacing
+        now = written_gap(c)
+        if (now > 0) w%gap(c) = max(1, now - delta)
+    end subroutine set_gap
+
+    integer function written_gap(t) result(n)
+        !! The blanks written before token `t` with the gaps as they are.
+        integer, intent(in) :: t   !! index into the token list
+        associate (tokens => source%tokens)
+            if (tokens%tok(t - 1)%kind == TK_SPACE) then
+                n = w%gap(t)
+                if (n < 0) n = utf8_width(token_text(source%text, tokens%tok(t - 1)))
+            else
+                n = max(w%gap(t), 0)
+                if (w%gap(t) == GAP_MIN1) n = 1
+            end if
+        end associate
+    end function written_gap
+
+    logical function alignable(k)
+        !! True if item `k` is a code statement that starts a line, is not protected and has no label.
+        integer, intent(in) :: k   !! index into the items
+        integer :: f
+        alignable = .false.
+        associate (s => source%stmts%s(k), tokens => source%tokens)
+            if (s%kind /= SK_CODE .or. source%keep(k)) return
+            if (st%info(k)%label > 0) return
+            f = s%first
+            if (f > 1) then
+                if (tokens%tok(f - 1)%kind /= TK_NEWLINE .and. tokens%tok(f - 1)%kind /= TK_BOM) return
+            end if
+            if (tokens%tok(f)%kind == TK_BOM) return
+            f = first_non_blank(tokens, f, s%last)
+            if (f > s%last) return
+            if (.not. is_code_kind(tokens%tok(f)%kind)) return
+            ! the statement ends its line: no other statement after it on the line
+            if (tokens%tok(s%last)%kind /= TK_NEWLINE .and. s%last < tokens%n) return
+        end associate
+        alignable = .true.
+    end function alignable
+
+    integer function line_end_token(k) result(t)
+        !! The last token of the first line of item `k`: its line break, or the last token.
+        integer, intent(in) :: k   !! index into the items
+        associate (s => source%stmts%s(k))
+            t = s%first
+            do while (t < s%last)
+                if (source%tokens%tok(t)%kind == TK_NEWLINE) exit
+                t = t + 1
+            end do
+        end associate
+    end function line_end_token
+
+    integer function declaration_colons(k) result(t)
+        !! The `::` of item `k` if it is a declaration with one on its first line, at the top level, else 0.
+        integer, intent(in) :: k   !! index into the items
+        integer :: depth, lend
+        character(len=:), allocatable :: text
+        t = 0
+        if (.not. alignable(k)) return
+        if (st%info(k)%role /= ROLE_NONE) return       ! `type :: t` opens a type
+        lend = line_end_token(k)
+        depth = 0
+        do t = source%stmts%s(k)%first, lend
+            if (source%tokens%tok(t)%kind /= TK_OP) cycle
+            text = token_text(source%text, source%tokens%tok(t))
+            select case (text)
+            case ('(', '[')
+                depth = depth + 1
+            case (')', ']')
+                depth = depth - 1
+            case ('::')
+                if (depth == 0) return
+            case (';')
+                exit
+            end select
+        end do
+        t = 0
+    end function declaration_colons
+
+    integer function assignment_operator(k) result(t)
+        !! The `=` or `=>` of item `k` if it is an assignment (a variable, possibly with subscripts and
+        !! components, then `=` or `=>`) with it on its first line, else 0.
+        integer, intent(in) :: k   !! index into the items
+        integer :: depth, lend
+        character(len=:), allocatable :: text
+        logical :: want_name
+        t = 0
+        if (.not. alignable(k)) return
+        if (st%info(k)%role /= ROLE_NONE) return
+        lend = line_end_token(k)
+        depth = 0
+        want_name = .true.
+        do t = source%stmts%s(k)%first, lend
+            associate (tk => source%tokens%tok(t))
+                if (.not. is_code_kind(tk%kind)) cycle
+                if (depth > 0) then
+                    if (tk%kind == TK_OP) then
+                        text = token_text(source%text, tk)
+                        if (text == '(' .or. text == '[') depth = depth + 1
+                        if (text == ')' .or. text == ']') depth = depth - 1
+                    end if
+                    cycle
+                end if
+                if (want_name) then
+                    if (tk%kind /= TK_NAME) exit
+                    want_name = .false.
+                    cycle
+                end if
+                if (tk%kind /= TK_OP) exit
+                text = token_text(source%text, tk)
+                select case (text)
+                case ('(', '[')
+                    depth = 1
+                case ('%')
+                    want_name = .true.
+                case ('=', '=>')
+                    return
+                case default
+                    exit
+                end select
+            end associate
+        end do
+        t = 0
+    end function assignment_operator
+
+    integer function trailing_comment(k) result(t)
+        !! The comment at the end of item `k` if it is a statement on one line, else 0.
+        integer, intent(in) :: k   !! index into the items
+        integer :: lend, u
+        t = 0
+        if (.not. alignable(k)) return
+        lend = line_end_token(k)
+        if (lend < source%stmts%s(k)%last) return       ! more than one line
+        do u = lend, source%stmts%s(k)%first, -1
+            if (source%tokens%tok(u)%kind == TK_COMMENT) then
+                if (source%tokens%tok(u)%sub == CM_PLAIN) t = u     ! not a directive (`!$omp`)
+                return
+            end if
+            if (is_code_kind(source%tokens%tok(u)%kind)) return
+        end do
+    end function trailing_comment
+
+end subroutine align
+
+pure integer function item_indent(st, opts, k) result(ind)
+    !! The indentation of item `k`, in blanks, from its nesting depth.
+    type(structure_t), intent(in) :: st             !! the block structure
+    type(format_options_t), intent(in) :: opts      !! the formatting options
+    integer, intent(in) :: k                        !! index into the items
+    integer :: level
+    level = st%depth(k)
+    if (.not. opts%indent_units) level = level - st%units(k)
+    if (.not. opts%indent_procedures) level = level - st%procedures(k)
+    if (opts%indent_fypp) level = level + st%fypp(k)
+    ind = opts%base_indent + max(level, 0)*opts%indent
+end function item_indent
+
+subroutine blank_lines(source, st, opts, insert, drop, newline)
+    !! Where blank lines are left out or added:
+    !!
+    !! - with `trim_block_blank_lines`, those right after a statement that opens a construct, program
+    !!   unit or procedure, and right before its `end`;
+    !! - with `max_blank_lines`, those beyond that many in a row;
+    !! - with `procedure_spacing`, so that that many separate consecutive procedure definitions. Only
+    !!   the blank lines right after the `end` of a procedure count, so the comment lines before the
+    !!   next one stay with it; other blank lines between them are kept. Procedures with a
+    !!   preprocessor line between them, or that a formatter directive protects, and an `end` with
+    !!   another statement after it on its line, are left as they are. This one wins over the others.
+    !!
+    !! Blank lines that a formatter directive protects are always kept.
     type(source_t), intent(in) :: source            !! the source
     type(structure_t), intent(in) :: st             !! its block structure
-    integer, intent(in) :: n                        !! blank lines wanted between procedures, or -1
+    type(format_options_t), intent(in) :: opts      !! the formatting options
     integer, allocatable, intent(out) :: insert(:)  !! blank lines to write before each item
     logical, allocatable, intent(out) :: drop(:)    !! blank line items to leave out
     integer, allocatable, intent(out) :: newline(:) !! where `insert` is positive: the line break token to
                                                     !! write, that of the `end` statement
-    integer :: k, m, run
+    integer :: k, m, run, n, kept
 
     associate (stmts => source%stmts, tokens => source%tokens)
         allocate (insert(stmts%n), newline(stmts%n), source=0)
         allocate (drop(stmts%n), source=.false.)
+        if (opts%trim_block_blank_lines) then
+            do k = 1, stmts%n
+                if (stmts%s(k)%kind /= SK_CODE) cycle
+                select case (st%info(k)%role)
+                case (ROLE_OPEN)
+                    m = k + 1
+                    do while (m <= stmts%n)
+                        if (.not. is_blank(m)) exit
+                        drop(m) = .true.
+                        m = m + 1
+                    end do
+                case (ROLE_CLOSE)
+                    m = k - 1
+                    do while (m >= 1)
+                        if (.not. is_blank(m)) exit
+                        drop(m) = .true.
+                        m = m - 1
+                    end do
+                end select
+            end do
+        end if
+        if (opts%max_blank_lines >= 0) then
+            kept = 0
+            do k = 1, stmts%n
+                if (.not. is_blank(k)) then
+                    kept = 0
+                else if (.not. drop(k)) then
+                    kept = kept + 1
+                    if (kept > opts%max_blank_lines) drop(k) = .true.
+                end if
+            end do
+        end if
+        n = opts%procedure_spacing
         if (n < 0) return
         do k = 1, stmts%n
             if (.not. st%proc_end(k)) cycle
@@ -170,12 +479,22 @@ subroutine procedure_spacing(source, st, n, insert, drop, newline)
             do while (stmts%s(k + 1 + run)%kind == SK_BLANK)
                 run = run + 1
             end do
+            drop(k + 1:k + min(n, run)) = .false.
             drop(k + 1 + n:k + run) = .true.
             insert(k + 1 + run) = max(0, n - run)
             newline(k + 1 + run) = stmts%s(k)%last
         end do
     end associate
-end subroutine procedure_spacing
+
+contains
+
+    logical function is_blank(k)
+        !! True if item `k` is a blank line that no directive protects.
+        integer, intent(in) :: k   !! index into the items
+        is_blank = source%stmts%s(k)%kind == SK_BLANK .and. .not. source%keep(k)
+    end function is_blank
+
+end subroutine blank_lines
 
 integer function fitting_column(w, src, tokens, f, lend, candidates, from, prefix, always_original) result(col)
     !! The first of the `candidates` columns at which the output line fits within the line length, or

@@ -32,6 +32,10 @@ type, public :: structure_t
                                                 !! item; a directive line is outside its own block
     logical, allocatable :: proc_start(:)       !! the item opens a procedure definition (not an interface body)
     logical, allocatable :: proc_end(:)         !! the item closes one (also a bare `end`)
+    integer, allocatable :: closed(:)           !! for an `end` statement, the construct it closes (`C_*`);
+                                                !! `C_NONE` for other items and an `end` that matches nothing
+    integer, allocatable :: opener(:)           !! for an `end` statement, the item that opened what it
+                                                !! closes, or 0 (a main program without `program`)
 end type structure_t
 
 type :: scope_t
@@ -39,6 +43,7 @@ type :: scope_t
     integer :: construct = C_NONE   !! one of the `C_*` constants
     integer :: do_label = 0         !! for `do 10 ...`: the label of the statement that ends the loop, else 0
     integer :: line = 0             !! source line of the opening statement
+    integer :: item = 0             !! the item of the opening statement, or 0
 end type scope_t
 
 type :: scope_stack_t
@@ -92,12 +97,14 @@ subroutine analyze_structure(source, views, st, diags)
     type(stmt_info_t), allocatable :: info(:)
     integer, allocatable :: depth(:), nunits(:), nprocs(:)
     logical, allocatable :: proc_start(:), proc_end(:)
-    integer :: k, line, nsaved, closed
+    integer, allocatable :: closed_by(:), opener(:)
+    integer :: k, line, nsaved, closed, opened_at
     logical :: in_interface
 
     associate (n => source%stmts%n)
         allocate (info(n), depth(n), nunits(n), nprocs(n), diags(0), saved(0))
         allocate (proc_start(n), proc_end(n), source=.false.)
+        allocate (closed_by(n), opener(n), source=0)
     end associate
     nsaved = 0
     do k = 1, source%stmts%n
@@ -115,11 +122,11 @@ subroutine analyze_structure(source, views, st, diags)
         select case (info(k)%role)
         case (ROLE_OPEN)
             proc_start(k) = is_procedure(info(k)%construct) .and. .not. in_interface
-            call stack%push(scope_t(info(k)%construct, info(k)%do_label, line))
+            call stack%push(scope_t(info(k)%construct, info(k)%do_label, line, k))
         case (ROLE_MIDDLE)
             if (stack%top == 0 .and. info(k)%construct == C_CONTAINS) then
                 ! a main program without a `program` statement
-                call stack%push(scope_t(C_PROGRAM, 0, line))
+                call stack%push(scope_t(C_PROGRAM, 0, line, 0))
             else if (stack%top == 0) then
                 call diagnose(line, construct_label(info(k)%construct)//' statement outside any construct')
             else if (.not. middle_fits(info(k)%construct, stack%s(stack%top)%construct)) then
@@ -129,7 +136,9 @@ subroutine analyze_structure(source, views, st, diags)
                 depth(k) = stack%top - 1
             end if
         case (ROLE_CLOSE)
-            call close_scope(info(k)%construct, line, closed)
+            call close_scope(info(k)%construct, line, closed, opened_at)
+            closed_by(k) = closed
+            opener(k) = opened_at
             depth(k) = stack%top
             ! the end of a procedure definition: not of an interface body
             if (is_procedure(closed)) then
@@ -157,6 +166,8 @@ subroutine analyze_structure(source, views, st, diags)
     call move_alloc(nprocs, st%procedures)
     call move_alloc(proc_start, st%proc_start)
     call move_alloc(proc_end, st%proc_end)
+    call move_alloc(closed_by, st%closed)
+    call move_alloc(opener, st%opener)
     st%fypp = fypp_depths(source)
 
 contains
@@ -217,15 +228,17 @@ contains
         end do
     end subroutine preprocessor
 
-    subroutine close_scope(construct, line, closed)
+    subroutine close_scope(construct, line, closed, opened_at)
         !! Pop the construct closed by an `end` statement, with a diagnostic if it does not match
         !! the innermost open construct. If an outer one matches, everything down to it is closed.
         integer, intent(in) :: construct   !! construct named by the `end` (`C_ANY` for a bare `end`)
         integer, intent(in) :: line        !! source line of the `end` statement
         integer, intent(out) :: closed     !! the construct closed when it is the innermost open one, else `C_NONE`
+        integer, intent(out) :: opened_at  !! the item that opened it, or 0
         integer :: j
 
         closed = C_NONE
+        opened_at = 0
         if (stack%top == 0) then
             ! `end` or `end program` may close a main program without a `program` statement
             if (construct /= C_ANY .and. construct /= C_PROGRAM) &
@@ -234,6 +247,7 @@ contains
         end if
         if (closes(construct, stack%s(stack%top)%construct)) then
             closed = stack%s(stack%top)%construct
+            opened_at = stack%s(stack%top)%item
             stack%top = stack%top - 1
             return
         end if

@@ -71,6 +71,20 @@ function usage() result(text)
            '                              aligned with the comment on the line before or after'//nl// &
            '      --procedure-spacing N   blank lines between procedures: right after each "end", so'//nl// &
            '                              comments before a procedure stay with it (default: keep)'//nl// &
+           '      --max-blank-lines N     most blank lines in a row (default: no limit)'//nl// &
+           '      --trim-block-blank-lines'//nl// &
+           '                              remove blank lines right after a statement that opens a'//nl// &
+           '                              construct or procedure, and right before its end'//nl// &
+           '      --align-declarations    line up the "::" of declarations on consecutive lines'//nl// &
+           '      --align-assignments     line up the "=" of assignments on consecutive lines'//nl// &
+           '      --align-comments        line up the comments at the end of consecutive lines'//nl// &
+           '      --compound-keywords STYLE'//nl// &
+           '                              "split" (endif becomes end if), "join" (end if becomes'//nl// &
+           '                              endif) or "keep" (default)'//nl// &
+           '      --named-ends            complete the end of program units and procedures with'//nl// &
+           '                              their kind and name (end becomes end subroutine s)'//nl// &
+           '      --double-colon          add "::" to declarations without attributes'//nl// &
+           '      --remove-semicolons     remove ";" at the end of a line'//nl// &
            '  -l, --line-length N        maximum line length (default 132, 0 for no limit): longer code'//nl// &
            '                              lines are split, and alignment uses less indentation'//nl// &
            '                              rather than exceed it'//nl// &
@@ -175,6 +189,20 @@ subroutine parse_args(args, cli, stat, errmsg)
             call add('sort-use', 'true')
         case ('--sort-use-only')
             call add('sort-use-only', 'true')
+        case ('--trim-block-blank-lines')
+            call add('trim-block-blank-lines', 'true')
+        case ('--align-declarations')
+            call add('align-declarations', 'true')
+        case ('--align-assignments')
+            call add('align-assignments', 'true')
+        case ('--align-comments')
+            call add('align-comments', 'true')
+        case ('--named-ends')
+            call add('named-ends', 'true')
+        case ('--double-colon')
+            call add('double-colon', 'true')
+        case ('--remove-semicolons')
+            call add('remove-semicolons', 'true')
         case default
             if (.not. takes_value(arg)) then
                 call fail('unknown option '//arg)
@@ -208,7 +236,7 @@ contains
         select case (opt)
         case ('-i', '--indent', '--base-indent', '--continuation', '--continuation-indent', '-l', '--line-length', '--relational', &
               '--spaces', '--case', '--set', '--config', '--exclude', '--extensions', '--comment-spacing', &
-              '--procedure-spacing')
+              '--procedure-spacing', '--max-blank-lines', '--compound-keywords')
             takes_value = .true.
         case default
             takes_value = .false.
@@ -232,6 +260,10 @@ contains
             call add('comment-spacing', value)
         case ('--procedure-spacing')
             call add('procedure-spacing', value)
+        case ('--max-blank-lines')
+            call add('max-blank-lines', value)
+        case ('--compound-keywords')
+            call add('compound-keywords', value)
         case ('-l', '--line-length')
             call add('line-length', value)
         case ('--relational')
